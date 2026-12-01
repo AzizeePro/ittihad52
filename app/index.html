@@ -53,7 +53,7 @@ var pendTok='';addEventListener('message',function(e){if(!/^https:\/\/[a-z0-9-]+
 addEventListener('message',function(e){if(/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin)&&e.data&&e.data.type==='it-hi'&&e.source)e.source.postMessage({type:'it-shell',vendor:location.href.replace(/[^/]*([?#].*)?$/,'')+'vendor/'},e.origin)});document.body.appendChild(f);
 addEventListener('offline',function(){if(!got&&w.className!=='out')goOff()});
 /* নেট খুব দুর্বল হলে: অপেক্ষার মাঝেই অফলাইন কপি খোলার সুযোগ */
-setTimeout(function(){if(w.className!=='out'&&hasCopy()){m.innerHTML='🐢 নেট খুব ধীর — অপেক্ষা করুন, অথবা <button id="go" style="font:inherit;border:0;border-radius:10px;padding:6px 12px;background:#7a1f2b;color:#fff">📴 অফলাইন কপি খুলুন</button>';document.getElementById('go').onclick=goOff}},20000);
+setTimeout(function(){if(w.className!=='out'&&hasCopy()){m.innerHTML='🐢 নেট খুব ধীর — অপেক্ষা করুন, অথবা <button id="go" style="font:inherit;border:0;border-radius:10px;padding:6px 12px;background:#7a1f2b;color:#fff">📴 অফলাইন কপি খুলুন</button>';document.getElementById('go').onclick=function(){location.replace('offline.html#slow')}}},20000);
 })();
 </script>
 </body>
