@@ -712,6 +712,20 @@ html[dir=rtl] .ttl .en,html[dir=rtl] .hello .en{display:inline-block}
 #viewer.imm .pvt{transform:translate(-50%,140%);opacity:0;pointer-events:none}
 .pvs.snap{scroll-snap-type:y mandatory}.pvs.snap .pvp{scroll-snap-align:center}
 @media (max-width:380px){#viewer .pvt .pvzv{display:none}}
+/* v0.21 — অপ্রকাশিত বদলের বার, আগে-পরে, খসড়া */
+.pendbar{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:150;width:min(720px,calc(100% - 20px));display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--card);color:var(--ink);border:1px solid var(--gold,#c9a24a);border-radius:16px;padding:10px 12px;box-shadow:0 14px 40px -12px rgba(0,0,0,.45)}
+.pendbar .pb-t{flex:1 1 240px;font-size:14px;line-height:1.5}.pendbar .pb-a{display:flex;gap:6px;margin-inline-start:auto}
+.cfm-b.wide{width:min(760px,100%);max-height:88vh;overflow:auto;text-align:start}
+.cfm-b.wide h3,.cfm-b.wide .cfm-ic{text-align:center}
+.df-tab h4{margin:12px 0 6px;font-size:15px}
+.df{padding:8px 10px;border-radius:10px;margin:6px 0;font-size:14px;line-height:1.55;text-align:start;border:1px solid var(--line)}
+.df.add{background:rgba(46,160,90,.08);border-color:rgba(46,160,90,.35)}.df.del{background:rgba(200,60,60,.08);border-color:rgba(200,60,60,.35)}
+.df-f{margin-top:3px;overflow-wrap:anywhere}.df del{color:var(--bad,#b33);text-decoration:line-through}.df ins{color:var(--ok,#1d7a45);text-decoration:none;font-weight:600}
+.df-pv{margin-top:6px}.df-pv .card{margin:4px 0 0;padding:8px 10px}
+.df-box{max-height:360px;overflow:auto;margin:6px 0}
+.dr{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}
+.top .ib.swb{font-size:17px}
+body:has(#pendbar) #adpane{padding-bottom:96px}
 .lg{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 10%,rgba(226,193,113,.25),transparent 40%),linear-gradient(160deg,#7a1f2b,#3a0f17)}
 .lgc{background:var(--card);border-radius:24px;padding:26px 22px;width:min(380px,100%);display:grid;gap:10px;text-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .lgc h1{font-size:24px}.lgc input{width:100%;text-align:center;font-size:18px;padding:12px}.lgc .btn{width:100%;min-height:48px;font-size:16px}
@@ -842,7 +856,7 @@ const T0=s=>typeof T==="function"?T(s):s;
 let CFM_DONE=null;
 function confirmBox(o){return new Promise(res=>{if(CFM_DONE)CFM_DONE(false);let el=document.getElementById("cfm");if(!el){el=document.createElement("div");el.id="cfm";el.className="cfm";document.body.appendChild(el)}
  const h=x=>o.raw?x:esc(x);
- el.innerHTML=`<div class="cfm-b ${o.danger?"danger":""} ${o.raw?"notr":""}" role="alertdialog" aria-modal="true" aria-labelledby="cfmT"><div class="cfm-ic">${o.icon||"⚠️"}</div><h3 id="cfmT">${h(o.title||"")}</h3>${o.body?`<div class="cfm-t">${o.raw?o.body:`<p>${esc(o.body)}</p>`}</div>`:""}${o.list&&o.list.length?`<ul class="cfm-l">${o.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="cfm-a"><button class="btn ghost" type="button" data-c="0">${h(o.no||"না, থাক")}</button><button class="btn ${o.danger?"danger":"gold"}" type="button" data-c="1">${h(o.ok||"হ্যাঁ, করুন")}</button></div></div>`;
+ el.innerHTML=`<div class="cfm-b ${o.danger?"danger":""} ${o.raw?"notr":""} ${o.wide?"wide":""}" role="alertdialog" aria-modal="true" aria-labelledby="cfmT"><div class="cfm-ic">${o.icon||"⚠️"}</div><h3 id="cfmT">${h(o.title||"")}</h3>${o.body?`<div class="cfm-t">${o.raw?o.body:`<p>${esc(o.body)}</p>`}</div>`:""}${o.list&&o.list.length?`<ul class="cfm-l">${o.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}<div class="cfm-a"><button class="btn ghost" type="button" data-c="0">${h(o.no||"না, থাক")}</button><button class="btn ${o.danger?"danger":"gold"}" type="button" data-c="1">${h(o.ok||"হ্যাঁ, করুন")}</button></div></div>`;
  requestAnimationFrame(()=>el.classList.add("show"));
  const kd=e=>{if(e.key==="Escape")done(false)};
  const done=v=>{if(CFM_DONE!==done)return;CFM_DONE=null;el.classList.remove("show");removeEventListener("keydown",kd);setTimeout(()=>{if(!el.classList.contains("show"))el.innerHTML=""},260);res(v)};
@@ -983,7 +997,7 @@ function render(){const y0=window.scrollY,an=window.scrollY>150?readAnchor():nul
  $("#bnav").innerHTML=nav.map(x=>`<button data-go="${x[0]}" class="${S.view===x[0]||(x[0]==="courses"&&S.view==="course")||(x[0]==="me"&&S.view==="plans")?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("");
  const inPoem=S.view==="course"&&S.poem;
  $("#top").innerHTML=S.view==="course"?`<button class="ib" data-back="1" aria-label="পেছনে">←</button><div class="ttl"><b>${inPoem?esc((typeof LANG!=="undefined"&&LANG==="ar"&&TMETA.title_ar)||TMETA.title_bn||"কবিতা"):esc(cName(CI(S.course)))}</b><span class="en">${esc(CI(S.course).code)}</span></div>${inPoem&&acc("offline")!=="off"?`<button class="ib" data-off="1" aria-label="অফলাইনে রাখো">${S.saved?"✅":"💾"}</button>`:""}<button class="ib" data-set="1" aria-label="সেটিং">⚙️</button>`
- :`<div class="logo"><img src="${LOGO}" alt=""></div><div class="ttl"><b>আল-ইত্তিহাদ ৫২</b><span class="en">Arabic · CU · 2nd Sem</span></div><button class="ib" data-refresh="1" aria-label="রিফ্রেশ">🔄</button>${acc("notices")==="ok"?`<button class="ib" data-go="notices" aria-label="নোটিস">🔔${S.notices.length||evNotices().length?"<i></i>":""}</button>`:""}<button class="ib" data-set="1" aria-label="সেটিং">⚙️</button>`;
+ :`<div class="logo"><img src="${LOGO}" alt=""></div><div class="ttl"><b>আল-ইত্তিহাদ ৫২</b><span class="en">Arabic · CU · 2nd Sem</span></div><button class="ib" data-refresh="1" aria-label="রিফ্রেশ">🔄</button>${acc("notices")==="ok"?`<button class="ib" data-go="notices" aria-label="নোটিস">🔔${S.notices.length||evNotices().length?"<i></i>":""}</button>`:""}${typeof ME0!=="undefined"&&ME0&&ME0.sw&&!window.IT_OFFLINE?`<button class="ib swb" data-toadmin="1" aria-label="কাজের প্যানেল" title="এক চাপে কাজের প্যানেল">🛡️</button>`:""}<button class="ib" data-set="1" aria-label="সেটিং">⚙️</button>`;
  const M=$("#main"),hsv=hsSave();
  ({home:vHome,courses:vCourses,course:vCourse,materials:vMaterials,qbank:vQbank,teachers:vTeachers,photocard:vPhotocard,links:vLinks,profile:vProfile,routine:vRoutine,words:vWords,me:vMe,notices:vNotices,plans:vPlans})[S.view](M);
  hsRestore(hsv);look();if(typeof fabSync==="function")fabSync();if(typeof photoTop==="function"&&$("#student").style.display!=="none")photoTop();
@@ -1739,8 +1753,8 @@ function msgList(){const L=S.msgs||[];if(!L.length)return"";return `<div class="
 document.addEventListener("click",e=>{const b=e.target.closest("[data-msgopen]");if(b&&$("#student").contains(b)){e.stopPropagation();msgOpen(b.dataset.msgopen)}},true);
 
 /* ===== 🛡️ এক অ্যাপে দুই কাজ: শিক্ষার্থী → অ্যাডমিন ===== */
-async function toAdminMode(b){if(b){b.disabled=true;b.textContent="খুলছে…"}const r=await call("toAdmin",{}).catch(()=>({ok:false,err:"সংযোগ পাওয়া যায়নি"}));
- if(!r.ok){if(b){b.disabled=false;b.textContent="🛠️ কাজের প্যানেল"}return toast("❌ "+(r.err||"হয়নি"))}
+async function toAdminMode(b){const ic=b&&b.classList.contains("ib");if(b){b.disabled=true;if(!ic)b.textContent="খুলছে…"}const r=await call("toAdmin",{}).catch(()=>({ok:false,err:"সংযোগ পাওয়া যায়নি"}));
+ if(!r.ok){if(b){b.disabled=false;if(!ic)b.textContent="🛠️ কাজের প্যানেল"}return toast("❌ "+(r.err||"হয়নি"))}
  try{localStorage.setItem("iak",r.token)}catch(e){}switchTo("admin",r.url,r.token)}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-toadmin]");if(b){e.stopPropagation();toAdminMode(b)}},true);
 /* ===== 👤 হেডারের কোণে নিজের ছবি (দিলে) — একবার এনে এই ফোনে রাখা ===== */
