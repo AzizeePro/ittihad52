@@ -14,7 +14,7 @@
 :root{
  --bg:#f6f1ea;--card:#fffdf9;--ink:#22161a;--mute:#6b5d63;--line:#e7dcd1;--chip:#f2e9df;
  --brand:#7a1f2b;--brand2:#561520;--gold:#b88a2e;--goldsoft:#f5ead0;--ok:#2f7d4f;--warn:#a85a14;--bad:#b3261e;
- --ui:'Plus Jakarta Sans','Noto Sans Bengali','Hind Siliguri',system-ui,sans-serif;
+ --ui:'Plus Jakarta Sans','Noto Sans Bengali','Noto Naskh Arabic','Hind Siliguri',system-ui,sans-serif;
  --hd:'Anek Bangla','Plus Jakarta Sans','Noto Sans Bengali',sans-serif;
  --num:'Outfit','Noto Sans Bengali','Plus Jakarta Sans',sans-serif;
  --ar:'Amiri','Noto Naskh Arabic','Scheherazade New','Noto Sans Bengali',serif;
@@ -1859,7 +1859,7 @@ function vMaterials(M,cid){const L=S.materials.filter(m=>!cid||String(m.course)=
  if(!cid)$("#mf").onchange=e=>{S.mf=e.target.value;vMaterials(M)}}
 function openMat(id){const m=S.materials.find(x=>String(x.id)===String(id))||(window.IT_OFFLINE&&{id,title:(PDFL.items.find(x=>x.id===String(id))||{}).title||"PDF",kind:"pdf"});if(!m)return;const fid=fileId(m);
  if(window.IT_OFFLINE){if(PDFL.items.some(x=>x.id===String(id)))return pdfOpen(m);return toast("📴 এই ফাইলটা অফলাইনে রাখা নেই — অনলাইনে এসে «অফলাইনে রাখো» চাপুন")}
- if(m.kind==="link"&&!fid){if(/^https:\/\//.test(m.url))window.open(m.url,"_blank","noopener");return}
+ if(m.kind==="link"&&!fid){if(/^https:\/[/]/.test(m.url))window.open(m.url,"_blank","noopener");return}
  if(m.kind==="slide")return driveView(m,fid);
  pdfOpen(m)}
 /* স্লাইড ইত্যাদি (PDF নয়): Drive-এর প্রিভিউ — ওপরের পপ-আউট কোণ ঢাকা */
@@ -2026,7 +2026,7 @@ const PCL=[["classic","ক্লাসিক"],["center","মাঝখানে"
 const pcDefault=()=>({t:0,l:"classic",name:"",id:"",line1:T0("আরবি বিভাগ · চট্টগ্রাম বিশ্ববিদ্যালয়"),line2:T0("আল-ইত্তিহাদ ৫২"),quote:"",zoom:1,img:null});
 S.pc=S.pc||pcDefault();
 const pcScr=t=>/[؀-ۿ]/.test(t)?"ar":/[ঀ-৿]/.test(t)?"bn":"en";
-const PC_FONTS=(()=>{try{return Promise.all(["700 70px 'Anek Bangla'","500 34px 'Noto Sans Bengali'","700 60px 'Outfit'","600 30px 'Plus Jakarta Sans'","700 60px 'Amiri'","400 40px 'Amiri'","700 60px 'Aref Ruqaa'","600 34px 'El Messiri'"].map(f=>document.fonts.load(f))).catch(()=>{})}catch(e){return Promise.resolve()}})();
+const PC_FONTS=(()=>{try{return Promise.all(["700 70px 'Anek Bangla'","500 34px 'Noto Sans Bengali'","700 60px 'Outfit'","600 30px 'Plus Jakarta Sans'","700 60px 'Amiri'","400 40px 'Amiri'","700 60px 'Noto Naskh Arabic'","400 34px 'Noto Naskh Arabic'"].map(f=>document.fonts.load(f))).catch(()=>{})}catch(e){return Promise.resolve()}})();
 function vPhotocard(M){if(S.pcKind==="bliss"&&acc("bliss")!=="ok")S.pcKind="std";if(S.pcKind==="bliss")return vBliss(M,pcTop());vPcStd(M);pcKindBind(M);pcMiniInit(M,"pcv")}
 function vPcStd(M){const P=S.pc;if(!P.name)P.name=(S.prof&&S.prof.data&&S.prof.data.name_bn)||ME0.name||"";if(!P.id)P.id=ME0.roll||"";if(!P.l)P.l="classic";
  const pd=(S.prof&&S.prof.data)||{},alt=[["name_bn","বাংলা"],["name_en","English"],["name_ar","عربي"]].filter(x=>pd[x[0]]&&pd[x[0]]!==P.name);
@@ -2052,7 +2052,7 @@ function vPcStd(M){const P=S.pc;if(!P.name)P.name=(S.prof&&S.prof.data&&S.prof.d
  M.querySelectorAll("[data-pch]").forEach(x=>x.onclick=async()=>{if(!await confirmBox({icon:"🖼️",title:"কার্ডটা তালিকা থেকে সরাবেন?",body:"আপনার «আমার কার্ড» তালিকা থেকে এটা সরে যাবে; আর ফেরত আনা যাবে না। ডাউনলোড করা ছবি ফোনে থেকে যাবে।",ok:"হ্যাঁ, সরাও",no:"না, থাক"}))return;const r=await call("cardHide",{id:x.dataset.pch});if(!r.ok)return toast(r.err);S.cards=S.cards.filter(c=>String(c.id)!==x.dataset.pch);toast("তোমার তালিকা থেকে সরানো হলো");vPhotocard(M)})}
 let LOGO_IMG=null;
 /* লেখার ভাষা দেখে ফন্ট, আকার ও দিক */
-function pcFont(g,t,w,px,title){const s=pcScr(t);const fam=s==="ar"?(title?"'Aref Ruqaa','Amiri',serif":"'El Messiri','Amiri','Noto Naskh Arabic',serif"):s==="bn"?(title?"'Anek Bangla','Noto Sans Bengali',sans-serif":"'Noto Sans Bengali',sans-serif"):(title?"'Outfit','Plus Jakarta Sans',sans-serif":"'Plus Jakarta Sans','Noto Sans Bengali',sans-serif");g.font=`${s==="ar"?(title?"700":"600"):w} ${s==="ar"?Math.round(px*(title?1.12:1.08)):px}px ${fam}`;g.direction=s==="ar"?"rtl":"ltr";return s}
+function pcFont(g,t,w,px,title){const s=pcScr(t);const fam=s==="ar"?"'Noto Naskh Arabic','Amiri',serif":s==="bn"?(title?"'Anek Bangla','Noto Sans Bengali',sans-serif":"'Noto Sans Bengali',sans-serif"):(title?"'Outfit','Plus Jakarta Sans',sans-serif":"'Plus Jakarta Sans','Noto Sans Bengali',sans-serif");g.font=`${s==="ar"?"700":w} ${s==="ar"?Math.round(px*(title?1.12:1.08)):px}px ${fam}`;g.direction=s==="ar"?"rtl":"ltr";return s}
 function pcLines(g,t,w,max){const words=String(t).trim().split(/\s+/);const L=[];let line="";for(const wd of words){const tt=line?line+" "+wd:wd;if(g.measureText(tt).width>w&&line){L.push(line);line=wd}else line=tt}if(line)L.push(line);if(L.length>max){const k=L.slice(0,max);let l=k[max-1];while(l.length>1&&g.measureText(l+"…").width>w)l=l.slice(0,-1);k[max-1]=l+"…";return k}return L}
 /* বাক্সে লেখা: align = left | center; আরবি হলে বাঁ-সাজেও ডান দিক থেকে */
 function pcText(g,t,bx,bw,y,align,lh,max){const rtl=g.direction==="rtl";g.textAlign=align==="center"?"center":(rtl?"right":"left");const x=align==="center"?bx+bw/2:(rtl?bx+bw:bx);const L=pcLines(g,t,bw,max);L.forEach((l,i)=>g.fillText(l,x,y+i*lh));return L.length}
@@ -2113,7 +2113,7 @@ function msgOpen(id){const m=(S.msgs||[]).find(x=>x.id===id);if(!m)return;msgMar
  <div class="row" style="justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap">${msgAct(m.action)}<button class="btn ${m.action?"ghost":"gold"}" id="msgok">${m.read?"বন্ধ":"পড়েছি ✓"}</button></div></div>`);
  $("#msgok").onclick=()=>{msgMark(m,"read");closeModal();keepScroll(render);setTimeout(msgCheck,400)};
  const ab=$("#mbox [data-msgact]");if(ab)ab.onclick=()=>{msgMark(m,"read");closeModal();msgGo(m.action)}}
-function msgGo(a){const k=a.kind;if(k==="url"){if(/^https:\/\//.test(a.arg))window.open(a.arg,"_blank","noopener");return}
+function msgGo(a){const k=a.kind;if(k==="url"){if(/^https:\/[/]/.test(a.arg))window.open(a.arg,"_blank","noopener");return}
  if(k==="course"){memo(()=>{S.course=a.arg;S.poem=false;S.view="course"});return}if(k==="poem"){jumpBayt(1);return}
  if(["notices","profile","courses","materials","routine"].includes(k)){if(k==="routine"&&!rtAny())return go("home");go(k)}}
 function msgBanner(){const L=(S.msgs||[]).filter(m=>!m.read).slice(0,3);if(!L.length)return"";
@@ -2132,7 +2132,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-toadmin]")
 const PHK=()=>"itph:"+((typeof ME0!=="undefined"&&ME0.roll)||"x");
 function photoTop(){if(!S.prof||!S.prof.photo||window.IT_OFFLINE&&!S.prof.photoURL){if(S.prof&&!S.prof.photo)try{localStorage.removeItem(PHK())}catch(e){}return}
  const v=String(S.prof.ver||0)+"|"+String(S.prof.updated||"");
- if(!S.prof.photoURL){try{const c=JSON.parse(localStorage.getItem(PHK())||"null");if(c&&c.v===v&&/^data:image\//.test(c.u)){S.prof.photoURL=c.u;return avTop()}}catch(e){}
+ if(!S.prof.photoURL){try{const c=JSON.parse(localStorage.getItem(PHK())||"null");if(c&&c.v===v&&/^data:image[/]/.test(c.u)){S.prof.photoURL=c.u;return avTop()}}catch(e){}
   if(window.IT_OFFLINE||photoTop.busy)return;photoTop.busy=1;call("profilePhotoGet",{}).then(r=>{photoTop.busy=0;if(r.ok&&r.photo){S.prof.photoURL=r.photo;try{localStorage.setItem(PHK(),JSON.stringify({v,u:r.photo}))}catch(e){}avTop()}}).catch(()=>{photoTop.busy=0})}else avTop()}
 function avTop(){const t=$("#top");if(!t||S.view==="course"||!S.prof||!S.prof.photoURL)return;let a=t.querySelector(".avtop");if(!a){a=document.createElement("button");a.className="avtop";a.setAttribute("aria-label","আমি");a.dataset.go="me";t.appendChild(a)}a.style.backgroundImage=`url(${S.prof.photoURL})`}
 
@@ -2171,7 +2171,7 @@ function lkPaint(el,url){if(!url)return;el.style.backgroundImage=`url(${url})`;e
 /* ===== 💬 হোয়াটসঅ্যাপ/টেলিগ্রাম গ্রুপ (v0.29): চাপলে ফোনের হোয়াটসঅ্যাপ/টেলিগ্রাম অ্যাপেই খোলে (গ্রুপে থাকলে সরাসরি চ্যাট, না থাকলে «যোগ দিন»);
    অ্যাপের ভেতরে গ্রুপ দেখানো সম্ভব নয় — হোয়াটসঅ্যাপ/টেলিগ্রাম অন্য অ্যাপকে ব্যক্তিগত গ্রুপ পড়তে দেয় না ===== */
 const CHK=[["central","🏛️ বিভাগ ও সব স্যার"],["notice","📢 নোটিস"],["batch","👥 আমাদের ব্যাচ"],["teacher","👨‍🏫 স্যারদের গ্রুপ"],["other","💬 অন্যান্য"]];
-const chatOk=g=>g&&/^https:\/\/(chat\.whatsapp\.com|(www\.)?whatsapp\.com|wa\.me|t\.me|telegram\.me|telegram\.dog)\//.test(String(g.url||""));
+const chatOk=g=>g&&/^https:[/][/](chat\.whatsapp\.com|(www\.)?whatsapp\.com|wa\.me|t\.me|telegram\.me|telegram\.dog)[/]/.test(String(g.url||""));
 const chatList=()=>acc("chats")==="ok"?(S.chats||[]).filter(chatOk):[];
 const chatTeacher=g=>g.teacher?(S.teachers||[]).find(t=>String(t.id)===String(g.teacher)):null;
 function chatBtn(g,sm){const t=chatTeacher(g),c=g.course?CI(g.course):null,wa=g.app!=="tg";
@@ -2203,7 +2203,7 @@ function blissLoad(){if(BA)return Promise.resolve(BA);if(BAP)return BAP;
   if(!a){if(window.IT_OFFLINE)throw new Error("off");const r=await call("blissAssets",{});if(!r||!r.ok)throw new Error((r&&r.err)||"x");a=r.a;try{localStorage.setItem("itbliss",JSON.stringify(a))}catch(e){}}
   const img=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u});
   const [st,it,cu]=await Promise.all([img(a.sticker),img(a.ittihad),img(a.cu)]);
-  try{const f=["700 italic 60px 'Playfair Display'","600 30px 'Playfair Display'","700 40px 'Caveat'","700 60px 'Aref Ruqaa'","600 30px 'El Messiri'","700 30px 'El Messiri'"];if(!document.getElementById("gf-bliss")){const k=document.createElement("link");k.rel="stylesheet";k.id="gf-bliss";k.href="https:\/\/fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Caveat:wght@600;700&family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@500;600;700&display=swap";document.head.appendChild(k)}
+  try{const f=["700 italic 60px 'Playfair Display'","600 30px 'Playfair Display'","700 40px 'Caveat'","700 60px 'Noto Naskh Arabic'","400 30px 'Noto Naskh Arabic'","700 30px 'Noto Naskh Arabic'"];if(!document.getElementById("gf-bliss")){const k=document.createElement("link");k.rel="stylesheet";k.id="gf-bliss";k.href="https:\/\/fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,700&family=Caveat:wght@600;700&family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@500;600;700&display=swap";document.head.appendChild(k)}
    await Promise.race([Promise.all(f.map(x=>document.fonts.load(x))),new Promise(r=>setTimeout(r,2500))])}catch(e){}
   BA={st,it,cu,tint:{}};return BA})();
  BAP.catch(()=>{BAP=null});return BAP}
@@ -2425,7 +2425,7 @@ function rpc(fn,a,p,quiet){if(window.IT_OFFLINE)return Promise.resolve({ok:false
  try{google.script.run.withSuccessHandler(x=>fin(x||{ok:false,err:"খালি উত্তর"})).withFailureHandler(()=>fin({ok:false,err:navigator.onLine?"সার্ভারের সাথে সংযোগে সমস্যা — একটু পরে আবার চেষ্টা করুন":"ইন্টারনেট সংযোগ নেই — সংযোগ দিয়ে আবার চেষ্টা করুন"}))[fn](a,p||{},TOKEN)}catch(e){fin({ok:false,err:"সংযোগ পাওয়া যায়নি"})}})}
 /* ফোনের পরিচয়: নাম (মডেল · ব্রাউজার) আর একটা ছাপ — একই ফোনের ব্রাউজার ও ইনস্টল করা অ্যাপকে এক ফোন ধরতে */
 async function devInfo(){const u=navigator.userAgent||"";let m=(u.match(/Android [\d.]+; ([^;)]+)/)||[])[1]||"";m=m.replace(/ Build.*$/,"").trim();if(!m||m==="K")m=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android ফোন":/Windows/.test(u)?"Windows কম্পিউটার":/Mac/.test(u)?"Mac":/Linux/.test(u)?"Linux কম্পিউটার":"ডিভাইস";
- const b=/SamsungBrowser/.test(u)?"Samsung Internet":/EdgA?\//.test(u)?"Edge":/OPR\//.test(u)?"Opera":/Firefox|FxiOS/.test(u)?"Firefox":/CriOS|Chrome/.test(u)?"Chrome":/Safari/.test(u)?"Safari":"";
+ const b=/SamsungBrowser/.test(u)?"Samsung Internet":/EdgA?[/]/.test(u)?"Edge":/OPR[/]/.test(u)?"Opera":/Firefox|FxiOS/.test(u)?"Firefox":/CriOS|Chrome/.test(u)?"Chrome":/Safari/.test(u)?"Safari":"";
  let fp="";try{const raw=[u,screen.width+"x"+screen.height,devicePixelRatio,Intl.DateTimeFormat().resolvedOptions().timeZone,navigator.language,navigator.hardwareConcurrency||"",navigator.platform||""].join("|");const h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)));fp=[...h.slice(0,16)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){}
  return{fp,label:(m+(b?" · "+b:"")).slice(0,80)}}
 function devId(){try{let d=localStorage.getItem("idev");if(!d){d=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem("idev",d)}return d}catch(e){return"nostore"}}
