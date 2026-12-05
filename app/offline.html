@@ -1019,6 +1019,30 @@ body.t-dark .vfig,body.t-dark .vimg,body.t-dark .vimg-big{background:#1e1b18}
 .skel-b{opacity:.55;pointer-events:none}
 @keyframes skSh{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.skel-l{animation:none}}
+
+/* ===== v0.43: অ্যানালিটিক্স ড্যাশবোর্ড ===== */
+.an-kpis{grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:8px}
+.an-live{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 8%,var(--card))}
+.an-svg-wrap{width:100%;overflow:hidden}
+.an-svg{width:100%;height:auto;display:block}
+.an-leg{display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--mut)}
+.an-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
+.an-donut-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+.an-donut{width:132px;height:132px;flex:0 0 auto}
+.an-dleg{flex:1;min-width:150px;display:flex;flex-direction:column;gap:6px}
+.an-dl{display:flex;align-items:center;gap:8px;font-size:13px}
+.an-dl i{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.an-dl span{flex:1}
+.an-bar-r{margin:7px 0}
+.an-bar-h{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;margin-bottom:3px}
+.an-bar-t{height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+.an-bar-t i{display:block;height:100%;border-radius:99px}
+.an-act-bars{display:flex;align-items:flex-end;gap:5px;height:110px;padding-top:10px}
+.an-ab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.an-ab i{width:100%;max-width:22px;background:var(--pri);border-radius:5px 5px 0 0;opacity:.85;display:block}
+.an-ab span{font-size:10px;color:var(--mut);font-family:var(--en)}
+.an-umod{max-height:80vh;overflow:auto}
+@media(max-width:600px){.an-kpis{grid-template-columns:repeat(2,1fr)}}
 .lg{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 10%,rgba(226,193,113,.25),transparent 40%),linear-gradient(160deg,#7a1f2b,#3a0f17)}
 .lgc{background:var(--card);border-radius:24px;padding:26px 22px;width:min(380px,100%);display:grid;gap:10px;text-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .lgc h1{font-size:24px}.lgc input{width:100%;text-align:center;font-size:18px;padding:12px}.lgc .btn{width:100%;min-height:48px;font-size:16px}
@@ -1399,7 +1423,7 @@ function render(){const y0=window.scrollY,an=window.scrollY>150?readAnchor():nul
  }
  const M=$("#main"),hsv=hsSave();
  ({home:vHome,courses:vCourses,course:vCourse,materials:vMaterials,qbank:vQbank,teachers:vTeachers,photocard:vPhotocard,links:vLinks,profile:vProfile,routine:vRoutine,words:vWords,me:vMe,notices:vNotices,plans:vPlans})[S.view](M);
- hsRestore(hsv);look();if(typeof fabSync==="function")fabSync();if(typeof photoTop==="function"&&$("#student").style.display!=="none")photoTop();
+ hsRestore(hsv);look();if(typeof fabSync==="function")fabSync();if(typeof photoTop==="function"&&$("#student").style.display!=="none")photoTop();if(typeof anTrackView==="function")anTrackView();
  /* নতুন করে আঁকার সময় পাতা ক্ষণিকের জন্য ছোট হলে ব্রাউজার স্ক্রল কেটে দেয় — তাই আগের জায়গায় ফেরানো (পাতা বদলালে memo নিজের জায়গা বসায়) */
  if(an&&scKey()===v0){const el=document.querySelector(`#pane article.bayt[data-n="${an.n}"]`);if(el){const d=el.getBoundingClientRect().top-an.top;if(Math.abs(d)>2)window.scrollTo(0,window.scrollY+d);return}}
  if(Math.abs(window.scrollY-y0)>2)window.scrollTo(0,Math.min(y0,document.documentElement.scrollHeight))}
@@ -3049,6 +3073,170 @@ function vProfile(M){pfInit();const P=S.pf;
 /* লেখার সাথে সাথে পূরণের % বদলায় */
 function pfLive(P){const p=profPct(P),f=PF_CORE.filter(k=>String(P[k]||"").trim()).length+(S.prof&&S.prof.photo?1:0);const a=$("#pfpct"),b=$("#pfbar"),c=$("#pffill");if(a)a.textContent=p+"%";if(b)b.style.width=Math.max(p,3)+"%";if(c)c.textContent=f?`${bn(f)}টি ঘর পূরণ করেছ।`:"এখনো কিছু পূরণ করোনি।"}
 
+/* ===== শিক্ষার্থী অ্যাপ ব্যবহার ট্র্যাকিং (ফোরগ্রাউন্ড + সেশন + ফিচার + অফলাইন কিউ ও সিঙ্ক) ===== */
+(function(){
+ if(typeof window==="undefined")return;
+ const AN={
+  sid:"",newSess:true,lastAct:Date.now(),hiddenAt:0,curFeat:"",
+  sec:0,feats:{},busy:false,inited:false,timer:null,flushAt:Date.now()
+ };
+ const qKey=()=>"itaq:"+((typeof ME0!=="undefined"&&ME0&&ME0.roll)||"");
+ const uid=()=>Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);
+ const curDate=()=>{try{return typeof nowDhaka==="function"?nowDhaka().date:new Date().toISOString().slice(0,10)}catch(e){return new Date().toISOString().slice(0,10)}};
+
+ function detectFeat(){
+  try{
+   const vw=document.getElementById("viewer");
+   if(vw&&vw.classList.contains("show"))return "materials";
+   if(typeof S==="undefined"||!S)return "home";
+   const v=S.view||"home";
+   if(v==="routine")return S.rtSub==="exam"?"exams":S.rtSub==="shuttle"?"shuttle":"routine";
+   if(v==="notices")return "notices";
+   if(v==="materials")return "materials";
+   if(v==="qbank")return "qbank";
+   if(v==="teachers")return "teachers";
+   if(v==="photocard")return "bliss";
+   if(v==="course")return S.poem?"poem":"syllabus";
+   if(v==="courses")return "syllabus";
+   if(v==="words")return "vocab";
+   if(v==="links")return "links";
+   if(v==="profile")return "profile";
+   if(v==="me")return "profile";
+   return "home";
+  }catch(e){return "home"}
+ }
+
+ function bumpFeat(fid,addCount,addSec){
+  if(!fid)return;
+  if(!AN.feats[fid])AN.feats[fid]={c:0,s:0};
+  if(addCount)AN.feats[fid].c+=addCount;
+  if(addSec)AN.feats[fid].s+=addSec;
+ }
+
+ function loadQ(){
+  try{
+   const k=qKey();if(k==="itaq:")return[];
+   const a=JSON.parse(localStorage.getItem(k)||"[]");
+   return Array.isArray(a)?a:[];
+  }catch(e){return[]}
+ }
+
+ function saveQ(arr){
+  try{
+   const k=qKey();if(k==="itaq:")return;
+   if(!arr.length)localStorage.removeItem(k);
+   else localStorage.setItem(k,JSON.stringify(arr.slice(-20)));
+  }catch(e){}
+ }
+
+ function snapshotToQueue(){
+  if(typeof ME0==="undefined"||!ME0||!ME0.roll)return;
+  if(window.IT_INSTANT)return;
+  const hasFeats=Object.keys(AN.feats).length>0;
+  if(AN.sec<=0&&!hasFeats&&!AN.newSess)return;
+  if(!AN.sid)AN.sid=uid();
+  const item={
+   bid:uid(),
+   sid:AN.sid,
+   newSession:!!AN.newSess,
+   date:curDate(),
+   sec:AN.sec,
+   feats:AN.feats
+  };
+  AN.sec=0;AN.feats={};AN.newSess=false;
+  const q=loadQ();
+  q.push(item);
+  saveQ(q);
+ }
+
+ async function syncQueue(force){
+  if(AN.busy||window.IT_OFFLINE||window.IT_INSTANT)return;
+  if(typeof TOKEN==="undefined"||!TOKEN||TOKEN==="offline")return;
+  if(typeof ME0==="undefined"||!ME0||!ME0.roll)return;
+  if(typeof navigator!=="undefined"&&navigator.onLine===false)return;
+  snapshotToQueue();
+  const q=loadQ();
+  if(!q.length)return;
+  if(!force&&Date.now()-AN.flushAt<15000)return;
+  AN.busy=true;AN.flushAt=Date.now();
+  const batch=q.slice(0,15);
+  try{
+   const r=await call("usage",{items:batch},true);
+   if(r&&r.ok){
+    const sentIds=new Set(batch.map(x=>x.bid));
+    const rem=loadQ().filter(x=>!sentIds.has(x.bid));
+    saveQ(rem);
+   }
+  }catch(e){}
+  finally{AN.busy=false}
+ }
+
+ function onViewChange(explicitFeat){
+  if(typeof ME0==="undefined"||!ME0||!ME0.roll)return;
+  const f=explicitFeat||detectFeat();
+  if(!f)return;
+  AN.lastAct=Date.now();
+  if(f!==AN.curFeat){
+   AN.curFeat=f;
+   bumpFeat(f,1,0);
+  }
+ }
+
+ function onEvent(fid){
+  if(typeof ME0==="undefined"||!ME0||!ME0.roll)return;
+  AN.lastAct=Date.now();
+  bumpFeat(fid,1,0);
+  if(fid==="cgpa"||fid==="wotd")AN.curFeat=fid;
+ }
+
+ function tick(){
+  if(typeof ME0==="undefined"||!ME0||!ME0.roll)return;
+  if(window.IT_INSTANT)return;
+  if(document.hidden)return;
+  if(Date.now()-AN.lastAct>300000)return; // ৫ মিনিট নিষ্ক্রিয় থাকলে সময় গণনা বিরতি
+  const f=detectFeat();
+  if(f!==AN.curFeat){AN.curFeat=f;bumpFeat(f,1,0)}
+  AN.sec+=1;
+  bumpFeat(AN.curFeat||"home",0,1);
+  if(AN.sec>=60&&!window.IT_OFFLINE)syncQueue(false);
+ }
+
+ function init(){
+  if(AN.inited)return;
+  AN.inited=true;
+  AN.sid=uid();AN.newSess=true;AN.lastAct=Date.now();
+  ["click","keydown","touchstart","scroll"].forEach(ev=>{
+   document.addEventListener(ev,()=>{AN.lastAct=Date.now()},{passive:true,capture:true});
+  });
+  document.addEventListener("click",e=>{
+   const t=e.target;if(!t||!t.closest)return;
+   if(t.closest("[data-cg],[data-cgadd],[data-cgdel],.cgpa"))onEvent("cgpa");
+   else if(t.closest(".wotd,[data-wotd]"))onEvent("wotd");
+  },true);
+  document.addEventListener("visibilitychange",()=>{
+   if(document.hidden){
+    AN.hiddenAt=Date.now();
+    snapshotToQueue();
+    syncQueue(true);
+   }else{
+    AN.lastAct=Date.now();
+    if(AN.hiddenAt&&Date.now()-AN.hiddenAt>900000){AN.sid=uid();AN.newSess=true}
+    AN.hiddenAt=0;
+    onViewChange();
+    syncQueue(false);
+   }
+  });
+  addEventListener("pagehide",()=>{snapshotToQueue();syncQueue(true)});
+  addEventListener("online",()=>{setTimeout(()=>syncQueue(true),2000)});
+  AN.timer=setInterval(tick,1000);
+ }
+
+ window.anTrackInit=function(){init();onViewChange();setTimeout(()=>syncQueue(true),3500)};
+ window.anTrackView=onViewChange;
+ window.anTrackEvent=onEvent;
+ window.anTrackFlush=function(){snapshotToQueue();return syncQueue(true)};
+})();
+
 /* শেল (GitHub Pages-এর হোম-স্ক্রিন অ্যাপ) — এর ভেতরে খোলা হলে তার origin */
 const SHELLO=(()=>{try{const a=location.ancestorOrigins;const o=a&&a.length?a[a.length-1]:"";return /^https:\/\/[a-z0-9-]+\.github\.io$|^http:\/\/localhost(:\d+)?$/.test(o)&&window.top!==window?o:""}catch(e){return""}})();
 /* শিক্ষার্থী-অ্যাপ ⇄ অ্যাডমিন: শেল থাকলে শেলের ফ্রেম বদলায়, না থাকলে পুরো পাতা */
@@ -3118,7 +3306,7 @@ function loginView(host,title,sub,onDone,isAdmin){
  };draw()}
 
 /* ===== শিক্ষার্থী অ্যাপ চালু ===== */
-const QUIET={progress:1,profilePhotoGet:1,linkPhotos:1};
+const QUIET={progress:1,profilePhotoGet:1,linkPhotos:1,usage:1};
 const call=(a,p,q)=>rpc("api",a,p,q||QUIET[a]).then(r=>{if(r&&r.auth&&TOKEN){setTok(null);try{localStorage.removeItem("itc")}catch(e){}relaunch(T("আবার লগইন করুন"))}return r});
 /* ===== লগআউট: আগে সতর্কবার্তা; হ্যাঁ দিলে অগ্রগতি পাঠিয়ে, ফোনের কপি মুছে, লগইন পাতায় ফেরা =====
    আগে location.reload() হতো — Google-এর ফ্রেমের ভেতরে সেটা ফাঁকা এক-রঙা পর্দা দেখাত। এখন খোলস থাকলে খোলস নতুন করে খোলে,
@@ -3127,6 +3315,7 @@ async function logoutAsk(){
  const ok=await confirmBox({icon:"🚪",danger:true,title:"লগআউট করবেন?",body:"এই ফোন থেকে আপনার আইডি বের হয়ে যাবে। আবার ঢুকতে আইডি আর PIN লাগবে।",
   list:["পড়ার অগ্রগতি, নোট ও বুকমার্ক সার্ভারে রাখা আছে — আবার ঢুকলে ফিরে আসবে","এই ফোনে রাখা অফলাইন কপি মুছে যাবে"],ok:"হ্যাঁ, লগআউট",no:"না, থাকি"});
  if(!ok)return;toast("লগআউট হচ্ছে…");
+ try{if(typeof anTrackFlush==="function")await withTimeout(anTrackFlush(),4000)}catch(e){}
  try{progLocal();const s=progSend();if(s!==LASTP&&ME0.roll)await withTimeout(call("progress",{progress:JSON.parse(s),final:true},true),8000)}catch(e){}
  offClear();if(typeof pcClear==="function")pcClear();try{await withTimeout(call("logout",{},true),8000)}catch(e){}
  try{localStorage.removeItem("itk");localStorage.removeItem("itc");localStorage.removeItem(SVK())}catch(e){}
@@ -3147,6 +3336,7 @@ function applyBoot(d){
   /* নতুন ফোনে আগের বাছাই করা ভাষা ও ফন্ট — এই ফোনে নিজে বাছাই করা থাকলে সেটাই থাকে */
   try{if(p.ui.lang&&LANGS.some(x=>x[0]===p.ui.lang)&&!localStorage.getItem("itlang")&&p.ui.lang!==LANG){if(p.ui.uif)localStorage.setItem("itfont:"+p.ui.lang,p.ui.uif);langSet(p.ui.lang)}}catch(e){}}
  S.reports=(d.reports||[]).map(r=>({...r,me:1}));
+ if(typeof anTrackInit==="function")anTrackInit();
 }
 let PT_=null,LASTP="",BOOTD=null;
 /* ================= অফলাইন =================
