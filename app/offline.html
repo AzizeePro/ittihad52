@@ -1069,8 +1069,8 @@ body.t-dark .vfig,body.t-dark .vimg,body.t-dark .vimg-big{background:#1e1b18}
 .mk-bar{display:flex;margin:8px 0 4px}.mk-bar i{flex:none}.mk-bar u{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--goldsoft),var(--goldsoft) 4px,transparent 4px,transparent 8px);flex:none}
 .mk-talk{background:var(--goldsoft);border-radius:12px;padding:10px 12px;line-height:1.7;margin:6px 0}
 .mk-wt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mk-wt>span{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px}
-.mk-e{display:grid;grid-template-columns:1fr 80px 104px 36px;gap:6px;align-items:center}
-@media(max-width:480px){.mk-e{grid-template-columns:1fr 70px 36px}.mk-e select{grid-column:1/3}.mk-x{grid-template-columns:1fr}}
+.mk-e{display:grid;grid-template-columns:1fr 72px 72px 100px 36px;gap:6px;align-items:center}.mk-e.mk-rh{font-size:12px;color:var(--mute)}.mk-e .pf-i.bad{border-color:#b3261e;background:#fdecea}
+@media(max-width:480px){.mk-e{grid-template-columns:1fr 1fr 1.2fr 36px;padding-bottom:8px;border-bottom:1px solid var(--line)}.mk-e>input:first-child{grid-column:1/4;grid-row:1}.mk-e>.ib{grid-column:4;grid-row:1}.mk-e.mk-rh{display:none}.mk-e input[data-mke$=":max"]::placeholder,.mk-e input[data-mke$=":got"]::placeholder{font-size:12px}.mk-x{grid-template-columns:1fr}}
 .mk-x[hidden]{display:none}
 /* v0.46 💰 আয়-ব্যয় */
 .fin-in b{color:#1e7a46}.fin-out b{color:#b3261e}.fin-neg{color:#b3261e}.fin-pos{color:#1e7a46}
@@ -1094,6 +1094,23 @@ body.t-dark .vfig,body.t-dark .vimg,body.t-dark .vimg-big{background:#1e1b18}
 .tk-sec summary{cursor:pointer;padding:8px 0;list-style:none}.tk-sec summary::-webkit-details-marker{display:none}.tk-sec+.tk-sec{border-top:1px solid var(--line)}
 .tk-note{display:block;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}.tk-nb{white-space:pre-wrap;margin:4px 0}
 .tk-home{border-inline-start:4px solid var(--gold)}
+/* v0.51 আয়-ব্যয়: সময়কাল, চার্ট */
+.fin-pk{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.fin-pk .chip{flex:none}
+.fin-rg{gap:8px;margin-top:8px;flex-wrap:wrap}.fin-rg label{flex:1;min-width:130px;display:grid;gap:2px}
+.fin-sub{margin-top:8px}.fin-sub b{font-size:14px}
+.fin-dh{display:flex;justify-content:space-between}
+.fch-sc{overflow-x:auto;margin:4px -4px 0;padding:0 4px}.fch{display:block;min-width:100%}
+.fch text{font-size:10px;fill:var(--mute)}.fch-ax{stroke:var(--line);stroke-width:1}.fch-gr{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.fch-in{fill:#1e7a46;background:#1e7a46}.fch-out{fill:#c0392b;background:#c0392b}
+.fch-g{cursor:pointer;outline:none}.fch-g.on rect:first-of-type,.fch-g:hover rect:first-of-type{fill:var(--chip)}
+.fch-lg{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:4px}.fch-lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+.prog.fin-pr-in i{background:#1e7a46}.prog.fin-pr-out i{background:#c0392b}
+body.t-dark .fch-in,body.t-night .fch-in,body.t-dark .prog.fin-pr-in i,body.t-night .prog.fin-pr-in i{fill:#4aa3df;background:#4aa3df}
+body.t-dark .fch-out,body.t-night .fch-out,body.t-dark .prog.fin-pr-out i,body.t-night .prog.fin-pr-out i{fill:#e8664f;background:#e8664f}
+body.t-dark .fin-in b,body.t-night .fin-in b,body.t-dark .fin-pos,body.t-night .fin-pos{color:#4cc38a}body.t-dark .fin-out b,body.t-night .fin-out b,body.t-dark .fin-neg,body.t-night .fin-neg{color:#ff7a6b}
+.tk-note.pin{border-inline-start:3px solid var(--gold,#c9a227)}.tk-sum .mk-nums b{font-size:18px}
+.mk-e .ib{background:var(--chip);color:var(--ink);width:36px;height:36px;border-radius:10px}
+.me-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.me-tile{display:grid;gap:2px;justify-items:start;text-align:start;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:inherit;cursor:pointer}.me-tile:active{transform:scale(.98)}.me-ti{font-size:22px;line-height:1}.me-tile b{font-size:15px}
 .lg{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 10%,rgba(226,193,113,.25),transparent 40%),linear-gradient(160deg,#7a1f2b,#3a0f17)}
 .lgc{background:var(--card);border-radius:24px;padding:26px 22px;width:min(380px,100%);display:grid;gap:10px;text-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .lgc h1{font-size:24px}.lgc input{width:100%;text-align:center;font-size:18px;padding:12px}.lgc .btn{width:100%;min-height:48px;font-size:16px}
@@ -2255,11 +2272,9 @@ function vMe(M){
  M.innerHTML=`<div class="card prof"><div class="av ${S.prof&&S.prof.photoURL?"has":""}" style="${S.prof&&S.prof.photoURL?`background-image:url(${S.prof.photoURL})`:""}">${S.prof&&S.prof.photoURL?"":esc((ME0.name||"?")[0])}</div><div style="flex:1"><b class="hd" style="font-size:18px">${esc(ME0.name)}</b><div class="small mute">Roll <span class="en">${esc(ME0.roll)}</span> · আল-ইত্তিহাদ ৫২</div></div>${S.payOn?`<span class="pill ${isPrem(ME0)?"pro":""}">${isPrem(ME0)?"✦ Premium":"Free"}</span>`:""}</div>
  ${ME0.sw&&!window.IT_OFFLINE?`<div class="card swc"><div class="swc-i">🛡️</div><div style="flex:1"><b>${esc(ME0.rn||"")} হিসেবে আপনার কাজ</b><div class="small mute">এক চাপে আপনার কাজের প্যানেলে যান — কাজ শেষে «↩ শিক্ষার্থী-অ্যাপ» চাপলে আবার এখানে</div></div><button class="btn gold" data-toadmin="1">🛠️ কাজের প্যানেল</button></div>`:""}
  ${acc("profile")==="ok"?`<button class="card linkc pf-link" data-go="profile"><span class="ring sm" style="--p:${Math.max(profPct(),4)}"><span class="en">${profPct()}%</span></span><span style="flex:1"><b>🪪 আমার প্রোফাইল</b><div class="small mute">${profPct()>=100?"✅ ১০০% সম্পূর্ণ — চমৎকার!":S.prof&&S.prof.ver>0?"আর কয়েকটা তথ্য দিলেই ১০০% — দেখো বা বদলাও":"নিজের তথ্য গুছিয়ে রাখো — ১০০% সম্পূর্ণ করো"}</div></span><span>→</span></button>`:""}
- ${acc("marks")==="ok"?`<button class="card linkc" data-go="marks"><span style="flex:1"><b>🧮 আমার নম্বর</b><div class="small mute">কোন মূল্যায়নে কত পেলেন, কত বাকি, লক্ষ্যে পৌঁছাতে কত লাগবে — নিজের হিসাব</div></span><span>→</span></button>`:""}
+ ${(()=>{const T=[acc("marks")==="ok"&&["marks","🧮","আমার নম্বর","কত পেলাম, কত বাকি"],acc("tasks")==="ok"&&["tasks","✅","নোট ও কাজ","আজকের কাজ, নোট"],acc("finance")==="ok"&&["finance","💰","আয়-ব্যয়","দিন-মাস-বছরের হিসাব"],linksOn()&&["links","🔗","লিংক ও গ্রুপ","বিভাগ, ফলাফল, গ্রুপ"]].filter(Boolean);
+  return T.length?`<div class="card"><h3>🗂️ আমার খাতা <small class="mute">শুধু আপনি দেখেন</small></h3><div class="me-tiles">${T.map(t=>`<button class="me-tile" data-go="${t[0]}" type="button"><span class="me-ti">${t[1]}</span><b>${t[2]}</b><span class="small mute">${t[3]}</span></button>`).join("")}</div></div>`:""})()}
  ${acc("report")==="ok"?`<button class="card linkc sug-card" data-sugopen="1" type="button"><span style="flex:1"><b>🛠️ কোথাও ভুল দেখলেন?</b><div class="small mute">রুটিন, শিক্ষক, সিলেবাস, নম্বর-কাঠামো… সঠিকটা জানান — যাচাই করে ঠিক করা হবে</div></span><span>→</span></button>`:""}
- ${acc("tasks")==="ok"?`<button class="card linkc" data-go="tasks"><span style="flex:1"><b>✅ নোট ও কাজ</b><div class="small mute">অ্যাসাইনমেন্ট, জমার তারিখ, ক্লাসের নোট — হোমে «আজকের কাজ»</div></span><span>→</span></button>`:""}
- ${acc("finance")==="ok"?`<button class="card linkc" data-go="finance"><span style="flex:1"><b>💰 আমার আয়-ব্যয়</b><div class="small mute">টাকা কোথা থেকে এলো, কোথায় গেল — মাসভিত্তিক হিসাব, শুধু আপনার</div></span><span>→</span></button>`:""}
- ${linksOn()?`<button class="card linkc" data-go="links"><span style="flex:1"><b>🔗 দরকারি লিংক ও 💬 গ্রুপ</b><div class="small mute">বিভাগ, ফলাফল, স্যারদের হোয়াটসঅ্যাপ/টেলিগ্রাম গ্রুপ — এক জায়গায়</div></span><span>→</span></button>`:""}
  ${myMarks()}
  <div class="card"><h3>📈 আমার অগ্রগতি</h3><div class="stats"><div><b>${pct}%</b><span>পড়া</span></div><div><b>${S.knownB.size}</b><span>বাইত মুখস্থ</span></div><div><b>${S.knownW.size}</b><span>শব্দ শেখা</span></div></div></div>
  ${S.payOn?`<button class="card linkc" data-go="plans"><span><b>✦ প্যাকেজ ও পেমেন্ট</b><div class="small mute">${isPrem(ME0)?"প্রিমিয়াম চালু":freeMonth()?"ফ্রি মাস চলছে":"ফ্রি প্যাকেজ"}</div></span><span>→</span></button>`:""}
@@ -3169,7 +3184,7 @@ const BD={
    সব ঘর ঐচ্ছিক। প্রতিটা ঘরের পাশে 📋 কপি; «বেছে কপি» দিয়ে কয়েকটা একসাথে।
    সংবেদনশীল ঘর (NID, জন্মনিবন্ধন, বাবা-মায়ের NID): বুটে আসে শুধু মাস্ক (•••• ৮৯০); দেখতে/কপি করতে PIN আবার লাগে,
    দেখা মান শুধু মেমরিতে ৩ মিনিট থাকে — ফোনে (localStorage/খসড়া/অফলাইন কপি) কখনো লেখা হয় না। */
-const PROF_DISC="তোমার তথ্য সার্ভারে তোমার আইডির সাথে সংরক্ষিত থাকে — অন্য ফোনে লগইন করলেও ফিরে পাবে। অন্য শিক্ষার্থী দেখতে পায় না; NID-এর মতো তথ্য এনক্রিপ্ট করা থাকে, শুধু মালিকের বিশেষ অনুমতিতে দেখা যায় (প্রতিবার লগ হয়)।";
+const PROF_DISC="তোমার তথ্য সার্ভারে তোমার আইডির সাথে সংরক্ষিত থাকে — অন্য ফোনে লগইন করলেও ফিরে পাবে। অন্য শিক্ষার্থী দেখতে পায় না।";
 const BLOODS=["A+","A−","B+","B−","O+","O−","AB+","AB−"];
 /* সার্ভারের রেজিস্ট্রি না এলে (খুব পুরনো ফোন-কপি) ন্যূনতম তালিকা */
 const PF_FALLBACK=[{id:"me",t:"🪪 ব্যক্তিগত তথ্য",f:[["name_bn","পূর্ণ নাম (বাংলা)","t","c"],["name_en","Full name (English)","en","c"],["phone","মোবাইল নম্বর","tel","c"],["email","ইমেইল","email","c"]]}];
@@ -3332,10 +3347,10 @@ function vMarks(M){
  const L=COURSES.filter(c=>c.acc!=="hidden");
  M.innerHTML=`<div class="sec"><h2>🧮 আমার নম্বর</h2><span class="small mute en">${esc(S.mk.session||"")}</span></div>
  <p class="small mute" style="margin:0 4px 10px">নিজের পাওয়া নম্বর লিখে রাখুন — কত পেলেন, কত বাকি, লক্ষ্যে পৌঁছাতে কত লাগবে, সব নিজে থেকে হিসাব হবে। শুধু আপনিই দেখেন।</p>
- ${L.map(c=>{const cur=mkCur(c.id);if(!cur)return `<button class="card mk-ov" data-mkc="${c.id}" style="--c:${c.c}"><div class="mk-h"><span class="en cd">${esc(c.code)}</span><b>${esc(cName(c,1))}</b></div><div class="small mute">নম্বর-কাঠামো এখনো দেওয়া হয়নি · চাইলে নিজে সাজিয়ে নিন →</div></button>`;
+ ${L.map(c=>{const cur=mkCur(c.id);if(!cur)return `<button class="card mk-ov" data-mkc="${c.id}" style="--c:${c.c}"><div class="mk-h"><span class="en cd">${esc(c.code)}</span><b>${esc(cName(c,1))}</b></div><div class="small mute">এখনো কিছু রাখা নেই · চাপুন, CT/অ্যাসাইনমেন্টের পূর্ণমান আর কত পেলেন লিখুন →</div></button>`;
   const o=mkCalc(cur.comps,cur.rows,cur.target),f=mkCalc(cur.comps,cur.rows,0,"f");
   return `<button class="card mk-ov" data-mkc="${c.id}" style="--c:${c.c}"><div class="mk-h"><span class="en cd">${esc(c.code)}</span><b>${esc(cName(c,1))}</b>${cur.custom?`<span class="pill">নিজের কাঠামো</span>`:""}${cur.newer?`<span class="pill w">নতুন কাঠামো</span>`:""}</div>
-  <div class="mk-nums"><div><b class="en">${o.got}/${o.doneMax||0}</b><span>পেয়েছি / সম্পন্ন</span></div><div><b class="en">${o.total}</b><span>মোট নম্বর</span></div><div><b class="en">${o.remMax}</b><span>বাকি</span></div></div>
+  <div class="mk-nums"><div><b class="en">${o.got}/${o.doneMax||0}</b><span>পেয়েছি / যত হয়েছে</span></div><div><b class="en">${o.total}</b><span>মোট নম্বর</span></div><div><b class="en">${o.remMax}</b><span>বাকি</span></div></div>
   ${f.count?`<div class="small mute" style="margin-top:6px">ফর্মেটিভ: ${bn(f.done)}/${bn(f.count)}টি সম্পন্ন${f.pctDone!=null?` · ${bn(f.pctDone)}%`:""}</div><div class="prog"><i style="width:${Math.max(2,f.total?f.doneMax/f.total*100:0)}%"></i></div>`:""}
   ${cur.target?`<div class="small" style="margin-top:6px">🎯 লক্ষ্য ${bn(cur.target)}% · ${o.status==="done"?"✅ নিশ্চিত":o.status==="ok"?`বাকিতে গড়ে ${bn(o.needAvg)}% লাগবে`:o.status==="hard"?"লক্ষ্যটা একটু সাজিয়ে নিন":"—"}</div>`:""}</button>`}).join("")}`;
  M.querySelectorAll("[data-mkc]").forEach(b=>b.onclick=()=>{navPush();S.mkC=b.dataset.mkc;S.mkEdit=!mkCur(S.mkC);render();window.scrollTo(0,0)})}
@@ -3357,13 +3372,13 @@ function vMarkCourse(M,cid){const c=CI(cid),cur=mkCur(cid)||{comps:[],rows:{},ta
  if(S.mkEdit)return vMarkEdit(M,cid,cur);
  M.innerHTML=`<div class="card chero mk-hero" style="--c:${c.c}"><span class="en cd">${esc(c.code)}</span><h2 style="font-size:19px;margin:4px 0 0">${esc(cName(c,1))}</h2><div class="small mute">${cur.custom?"আপনার নিজের সাজানো কাঠামো":"বিভাগের নম্বর-কাঠামো"}${!cur.custom&&mkScheme(cid)&&mkScheme(cid).note?" · "+esc(mkScheme(cid).note):""}</div></div>
  ${cur.newer?`<div class="card pf-note">🔔 এই কোর্সের নম্বর-কাঠামো হালনাগাদ হয়েছে (সংস্করণ ${bn(cur.newer.ver)})। আপনার রাখা নম্বর আগের কাঠামোতেই আছে — চাইলে নতুনটায় নিন, মিলে যাওয়া অংশের নম্বর থেকে যাবে। <button class="btn sm gold" id="mknew" type="button" style="margin-top:6px">নতুন কাঠামোয় নিন</button></div>`:""}
- <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">নম্বর লিখুন</h3><span class="small mute" id="mkst" data-obk="mk:${cid}">${S.mk.map[cid]?obState("mk:"+cid):""}</span></div>
- <div class="mk-rows"><div class="mk-r mk-rh"><span>মূল্যায়ন</span><span>পূর্ণমান</span><span>প্রাপ্ত</span></div>
+ <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">কত পেলাম <small class="mute">— «পেয়েছি» ঘরে লিখুন</small></h3><span class="small mute" id="mkst" data-obk="mk:${cid}">${S.mk.map[cid]?obState("mk:"+cid):""}</span></div>
+ <div class="mk-rows"><div class="mk-r mk-rh"><span>মূল্যায়ন</span><span>পূর্ণমান</span><span>পেয়েছি</span></div>
  ${cur.comps.map(x=>{const r=cur.rows[x.id]||{};return `<div class="mk-r"><span><b>${esc(x.name)}</b>${x.kind==="s"?` <span class="pill">সামেটিভ</span>`:""}<button type="button" class="mk-more" data-mkmore="${esc(x.id)}" aria-label="তারিখ ও নোট">${r.date||r.note?"🗓️":"＋"}</button></span><span class="en">${x.max}</span><input class="pf-i enfield" inputmode="decimal" data-mkg="${esc(x.id)}" value="${r.got===""||r.got==null?"":r.got}" placeholder="—" aria-label="${esc(x.name)}: প্রাপ্ত নম্বর"></div>
   <div class="mk-x" id="mkx-${esc(x.id)}" ${r.date||r.note?"":"hidden"}><input type="date" class="pf-i enfield" data-mkd="${esc(x.id)}" value="${esc(r.date||"")}"><input class="pf-i" data-mkn="${esc(x.id)}" value="${esc(r.note||"")}" maxlength="200" placeholder="নোট (ঐচ্ছিক)"></div>`}).join("")}</div></div>
  <div class="card"><h3>🎯 লক্ষ্য</h3><div class="row" style="gap:6px;flex-wrap:wrap">${[70,75,80,85,90].map(t=>`<button type="button" class="chip ${cur.target===t?"on":""}" data-mkt="${t}">${bn(t)}%</button>`).join("")}<input class="pf-i enfield" style="width:90px" inputmode="decimal" id="mktc" placeholder="অন্য %" value="${cur.target&&![70,75,80,85,90].includes(cur.target)?cur.target:""}">${cur.target?`<button type="button" class="chip" data-mkt="0">লক্ষ্য সরান</button>`:""}</div></div>
  <div class="card" id="mkres">${mkResHTML(cur)}</div>
- <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" type="button" id="mkedit">✏️ ${cur.custom?"নিজের কাঠামো বদলান":"নিজের মতো সাজান"}</button>${cur.custom&&mkScheme(cid)?`<button class="btn sm ghost" type="button" id="mkadm">↩ বিভাগের কাঠামোয় ফিরুন</button>`:""}</div>
+ <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" type="button" id="mkedit">✏️ ${cur.custom?"মূল্যায়ন যোগ/বদল":"নিজের মতো সাজান"}</button>${cur.custom&&mkScheme(cid)?`<button class="btn sm ghost" type="button" id="mkadm">↩ বিভাগের কাঠামোয় ফিরুন</button>`:""}</div>
  ${!cur.custom&&mkScheme(cid)&&acc("report")==="ok"?`<button type="button" class="sug-link" id="mksug">🛠️ বিভাগের কাঠামোয় ভুল মনে হচ্ছে? সঠিকটা জানান</button>`:""}`;
  const live=()=>{const m=S.mk.map[cid]||cur;const b=$("#mkres");if(b)b.innerHTML=mkResHTML(m)};
  M.querySelectorAll("[data-mkg]").forEach(i=>i.oninput=()=>{const id=i.dataset.mkg,x=cur.comps.find(z=>z.id===id);let v=i.value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).trim();
@@ -3380,17 +3395,20 @@ function vMarkCourse(M,cid){const c=CI(cid),cur=mkCur(cid)||{comps:[],rows:{},ta
  const ba=$("#mkadm");if(ba)ba.onclick=async()=>{if(!await confirmBox({icon:"↩",title:"বিভাগের কাঠামোয় ফিরবেন?",body:"আপনার নিজের সাজানো অংশগুলো সরে যাবে; নাম মিলে যাওয়া অংশের নম্বর থেকে যাবে।",ok:"হ্যাঁ, ফিরুন",no:"না"}))return;
   const m=mkMine(cid),sc=mkScheme(cid),keep={};sc.comps.forEach(x=>{if(m.rows[x.id])keep[x.id]=m.rows[x.id]});Object.assign(m,{comps:JSON.parse(JSON.stringify(sc.comps)),rows:keep,custom:false,sver:sc.ver});keepScroll(()=>vMarkCourse(M,cid));mkSaveSoon(cid,0)}}
 /* নিজের মতো কাঠামো: অংশ যোগ/বাদ, নাম, পূর্ণমান, ধরন — শুধু নিজের জন্য */
-function vMarkEdit(M,cid,cur){const c=CI(cid);S.mkDraft=S.mkDraft&&S.mkDraft.cid===cid?S.mkDraft:{cid,comps:JSON.parse(JSON.stringify(cur.comps.length?cur.comps:[{id:"c1",name:"",max:"",kind:"f"}]))};const D=S.mkDraft.comps;
- M.innerHTML=`<div class="card chero mk-hero" style="--c:${c.c}"><span class="en cd">${esc(c.code)}</span><h2 style="font-size:19px;margin:4px 0 0">✏️ নিজের মতো সাজান</h2><div class="small mute">শুধু আপনার হিসাবের জন্য — বিভাগের কাঠামো বা অন্য কারো ওপর কোনো প্রভাব নেই।</div></div>
- <div class="card"><div class="mk-rows">${D.map((x,i)=>`<div class="mk-e"><input class="pf-i" data-mke="${i}:name" value="${esc(x.name)}" maxlength="60" placeholder="মূল্যায়নের নাম (যেমন CT 1)"><input class="pf-i enfield" data-mke="${i}:max" inputmode="decimal" value="${esc(x.max)}" placeholder="পূর্ণমান"><select class="pf-i" data-mke="${i}:kind"><option value="f" ${x.kind!=="s"?"selected":""}>ফর্মেটিভ</option><option value="s" ${x.kind==="s"?"selected":""}>সামেটিভ</option></select><button type="button" class="ib sm" data-mkdel="${i}" aria-label="বাদ দিন">✕</button></div>`).join("")}</div>
- <button type="button" class="btn sm ghost" id="mkadd" style="margin-top:8px">＋ অংশ যোগ করুন</button><div class="small mute" style="margin-top:8px">মোট: <b class="en" id="mksum">${r2(D.reduce((a,x)=>a+(+x.max||0),0))}</b></div></div>
- <div class="row" style="gap:8px"><button class="btn gold" type="button" id="mkok">সংরক্ষণ</button>${cur.comps.length?`<button class="btn ghost" type="button" id="mkno">বাতিল</button>`:""}</div>`;
- M.querySelectorAll("[data-mke]").forEach(i=>i.oninput=i.onchange=()=>{const[n,k]=i.dataset.mke.split(":");D[+n][k]=k==="max"?i.value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)):i.value;const s=$("#mksum");if(s)s.textContent=r2(D.reduce((a,x)=>a+(+x.max||0),0))});
+function vMarkEdit(M,cid,cur){const c=CI(cid);S.mkDraft=S.mkDraft&&S.mkDraft.cid===cid?S.mkDraft:{cid,comps:(cur.comps.length?JSON.parse(JSON.stringify(cur.comps)):[{id:"c1",name:"",max:"",kind:"f"}]).map(x=>{const r=cur.rows[x.id];return{...x,got:r&&r.got!==""&&r.got!=null?r.got:""}})};const D=S.mkDraft.comps;
+ M.innerHTML=`<div class="card chero mk-hero" style="--c:${c.c}"><span class="en cd">${esc(c.code)}</span><h2 style="font-size:19px;margin:4px 0 0">${cur.comps.length?"✏️ মূল্যায়ন যোগ/বদল":"🧮 নম্বর লিখুন"}</h2><div class="small mute">শুধু আপনার হিসাবের জন্য — বিভাগের কাঠামো বা অন্য কারো ওপর কোনো প্রভাব নেই।</div></div>
+ <div class="card pf-note small">প্রতিটা মূল্যায়নের (CT, অ্যাসাইনমেন্ট, উপস্থিতি, মিডটার্ম, ফাইনাল…) <b>পূর্ণমান</b> আর যা <b>পেয়েছেন</b> লিখুন। স্যার যে নম্বর আগেই জানিয়েছেন সেটা এখনই বসান; যেটা এখনো হয়নি, «পেয়েছি» খালি রাখুন — বাকি কত লাগবে অ্যাপ নিজে হিসাব করবে।</div>
+ <div class="card"><div class="mk-rows"><div class="mk-e mk-rh"><span>মূল্যায়ন</span><span>পূর্ণমান</span><span>পেয়েছি</span><span>ধরন</span><span></span></div>${D.map((x,i)=>`<div class="mk-e"><input class="pf-i" data-mke="${i}:name" value="${esc(x.name)}" maxlength="60" placeholder="নাম (যেমন CT 1)" aria-label="মূল্যায়নের নাম"><input class="pf-i enfield" data-mke="${i}:max" inputmode="decimal" value="${esc(x.max)}" placeholder="পূর্ণমান" aria-label="পূর্ণমান"><input class="pf-i enfield" data-mke="${i}:got" inputmode="decimal" value="${esc(x.got)}" placeholder="পেয়েছি" aria-label="পেয়েছি"><select class="pf-i" data-mke="${i}:kind" aria-label="ধরন"><option value="f" ${x.kind!=="s"?"selected":""}>ফর্মেটিভ</option><option value="s" ${x.kind==="s"?"selected":""}>সামেটিভ</option></select><button type="button" class="ib sm" data-mkdel="${i}" aria-label="বাদ দিন">✕</button></div>`).join("")}</div>
+ <button type="button" class="btn sm ghost" id="mkadd" style="margin-top:8px">＋ আরেকটা মূল্যায়ন</button><div class="small" style="margin-top:8px">মোট পূর্ণমান <b class="en" id="mksum">${r2(D.reduce((a,x)=>a+(+x.max||0),0))}</b> · পেয়েছি <b class="en" id="mkgs">${r2(D.reduce((a,x)=>a+(x.got===""?0:+x.got||0),0))}</b></div></div>
+ <div class="row" style="gap:8px"><button class="btn gold" type="button" id="mkok" style="flex:1">✓ সংরক্ষণ করে হিসাব দেখুন</button>${cur.comps.length?`<button class="btn ghost" type="button" id="mkno">বাতিল</button>`:""}</div>`;
+ M.querySelectorAll("[data-mke]").forEach(i=>i.oninput=i.onchange=()=>{const[n,k]=i.dataset.mke.split(":");D[+n][k]=k==="max"||k==="got"?i.value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).trim():i.value;const s=$("#mksum");if(s)s.textContent=r2(D.reduce((a,x)=>a+(+x.max||0),0));const g=$("#mkgs");if(g)g.textContent=r2(D.reduce((a,x)=>a+(x.got===""?0:+x.got||0),0));
+  if(k==="got"||k==="max"){const x=D[+n],gi=M.querySelector(`[data-mke="${n}:got"]`);if(gi)gi.classList.toggle("bad",x.got!==""&&!(isFinite(+x.got)&&+x.got>=0&&(!(+x.max>0)||+x.got<=+x.max)))}});
  M.querySelectorAll("[data-mkdel]").forEach(b=>b.onclick=()=>{D.splice(+b.dataset.mkdel,1);keepScroll(()=>vMarkEdit(M,cid,cur))});
- $("#mkadd").onclick=()=>{let n=D.length+1;while(D.some(x=>x.id==="c"+n))n++;D.push({id:"c"+n,name:"",max:"",kind:"f"});keepScroll(()=>vMarkEdit(M,cid,cur))};
+ $("#mkadd").onclick=()=>{let n=D.length+1;while(D.some(x=>x.id==="c"+n))n++;D.push({id:"c"+n,name:"",max:"",kind:"f",got:""});keepScroll(()=>vMarkEdit(M,cid,cur))};
  const no=$("#mkno");if(no)no.onclick=()=>{S.mkDraft=null;S.mkEdit=false;keepScroll(()=>vMarkCourse(M,cid))};
  $("#mkok").onclick=async()=>{const bad=D.find(x=>!String(x.name).trim()||!(+x.max>=0.5&&+x.max<=1000));if(!D.length||bad)return toast("প্রতিটা অংশের নাম আর পূর্ণমান (০.৫–১০০০) দিন");
-  const m=mkMine(cid),comps=D.map(x=>({id:x.id,name:String(x.name).trim(),max:r2(+x.max),kind:x.kind==="s"?"s":"f"})),keep={};comps.forEach(x=>{const r=m.rows[x.id];if(r&&!(r.got!==""&&+r.got>x.max))keep[x.id]=r});
+  const bg=D.find(x=>x.got!==""&&!(isFinite(+x.got)&&+x.got>=0&&+x.got<=+x.max));if(bg)return toast(`«${bg.name}»: পেয়েছি ০ থেকে ${bg.max}-এর মধ্যে দিন`);
+  const m=mkMine(cid),comps=D.map(x=>({id:x.id,name:String(x.name).trim(),max:r2(+x.max),kind:x.kind==="s"?"s":"f"})),keep={};D.forEach(x=>{const r=m.rows[x.id]||{};keep[x.id]={...r,got:x.got===""?"":r2(+x.got)};if(keep[x.id].got===""&&!r.date&&!r.note)delete keep[x.id]});
   Object.assign(m,{comps,rows:keep,custom:true,sver:0});S.mkDraft=null;S.mkEdit=false;mkSave(cid);keepScroll(()=>vMarkCourse(M,cid))}}
 
 /* ================= 💰 আমার আয়-ব্যয় (v0.46) =================
@@ -3423,22 +3441,73 @@ function finRm(it){S.fin.items=S.fin.items.filter(x=>x.id!==it.id);finCache();ob
 const finYM=()=>S.finM||today().slice(0,7);
 function finMonthName(ym){const[y,m]=ym.split("-").map(Number);try{return new Date(y,m-1,1).toLocaleDateString(typeof LOC==="function"?LOC():"bn-BD",{month:"long",year:"numeric"})}catch(e){return ym}}
 function finShift(ym,d){let[y,m]=ym.split("-").map(Number);m+=d;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return y+"-"+String(m).padStart(2,"0")}
+/* v0.51 সময়কাল: দিন / সপ্তাহ (শনি–শুক্র) / মাস / বছর / নিজের মতো — বিশুদ্ধ, টেস্ট করা (tests/finance.test.js) */
+const fD=d=>{const x=new Date(d+"T00:00:00");return x},fS=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+function fAdd(d,n){const x=fD(d);x.setDate(x.getDate()+n);return fS(x)}
+function finPeriod(kind,a,fr,to){a=a||today();
+ if(kind==="day")return{from:a,to:a};
+ if(kind==="week"){const w=(fD(a).getDay()+1)%7,f=fAdd(a,-w);return{from:f,to:fAdd(f,6)}}
+ if(kind==="year"){const y=a.slice(0,4);return{from:y+"-01-01",to:y+"-12-31"}}
+ if(kind==="range"){let f=fr||a,t=to||a;if(f>t)[f,t]=[t,f];return{from:f,to:t}}
+ const ym=a.slice(0,7),n=new Date(+ym.slice(0,4),+ym.slice(5,7),0).getDate();return{from:ym+"-01",to:ym+"-"+String(n).padStart(2,"0")}}
+function finShiftP(kind,a,d){a=a||today();if(kind==="day")return fAdd(a,d);if(kind==="week")return fAdd(a,7*d);if(kind==="year")return(+a.slice(0,4)+d)+a.slice(4);return finShift(a.slice(0,7),d)+"-01"}
+function finRange(items,from,to){let inc=0,exp=0,upto=0,n=0;const by={},byIn={},mt={},day={};
+ const span=Math.round((fD(to)-fD(from))/864e5)+1,monthly=span>62;
+ (items||[]).forEach(x=>{const a=+x.amount||0,d=String(x.date||"");if(d<=to)upto+=x.type==="in"?a:-a;if(d<from||d>to)return;n++;
+  const k=monthly?d.slice(0,7):d,b=day[k]||(day[k]={inc:0,exp:0});
+  if(x.type==="in"){inc+=a;b.inc+=a;byIn[x.cat]=(byIn[x.cat]||0)+a}else{exp+=a;b.exp+=a;by[x.cat]=(by[x.cat]||0)+a;mt[x.method||"cash"]=(mt[x.method||"cash"]||0)+a}});
+ const Lc=(o,t)=>Object.keys(o).map(k=>({cat:k,amt:fr2(o[k]),pct:t?fr2(o[k]/t*100):0})).sort((a,b)=>b.amt-a.amt);
+ const series=[];if(monthly){let m=from.slice(0,7);while(m<=to.slice(0,7)){const b=day[m]||{inc:0,exp:0};series.push({k:m,inc:fr2(b.inc),exp:fr2(b.exp)});m=finShift(m,1)}}
+ else{let d=from;while(d<=to){const b=day[d]||{inc:0,exp:0};series.push({k:d,inc:fr2(b.inc),exp:fr2(b.exp)});d=fAdd(d,1)}}
+ const top=series.reduce((m,s)=>s.exp>(m?m.exp:0)?s:m,null);
+ return{inc:fr2(inc),exp:fr2(exp),bal:fr2(inc-exp),upto:fr2(upto),count:n,span,monthly,cats:Lc(by,exp),incCats:Lc(byIn,inc),methods:Lc(mt,exp),series,avg:fr2(exp/Math.max(1,(()=>{const e=typeof today==="function"&&today()<to?today():to;if(e<from)return 1;return monthly?series.filter(s=>s.k<=e.slice(0,7)).length:Math.round((fD(e)-fD(from))/864e5)+1})())),top}}
+const fLoc=()=>typeof LOC==="function"?LOC():"bn-BD";
+function fDate(d,o){try{return fD(d).toLocaleDateString(fLoc(),o||{day:"numeric",month:"short"})}catch(e){return d}}
+function finPLabel(kind,p){if(kind==="day")return fDate(p.from,{weekday:"long",day:"numeric",month:"long",year:"numeric"});if(kind==="month")return finMonthName(p.from.slice(0,7));if(kind==="year")return bn(p.from.slice(0,4))+" সাল";return fDate(p.from)+" – "+fDate(p.to,{day:"numeric",month:"short",year:"numeric"})}
+/* চার্ট: আয় ও ব্যয় পাশাপাশি সরু বার, এক অক্ষ, প্রতিটা বারে হাত রাখলে/চাপলে মান */
+function finChart(R,md){const S2=R.series,K=md==="in"?"inc":"exp";if(!S2.length||(!R.inc&&!R.exp))return"";
+ const mx=Math.max(1,...S2.map(s=>s[K])),W=Math.max(300,S2.length*(S2.length>40?8:S2.length>14?14:26)),H=150,pad=4,bw=(W/S2.length),g=Math.max(1.5,Math.min(8,bw/2-2)),y=v=>H-18-(H-30)*v/mx;
+ const lab=s=>R.monthly?finMonthName(s.k):fDate(s.k,{weekday:"short",day:"numeric",month:"short"});
+ const every=Math.ceil(S2.length/(R.monthly?12:10));
+ const bars=S2.map((s,i)=>{const x=i*bw+bw/2;return `<g class="fch-g" tabindex="0"><title>${esc(lab(s))}: ${md==="in"?"আয় "+tk(s.inc):"খরচ "+tk(s.exp)}</title><rect x="${x-bw/2}" y="0" width="${bw}" height="${H}" fill="transparent"/>${s[K]?`<rect class="fch-${md==="in"?"in":"out"}" x="${x-g}" y="${y(s[K])}" width="${2*g}" height="${H-18-y(s[K])}" rx="3"/>`:""}${i%every===0?`<text x="${x}" y="${H-4}" text-anchor="middle">${esc(R.monthly?bn(+s.k.slice(5,7)):bn(+s.k.slice(8)))}</text>`:""}</g>`}).join("");
+ return `<div class="card"><h3>📈 ${R.monthly?"মাসে মাসে":"দিনে দিনে"} ${md==="in"?"আয়":"খরচ"}</h3><div class="fch-lg small">${[["out","খরচ"],["in","আয়"]].map(o=>`<button type="button" class="chip ${(md==="in")===(o[0]==="in")?"on":""}" data-fcm="${o[0]}">${o[1]}</button>`).join("")}<span class="mute" style="margin-inline-start:auto">সর্বোচ্চ ${tk(mx)}</span></div>
+ <div class="fch-sc"><svg class="fch" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="আয়-ব্যয়ের চার্ট"><line x1="0" x2="${W}" y1="${H-18}" y2="${H-18}" class="fch-ax"/><line x1="0" x2="${W}" y1="${y(mx/2)}" y2="${y(mx/2)}" class="fch-gr"/>${bars}</svg></div>
+ <div class="small mute" id="fchtip">কোনো বারে চাপুন — সেই ${R.monthly?"মাসের":"দিনের"} হিসাব দেখাবে</div></div>`}
+function finCatsHTML(t,L,cls){return L.length?`<div class="card"><h3>${t}</h3>${L.map(c=>`<div class="fin-cat"><span>${esc(c.cat)}</span><span class="en">${tk(c.amt)} · ${bn(c.pct)}%</span><div class="prog ${cls}"><i style="width:${Math.max(2,c.pct)}%"></i></div></div>`).join("")}</div>`:""}
+function finCSV(items,p){const rows=[["date","time","type","amount","category","method","note"]].concat(items.map(x=>[x.date,x.time,x.type==="in"?"income":"expense",x.amount,x.cat,x.method,x.note]));
+ const csv="﻿"+rows.map(r=>r.map(v=>`"${String(v==null?"":v).replace(/"/g,'""')}"`).join(",")).join("\n"),a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=`ay-bay-${p.from}_${p.to}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function vFinance(M){
  if(!S.fin){M.innerHTML=`<div class="card"><div class="empty">⏳ আপনার হিসাব আনা হচ্ছে…</div></div>`;finLoad().then(ok=>{if(ok&&S.view==="finance")keepScroll(render)});return}
- const ym=finYM(),s=finSum(S.fin.items,ym),q=(S.finQ||"").trim().toLowerCase();
- const L=S.fin.items.filter(x=>x.date.slice(0,7)===ym&&(S.finF==="all"||x.type===S.finF)&&(!q||(x.cat+" "+x.note).toLowerCase().includes(q)));
+ const K=S.finP||"month";if(!S.finA)S.finA=S.finM?S.finM+"-01":today();
+ const P=finPeriod(K,S.finA,S.finFr,S.finTo),R=finRange(S.fin.items,P.from,P.to),q=(S.finQ||"").trim().toLowerCase(),isNow=P.to>=today();
+ const L=S.fin.items.filter(x=>x.date>=P.from&&x.date<=P.to&&(S.finF==="all"||x.type===S.finF)&&(!q||(x.cat+" "+x.note).toLowerCase().includes(q)));
  const days={};L.forEach(x=>(days[x.date]=days[x.date]||[]).push(x));
+ const PK=[["day","দিন"],["week","সপ্তাহ"],["month","মাস"],["year","বছর"],["range","নিজের মতো"]];
+ const stat=(v,t,c)=>`<div class="${c||""}"><b>${v}</b><span>${t}</span></div>`;
  M.innerHTML=`<div class="sec"><h2>💰 আমার আয়-ব্যয়</h2><span class="small mute" data-obp="fin">${obState("fin",1)}</span></div>
- <div class="card fin-top"><div class="row" style="justify-content:space-between;align-items:center"><button class="btn sm ghost" data-fm="-1" type="button" aria-label="আগের মাস">‹</button><b>${esc(finMonthName(ym))}</b><button class="btn sm ghost" data-fm="1" type="button" aria-label="পরের মাস" ${ym>=today().slice(0,7)?"disabled":""}>›</button></div>
- <div class="mk-nums" style="margin-top:10px"><div class="fin-in"><b>${tk(s.inc)}</b><span>আয়</span></div><div class="fin-out"><b>${tk(s.exp)}</b><span>ব্যয়</span></div><div><b class="${s.bal<0?"fin-neg":""}">${tk(s.bal)}</b><span>এই মাসে বাকি</span></div></div>
- <div class="small mute" style="margin-top:8px">এ মাস পর্যন্ত মোট হাতে: <b class="${s.upto<0?"fin-neg":""}">${tk(s.upto)}</b>${s.inc>0?` · আয়ের ${bn(fr2(Math.min(999,s.exp/s.inc*100)))}% খরচ হয়েছে`:""}</div></div>
+ <div class="card fin-top"><div class="fin-pk">${PK.map(k=>`<button type="button" class="chip ${K===k[0]?"on":""}" data-fpk="${k[0]}">${k[1]}</button>`).join("")}</div>
+ ${K==="range"?`<div class="row fin-rg"><label class="small">থেকে <input type="date" class="pf-i enfield" id="ffr" value="${P.from}" max="${today()}"></label><label class="small">পর্যন্ত <input type="date" class="pf-i enfield" id="fto" value="${P.to}" max="${today()}"></label></div>`
+ :`<div class="row" style="justify-content:space-between;align-items:center;margin-top:8px"><button class="btn sm ghost" data-fm="-1" type="button" aria-label="আগের">‹</button><b style="text-align:center">${esc(finPLabel(K,P))}</b><button class="btn sm ghost" data-fm="1" type="button" aria-label="পরের" ${isNow?"disabled":""}>›</button></div>`}
+ <div class="mk-nums" style="margin-top:10px">${stat(tk(R.inc),"আয়","fin-in")}${stat(tk(R.exp),"ব্যয়","fin-out")}${stat(`<span class="${R.bal<0?"fin-neg":""}">${tk(R.bal)}</span>`,R.bal<0?"ঘাটতি":"সঞ্চয়")}</div>
+ ${K!=="day"&&R.exp?`<div class="mk-nums fin-sub">${stat(tk(R.avg),R.monthly?"মাসে গড় ব্যয়":"দিনে গড় ব্যয়")}${R.top&&R.top.exp?stat(tk(R.top.exp),"সবচেয়ে বেশি: "+esc(R.monthly?finMonthName(R.top.k):fDate(R.top.k))):""}${stat(bn(R.count)+"টি","হিসাব")}</div>`:""}
+ <div class="small mute" style="margin-top:8px">${esc(fDate(P.to>today()?today():P.to,{day:"numeric",month:"short",year:"numeric"}))} পর্যন্ত মোট হাতে: <b class="${R.upto<0?"fin-neg":""}">${tk(R.upto)}</b>${R.inc>0?` · আয়ের ${bn(fr2(Math.min(999,R.exp/R.inc*100)))}% খরচ`:""}</div></div>
  <button class="btn gold" id="finadd" type="button" style="width:100%;margin-bottom:12px">＋ নতুন হিসাব লিখুন</button>
- ${s.cats.length?`<div class="card"><h3>📊 কোথায় খরচ হলো</h3>${s.cats.map(c=>`<div class="fin-cat"><span>${esc(c.cat)}</span><span class="en">${tk(c.amt)} · ${bn(c.pct)}%</span><div class="prog"><i style="width:${Math.max(2,c.pct)}%"></i></div></div>`).join("")}</div>`:""}
- <div class="card"><div class="row" style="gap:6px;flex-wrap:wrap">${[["all","সব"],["in","আয়"],["out","ব্যয়"]].map(f=>`<button type="button" class="chip ${S.finF===f[0]?"on":""}" data-ff="${f[0]}">${f[1]}</button>`).join("")}<input class="pf-i" id="finq" placeholder="🔎 খাত বা নোট খুঁজুন" value="${esc(S.finQ||"")}" style="flex:1;min-width:140px"></div>
- ${L.length?Object.keys(days).sort().reverse().map(d=>`<div class="fin-day"><div class="small mute">${esc(new Date(d+"T00:00:00").toLocaleDateString(typeof LOC==="function"?LOC():"bn-BD",{weekday:"short",day:"numeric",month:"short"}))}</div>${days[d].map(x=>`<button type="button" class="fin-it" data-fe="${esc(x.id)}"><span class="fin-ic ${x.type}">${x.type==="in"?"＋":"−"}</span><span style="flex:1;text-align:start"><b>${esc(x.cat)}</b>${x.note?`<div class="small mute">${esc(x.note)}</div>`:""}<div class="small mute">${esc((FIN_MT.find(m=>m[0]===x.method)||["","নগদ টাকা"])[1])}${x.time?" · "+bn(x.time):""}</div></span><b class="${x.type==="in"?"fin-pos":"fin-neg"}">${x.type==="in"?"+":"−"}${tk(x.amount)}</b></button>`).join("")}</div>`).join(""):`<div class="empty" style="margin-top:10px">${S.fin.items.length?"এই মাসে এমন কোনো হিসাব নেই":"এখনো কোনো হিসাব নেই — «＋ নতুন হিসাব লিখুন» চাপুন। নিয়মিত লিখলে মাস শেষে বুঝবেন টাকা কোথায় যায়।"}</div>`}</div>`;
- M.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{S.finM=finShift(ym,+b.dataset.fm);keepScroll(()=>vFinance(M))});
- M.querySelectorAll("[data-ff]").forEach(b=>b.onclick=()=>{S.finF=b.dataset.ff;keepScroll(()=>vFinance(M))});
- const qi=$("#finq");let qt=0;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{S.finQ=qi.value;const p=qi.selectionStart;keepScroll(()=>vFinance(M));const n=$("#finq");if(n){n.focus();n.setSelectionRange(p,p)}},350)};
+ ${K!=="day"?finChart(R,S.finCM):""}
+ ${finCatsHTML("📊 কোথায় খরচ হলো",R.cats,"fin-pr-out")}
+ ${finCatsHTML("💵 কোথা থেকে আয়",R.incCats,"fin-pr-in")}
+ ${R.methods.length>1?finCatsHTML("💳 কীভাবে খরচ (নগদ/বিকাশ…)",R.methods.map(m=>({...m,cat:(FIN_MT.find(t=>t[0]===m.cat)||[0,m.cat])[1]})),""):""}
+ <div class="card"><h3 style="margin-bottom:8px">🧾 সব লেনদেন <small class="mute">${bn(L.length)}টি</small>${L.length?`<button class="btn sm ghost" id="fcsv" type="button" style="margin-inline-start:auto">⬇️ CSV</button>`:""}</h3><div class="row" style="gap:6px;flex-wrap:wrap">${[["all","সব"],["in","আয়"],["out","ব্যয়"]].map(f=>`<button type="button" class="chip ${S.finF===f[0]?"on":""}" data-ff="${f[0]}">${f[1]}</button>`).join("")}<input class="pf-i" id="finq" placeholder="🔎 খাত বা নোট খুঁজুন" value="${esc(S.finQ||"")}" style="flex:1;min-width:140px"></div>
+ ${L.length?Object.keys(days).sort().reverse().map(d=>{const di=days[d].reduce((a,x)=>a+(x.type==="in"?+x.amount:0),0),de=days[d].reduce((a,x)=>a+(x.type!=="in"?+x.amount:0),0);return `<div class="fin-day"><div class="small mute fin-dh"><span>${esc(fDate(d,{weekday:"short",day:"numeric",month:"short"}))}</span><span>${di?`<span class="fin-pos">+${tk(di)}</span> `:""}${de?`<span class="fin-neg">−${tk(de)}</span>`:""}</span></div>${days[d].map(x=>`<button type="button" class="fin-it" data-fe="${esc(x.id)}"><span class="fin-ic ${x.type}">${x.type==="in"?"＋":"−"}</span><span style="flex:1;text-align:start"><b>${esc(x.cat)}</b>${x.note?`<div class="small mute">${esc(x.note)}</div>`:""}<div class="small mute">${esc((FIN_MT.find(m=>m[0]===x.method)||["","নগদ টাকা"])[1])}${x.time?" · "+bn(x.time):""}</div></span><b class="${x.type==="in"?"fin-pos":"fin-neg"}">${x.type==="in"?"+":"−"}${tk(x.amount)}</b></button>`).join("")}</div>`}).join(""):`<div class="empty" style="margin-top:10px">${S.fin.items.length?"এই সময়ে এমন কোনো হিসাব নেই":"এখনো কোনো হিসাব নেই — «＋ নতুন হিসাব লিখুন» চাপুন। নিয়মিত লিখলে বুঝবেন টাকা কোথায় যায়।"}</div>`}</div>`;
+ const re=()=>keepScroll(()=>vFinance(M));
+ M.querySelectorAll("[data-fpk]").forEach(b=>b.onclick=()=>{S.finP=b.dataset.fpk;if(S.finP==="range"&&!S.finFr){S.finFr=P.from;S.finTo=P.to>today()?today():P.to}re()});
+ M.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{S.finA=finShiftP(K,S.finA,+b.dataset.fm);if(S.finA>today())S.finA=today();S.finM=S.finA.slice(0,7);re()});
+ const fr=$("#ffr"),to=$("#fto");if(fr)fr.onchange=()=>{if(fr.value){S.finFr=fr.value;re()}};if(to)to.onchange=()=>{if(to.value){S.finTo=to.value;re()}};
+ M.querySelectorAll("[data-ff]").forEach(b=>b.onclick=()=>{S.finF=b.dataset.ff;re()});
+ M.querySelectorAll("[data-fcm]").forEach(b=>b.onclick=()=>{S.finCM=b.dataset.fcm;re()});
+ M.querySelectorAll(".fch-g").forEach(g=>g.onclick=g.onfocus=()=>{const t=$("#fchtip"),tt=g.querySelector("title");if(t&&tt){t.textContent=tt.textContent;t.classList.remove("mute")}M.querySelectorAll(".fch-g.on").forEach(z=>z.classList.remove("on"));g.classList.add("on")});
+ const cv=$("#fcsv");if(cv)cv.onclick=()=>finCSV(L,P);
+ const qi=$("#finq");let qt=0;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{S.finQ=qi.value;const p=qi.selectionStart;re();const n=$("#finq");if(n){n.focus();n.setSelectionRange(p,p)}},350)};
  $("#finadd").onclick=()=>finForm(null);
  M.querySelectorAll("[data-fe]").forEach(b=>b.onclick=()=>finForm(S.fin.items.find(x=>x.id===b.dataset.fe)))}
 /* লেখার/বদলানোর ফর্ম (মডাল) */
@@ -3464,7 +3533,7 @@ function finForm(it){const e=it||{type:S.finLastT||"out",amount:"",cat:"",date:t
    if(!(amt>0))return toast("টাকার পরিমাণ দিন");if(!cat)return toast("একটা খাত বেছে নিন");if(!e.date)return toast("তারিখ দিন");
    const n=new Date(),ts=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")+" "+String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
    const item={id:it?it.id:"f"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),type:T,amount:fr2(amt),cat,date:e.date,time:e.time,method:e.method,note:String(e.note||"").slice(0,200),ts};
-   finPut(item);S.finLastT=T;S.finLastM=e.method;S.finM=item.date.slice(0,7);closeModal();toast(obCan()?"☁️ সংরক্ষিত":"📱 ফোনে রাখা হলো — নেট এলে নিজে সার্ভারে যাবে");if(S.view==="finance")keepScroll(render)}};
+   finPut(item);S.finLastT=T;S.finLastM=e.method;S.finM=item.date.slice(0,7);if(!S.finP||S.finP==="month")S.finA=item.date;closeModal();toast(obCan()?"☁️ সংরক্ষিত":"📱 ফোনে রাখা হলো — নেট এলে নিজে সার্ভারে যাবে");if(S.view==="finance")keepScroll(render)}};
  draw();setTimeout(()=>{const a=$("#fiamt");if(a&&!it)a.focus()},60)}
 function finUndo(it){const t=$("#toast");if(!t)return;t.innerHTML=`🗑️ মুছে ফেলা হলো <button type="button" class="btn sm ghost" id="finund">↩ ফেরান</button>`;clearTimeout(t._t);t.classList.add("show");
  const b=$("#finund");if(b)b.onclick=()=>{t.classList.remove("show");finPut(it);if(S.view==="finance")keepScroll(render);toast("↩ ফেরানো হলো")};
@@ -3505,19 +3574,28 @@ function tkHomeCard(){if(acc("tasks")!=="ok")return"";if(!S.tk){const c=ixGet("t
  ${n?L.slice(0,4).map(tkRowHTML).join("")+(n>4?`<div class="small mute" style="margin-top:6px">আরও ${bn(n-4)}টি…</div>`:""):`<div class="small mute" style="margin-top:6px">${b.soon.length?`আজ কোনো কাজ বাকি নেই 🌿 সামনের ৭ দিনে ${bn(b.soon.length)}টি কাজ আছে।`:"আজ কোনো কাজ বাকি নেই 🌿"} <button type="button" class="sug-link" style="display:inline;margin:0" data-tkq="1">＋ কাজ যোগ করুন</button></div>`}</div>`}
 function vTasks(M){
  if(!S.tk){M.innerHTML=`<div class="card"><div class="empty">⏳ আপনার নোট ও কাজ আনা হচ্ছে…</div></div>`;tkLoad().then(ok=>{if(ok&&S.view==="tasks")keepScroll(render)});return}
- const q=(S.tkQ||"").trim().toLowerCase(),T=S.tkTab;
+ const q=(S.tkQ||"").trim().toLowerCase(),T=S.tkTab,CF=S.tkCo||"";
+ const inF=x=>(!q||(x.title+" "+x.body).toLowerCase().includes(q))&&(!CF||String(x.course)===CF);
+ const usedC=[...new Set(S.tk.items.filter(x=>x.kind===T&&x.course).map(x=>String(x.course)))].map(CI).filter(Boolean);
+ const all=tkBuckets(S.tk.items,today()),wk=(()=>{const d=new Date();d.setDate(d.getDate()-6);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+ const doneWk=S.tk.items.filter(x=>x.kind==="task"&&x.status==="done"&&String(x.done_at||"").slice(0,10)>=wk).length,doneTd=S.tk.items.filter(x=>x.kind==="task"&&x.status==="done"&&String(x.done_at||"").slice(0,10)===today()).length,leftTd=all.today.length+all.over.length;
  let body="";
- if(T==="task"){const b=tkBuckets(S.tk.items.filter(x=>!q||(x.title+" "+x.body).toLowerCase().includes(q)),today());
+ if(T==="task"){const b=tkBuckets(S.tk.items.filter(inF),today());
   const sec=(t,L,open)=>L.length?`<details class="tk-sec" ${open?"open":""}><summary><b>${t}</b> <span class="pill">${bn(L.length)}</span></summary>${L.map(tkRowHTML).join("")}</details>`:"";
   body=sec("⏰ পেছনে পড়ে আছে",b.over,1)+sec("📌 আজ",b.today,1)+sec("🗓️ সামনের ৭ দিন",b.soon,1)+sec("পরে",b.later,0)+sec("তারিখ ছাড়া",b.nodate,1)+sec("✓ সম্পন্ন",b.done.slice(0,50),0);
   if(!body)body=`<div class="empty">${q?"এমন কোনো কাজ নেই":"কোনো কাজ নেই — «＋ নতুন» চাপুন। অ্যাসাইনমেন্ট, পরীক্ষার প্রস্তুতি, জমা দেওয়ার তারিখ… সব এক জায়গায়।"}</div>`}
- else{const N=S.tk.items.filter(x=>x.kind==="note"&&(!q||(x.title+" "+x.body).toLowerCase().includes(q))).sort((a,b)=>(b.ts||"")<(a.ts||"")?-1:1);
-  body=N.length?N.map(x=>`<button type="button" class="card tk-note" data-tke="${esc(x.id)}"><b>${esc(x.title||"(শিরোনাম নেই)")}</b><div class="small mute tk-nb">${esc(x.body.slice(0,180))}</div><div class="small mute">${x.course&&CI(x.course)?esc(CI(x.course).code)+" · ":""}${esc(String(x.ts||"").slice(0,10))}</div></button>`).join(""):`<div class="empty">${q?"এমন কোনো নোট নেই":"কোনো নোট নেই — ক্লাসে শোনা কথা, মনে রাখার বিষয় লিখে রাখুন।"}</div>`}
+ else{const N=S.tk.items.filter(x=>x.kind==="note"&&inF(x)).sort((a,b)=>(a.prio==="high")!==(b.prio==="high")?(a.prio==="high"?-1:1):(b.ts||"")<(a.ts||"")?-1:1);
+  body=N.length?N.map(x=>`<button type="button" class="card tk-note ${x.prio==="high"?"pin":""}" data-tke="${esc(x.id)}"><b>${x.prio==="high"?"📌 ":""}${esc(x.title||"(শিরোনাম নেই)")}</b><div class="small mute tk-nb">${esc(x.body.slice(0,180))}</div><div class="small mute">${x.course&&CI(x.course)?esc(CI(x.course).code)+" · ":""}${esc(String(x.ts||"").slice(0,10))}</div></button>`).join(""):`<div class="empty">${q?"এমন কোনো নোট নেই":"কোনো নোট নেই — ক্লাসে শোনা কথা, মনে রাখার বিষয় লিখে রাখুন।"}</div>`}
  M.innerHTML=`<div class="sec"><h2>✅ নোট ও কাজ</h2><span class="small mute" data-obp="tk">${obState("tk",1)}</span></div>
  <div class="row" style="gap:6px;margin-bottom:10px"><div class="seg3">${[["task","✅ কাজ"],["note","📝 নোট"]].map(t=>`<button type="button" data-tkt="${t[0]}" class="${T===t[0]?"on":""}">${t[1]}</button>`).join("")}</div><input class="pf-i" id="tkq" placeholder="🔎 খুঁজুন" value="${esc(S.tkQ||"")}" style="flex:1;min-width:100px"></div>
- <button class="btn gold" id="tkadd" type="button" style="width:100%;margin-bottom:12px">＋ নতুন ${T==="task"?"কাজ":"নোট"}</button>
+ ${T==="task"?`<div class="card tk-sum"><div class="mk-nums"><div><b>${bn(leftTd)}</b><span>আজ বাকি</span></div><div><b class="${all.over.length?"fin-neg":""}">${bn(all.over.length)}</b><span>পেছনে পড়ে</span></div><div><b>${bn(doneTd)}</b><span>আজ শেষ</span></div><div><b>${bn(doneWk)}</b><span>৭ দিনে শেষ</span></div></div>${leftTd+doneTd?`<div class="prog" style="margin-top:8px" title="আজকের অগ্রগতি"><i style="width:${Math.round(doneTd/(leftTd+doneTd)*100)}%"></i></div>`:""}</div>
+ <form class="row tk-quick" id="tkqf" style="gap:6px;margin-bottom:10px"><input class="pf-i" id="tkqi" maxlength="120" placeholder="⚡ দ্রুত কাজ লিখে Enter — আজকের তালিকায় যাবে" style="flex:1"><button class="btn gold" type="submit" aria-label="যোগ করুন">＋</button></form>
+ <button class="btn ghost" id="tkadd" type="button" style="width:100%;margin-bottom:12px">＋ বিস্তারিত কাজ (তারিখ, সময়, কোর্স)</button>`:`<button class="btn gold" id="tkadd" type="button" style="width:100%;margin-bottom:12px">＋ নতুন নোট</button>`}
+ ${usedC.length?`<div class="fin-pk" style="margin-bottom:10px"><button type="button" class="chip ${!CF?"on":""}" data-tkc="">সব কোর্স</button>${usedC.map(c=>`<button type="button" class="chip ${CF===String(c.id)?"on":""}" data-tkc="${esc(c.id)}">${esc(c.code)}</button>`).join("")}</div>`:""}
  <div class="${T==="task"?"card":""}">${body}</div>`;
- M.querySelectorAll("[data-tkt]").forEach(b=>b.onclick=()=>{S.tkTab=b.dataset.tkt;keepScroll(()=>vTasks(M))});
+ M.querySelectorAll("[data-tkt]").forEach(b=>b.onclick=()=>{S.tkTab=b.dataset.tkt;S.tkCo="";keepScroll(()=>vTasks(M))});
+ M.querySelectorAll("[data-tkc]").forEach(b=>b.onclick=()=>{S.tkCo=b.dataset.tkc;keepScroll(()=>vTasks(M))});
+ const qf=$("#tkqf");if(qf)qf.onsubmit=ev=>{ev.preventDefault();const v=$("#tkqi").value.trim();if(!v)return;tkPut({id:tkNewId(),kind:"task",title:v,body:"",date:today(),time:"",prio:"mid",status:"pending",course:CF});toast(obCan()?"☁️ আজকের তালিকায় যোগ হলো":"📱 ফোনে রাখা — নেট এলে সার্ভারে যাবে");keepScroll(()=>vTasks(M));const n=$("#tkqi");if(n)n.focus()};
  const qi=$("#tkq");let qt=0;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{S.tkQ=qi.value;const p=qi.selectionStart;keepScroll(()=>vTasks(M));const n=$("#tkq");if(n){n.focus();n.setSelectionRange(p,p)}},350)};
  $("#tkadd").onclick=()=>tkForm(null,T)}
 /* হোম ও কাজের পাতা — দুই জায়গার চাপ এখানে (delegate) */
@@ -3531,13 +3609,16 @@ function tkForm(it,kind){kind=(it&&it.kind)||kind||"task";const e=it?{...it}:{id
  const L=COURSES.filter(c=>c.acc!=="hidden");
  modal(`<h3>${it?"✏️ বদলান":"＋ নতুন "+(kind==="task"?"কাজ":"নোট")}</h3>
  <label class="small">${kind==="task"?"কী করতে হবে":"শিরোনাম (ঐচ্ছিক)"}<input class="pf-i" id="tkti" maxlength="120" value="${esc(e.title)}" placeholder="${kind==="task"?"যেমন: ARAB 1215 অ্যাসাইনমেন্ট জমা":"যেমন: কুইজের সিলেবাস"}"></label>
- ${kind==="task"?`<div class="row" style="gap:8px"><label class="small" style="flex:1">তারিখ<input type="date" class="pf-i enfield" id="tkdt" value="${esc(e.date)}"></label><label class="small" style="flex:1">সময় (ঐচ্ছিক)<input type="time" class="pf-i enfield" id="tktm" value="${esc(e.time)}"></label></div>
+ ${kind==="task"?`<div class="row" style="gap:6px;margin:6px 0 2px;flex-wrap:wrap">${[["আজ",0],["কাল",1],["পরশু",2],["এক সপ্তাহ পরে",7],["তারিখ নেই",null]].map(d=>`<button type="button" class="chip" data-tkdd="${d[1]==null?"":d[1]}">${d[0]}</button>`).join("")}</div>
+ <div class="row" style="gap:8px"><label class="small" style="flex:1">তারিখ<input type="date" class="pf-i enfield" id="tkdt" value="${esc(e.date)}"></label><label class="small" style="flex:1">সময় (ঐচ্ছিক)<input type="time" class="pf-i enfield" id="tktm" value="${esc(e.time)}"></label></div>
  <div class="small" style="margin:8px 0 4px">অগ্রাধিকার</div><div class="row" style="gap:6px">${TK_PR.map(p=>`<button type="button" class="chip ${e.prio===p[0]?"on":""}" data-tkp="${p[0]}">${p[1]}</button>`).join("")}</div>`:""}
+ ${kind==="note"?`<label class="small row" style="gap:6px;align-items:center;margin:6px 0"><input type="checkbox" id="tkpin" ${e.prio==="high"?"checked":""}> 📌 ওপরে পিন করে রাখুন</label>`:""}
  <label class="small">${kind==="task"?"বিস্তারিত (ঐচ্ছিক)":"লেখা"}<textarea class="pf-i" id="tkbd" rows="${kind==="task"?2:6}" maxlength="5000">${esc(e.body)}</textarea></label>
  <label class="small">কোর্স (ঐচ্ছিক)<select class="pf-i" id="tkco"><option value="">— নেই —</option>${L.map(c=>`<option value="${esc(c.id)}" ${String(e.course)===String(c.id)?"selected":""}>${esc(c.code)} · ${esc(cName(c))}</option>`).join("")}</select></label>
  <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn gold" id="tkok" type="button" style="flex:1">সংরক্ষণ</button>${it&&kind==="task"&&e.status!=="done"?`<button class="btn ghost" id="tkpp" type="button">⏭️ কাল করব</button>`:""}${it?`<button class="btn ghost warn" id="tkdl" type="button">মুছুন</button>`:""}<button class="btn ghost" id="tkno" type="button">বাতিল</button></div>`);
  document.querySelectorAll("[data-tkp]").forEach(b=>b.onclick=()=>{e.prio=b.dataset.tkp;document.querySelectorAll("[data-tkp]").forEach(x=>x.classList.toggle("on",x===b))});
- const rd=()=>{e.title=$("#tkti").value.trim();e.body=$("#tkbd").value;e.course=$("#tkco").value;if(kind==="task"){e.date=$("#tkdt").value;e.time=$("#tktm").value}};
+ const rd=()=>{e.title=$("#tkti").value.trim();e.body=$("#tkbd").value;e.course=$("#tkco").value;if(kind==="task"){e.date=$("#tkdt").value;e.time=$("#tktm").value}else e.prio=$("#tkpin").checked?"high":"mid"};
+ document.querySelectorAll("[data-tkdd]").forEach(b=>b.onclick=()=>{const i=$("#tkdt");if(b.dataset.tkdd===""){i.value="";return}const d=new Date(today()+"T00:00:00");d.setDate(d.getDate()+ +b.dataset.tkdd);i.value=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")});
  $("#tkno").onclick=closeModal;
  $("#tkok").onclick=()=>{rd();if(kind==="task"&&!e.title)return toast("কী করতে হবে — লিখুন");if(kind==="note"&&!e.title&&!e.body.trim())return toast("নোটে কিছু লিখুন");
   tkPut({...e,id:e.id||tkNewId(),kind});closeModal();toast(obCan()?"☁️ সংরক্ষিত":"📱 ফোনে রাখা — নেট এলে নিজে সার্ভারে যাবে");tkRefresh()};
@@ -3842,7 +3923,7 @@ addEventListener("message",e=>{try{if(!TOPO||e.origin!==TOPO||e.source!==window.
  if(n.poem&&n.tid){const p=POEMS.find(x=>x.text_id===n.tid);if(!p||cacc(p.acc)==="lock"||(n.tid!==TID&&!useText(n.tid)))return;S.course=n.course||String(p.course||"");S.view="course";S.poem=true;S.tab=n.tab||"poem";render();
   const el=n.bayt&&document.querySelector(`#pane article.bayt[data-n="${+n.bayt}"]`);if(el)window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-(+n.anTop||130)));else window.scrollTo(0,+n.y||0);return}
  /* v0.48 (RC-2): সাব-ট্যাবসহ পুরো অবস্থা; দেরিতে আসা অংশের জন্য অবস্থান কয়েক সেকেন্ড ধরে রাখা (NAVY, core.js render) */
- if(NAVOK.includes(n.view)){S.view=n.view;if(n.course)S.course=n.course;S.poem=false;["rtSub","wsub","pcKind","mkC","tkTab","finM","sylTab"].forEach(k=>{if(n[k])S[k]=n[k]});window.NAVY={view:n.view,y:+n.y||0,until:Date.now()+5000};render();window.scrollTo(0,+n.y||0)}}catch(x){}});
+ if(NAVOK.includes(n.view)){S.view=n.view;if(n.course)S.course=n.course;S.poem=false;["rtSub","wsub","pcKind","mkC","tkTab","tkCo","finM","finP","finA","finFr","finTo","sylTab"].forEach(k=>{if(n[k])S[k]=n[k]});window.NAVY={view:n.view,y:+n.y||0,until:Date.now()+5000};render();window.scrollTo(0,+n.y||0)}}catch(x){}});
 let LASTMSGTS=0,OFFB=null;
 async function offLoad(){try{const v=JSON.parse(localStorage.getItem("ito")||"null");if(!v||!v.blob)return null;const[a,b]=v.blob.split(".");
  const k=await crypto.subtle.importKey("raw",b64u8(v.key),"AES-GCM",false,["decrypt"]);
@@ -3868,7 +3949,7 @@ async function startOffline(host){
 }
 /* ===== তাৎক্ষণিক খোলা (#instant): খোলসকে «তৈরি» জানানো, অনলাইন অ্যাপ তৈরি হলে কোন পাতায়/কোন বাইতে আছি তা দিয়ে বিদায় ===== */
 function instSay(m){try{window.parent.postMessage(m,location.origin)}catch(e){}}
-function instNav(){const w=window.INSTWANT;if(w)return{view:"course",course:w.course,poem:true,tid:w.tid,tab:"poem",y:0,bayt:0,anTop:0};const a=readAnchor();return{view:S.view,course:S.course||"",poem:!!(S.view==="course"&&S.poem),tid:TID,tab:S.tab,y:Math.round(window.scrollY),bayt:a?+a.n:0,anTop:a?Math.round(a.top):0,rtSub:S.rtSub||"",wsub:S.wsub||"",pcKind:S.pcKind||"",mkC:S.mkC||"",tkTab:S.tkTab||"",finM:S.finM||"",sylTab:S.sylTab||""}}
+function instNav(){const w=window.INSTWANT;if(w)return{view:"course",course:w.course,poem:true,tid:w.tid,tab:"poem",y:0,bayt:0,anTop:0};const a=readAnchor();return{view:S.view,course:S.course||"",poem:!!(S.view==="course"&&S.poem),tid:TID,tab:S.tab,y:Math.round(window.scrollY),bayt:a?+a.n:0,anTop:a?Math.round(a.top):0,rtSub:S.rtSub||"",wsub:S.wsub||"",pcKind:S.pcKind||"",mkC:S.mkC||"",tkTab:S.tkTab||"",tkCo:S.tkCo||"",finM:S.finM||"",finP:S.finP||"",finA:S.finA||"",finFr:S.finFr||"",finTo:S.finTo||"",sylTab:S.sylTab||""}}
 const instLite=()=>{const p=progObj();delete p.rp;delete p.ui;delete p.pct;return JSON.stringify(p)};
 let INST0="";
 function instStart(){INST0=instLite();
