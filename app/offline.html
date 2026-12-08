@@ -1043,6 +1043,57 @@ body.t-dark .vfig,body.t-dark .vimg,body.t-dark .vimg-big{background:#1e1b18}
 .an-ab span{font-size:10px;color:var(--mut);font-family:var(--en)}
 .an-umod{max-height:80vh;overflow:auto}
 @media(max-width:600px){.an-kpis{grid-template-columns:repeat(2,1fr)}}
+/* v0.44 — 🪪 প্রোফাইল ভল্ট: ঘরের পাশে কপি, মাস্ক করা সংবেদনশীল ঘর, ভাঁজ করা অংশ */
+.pf-lh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pf-cp{flex:none;border:0;background:var(--goldsoft,#f3e7c9);border-radius:9px;min-width:34px;height:30px;font-size:15px;line-height:1;cursor:pointer;color:var(--ink)}
+.pf-cp:active{transform:scale(.94)}
+.pf-mask{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.04);color:var(--ink);font-size:15.5px;letter-spacing:.06em}
+.pf-mask .en{flex:1;min-width:90px}
+.pf-sec>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;list-style:none}
+.pf-sec>summary::-webkit-details-marker{display:none}
+.pf-sec>summary h3{margin:0}.pf-sec[open]>summary{margin-bottom:12px}
+.pf-sec>summary::after{content:"▾";color:var(--mute);margin-inline-start:4px}.pf-sec[open]>summary::after{content:"▴"}
+.pf-tools{gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.pf-cpl{max-height:52vh;overflow:auto}
+#pffill .chip{margin:3px 2px 0 0}
+/* v0.45 🧮 আমার নম্বর */
+.mk-ov{display:block;width:100%;text-align:start;border-inline-start:4px solid var(--c,var(--brand));cursor:pointer;font:inherit;color:inherit}
+.mk-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.mk-h .cd{font-size:12px;color:var(--mute)}
+.mk-nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:8px}.mk-nums>div{background:var(--chip);border-radius:10px;padding:6px 8px;text-align:center}
+.mk-nums b{display:block;font-size:17px}.mk-nums span{font-size:11.5px;color:var(--mute)}
+.mk-rows{display:grid;gap:6px}.mk-r{display:grid;grid-template-columns:1fr 56px 84px;gap:8px;align-items:center}.mk-rh{font-size:12px;color:var(--mute)}
+.mk-r .pf-i{width:100%;text-align:center}.mk-r .pf-i.bad{border-color:#b3261e;background:#fdecea}
+.mk-more{border:0;background:none;font-size:14px;margin-inline-start:4px;cursor:pointer;color:var(--mute)}
+.mk-x{display:grid;grid-template-columns:150px 1fr;gap:6px;margin:-2px 0 4px}
+.mk-res{margin-bottom:12px}.mk-res>b{display:block;margin-bottom:6px}
+.mk-bar{display:flex;margin:8px 0 4px}.mk-bar i{flex:none}.mk-bar u{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--goldsoft),var(--goldsoft) 4px,transparent 4px,transparent 8px);flex:none}
+.mk-talk{background:var(--goldsoft);border-radius:12px;padding:10px 12px;line-height:1.7;margin:6px 0}
+.mk-wt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mk-wt>span{background:var(--chip);border-radius:999px;padding:3px 10px;font-size:13px}
+.mk-e{display:grid;grid-template-columns:1fr 80px 104px 36px;gap:6px;align-items:center}
+@media(max-width:480px){.mk-e{grid-template-columns:1fr 70px 36px}.mk-e select{grid-column:1/3}.mk-x{grid-template-columns:1fr}}
+.mk-x[hidden]{display:none}
+/* v0.46 💰 আয়-ব্যয় */
+.fin-in b{color:#1e7a46}.fin-out b{color:#b3261e}.fin-neg{color:#b3261e}.fin-pos{color:#1e7a46}
+.fin-cat{display:grid;grid-template-columns:1fr auto;gap:2px 8px;margin:8px 0;font-size:14px}.fin-cat .prog{grid-column:1/3}
+.fin-day{margin-top:12px}.fin-it{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 2px;font:inherit;color:inherit;cursor:pointer}
+.fin-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}.fin-ic.in{background:#e3f4e9;color:#1e7a46}.fin-ic.out{background:#fdecea;color:#b3261e}
+.fin-seg{display:flex;margin:6px 0 10px}.fin-seg button{flex:1;font-size:15px}
+#mbox label.small{display:block;margin-top:8px}
+/* v0.46 🛠️ সংশোধনের প্রস্তাব */
+.sug label.small{display:block;margin-top:8px}.sug textarea.pf-i{resize:vertical;min-height:56px}
+.sug-ck{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;line-height:1.5;cursor:pointer}.sug-ck input{margin-top:4px;flex:none}
+.sug-sum{display:grid;gap:4px;line-height:1.6}.sug-sum s{color:#b3261e}
+.sug-link{display:block;margin:10px auto 0;border:0;background:none;color:var(--mute);font-size:13px;text-decoration:underline dotted;cursor:pointer}
+.sug-card{background:linear-gradient(135deg,var(--card),var(--goldsoft))}
+#ficbox[hidden]{display:none}
+/* v0.47 ✅ নোট ও কাজ */
+.tk-it{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.tk-it:last-child{border-bottom:0}
+.tk-ck{width:26px;height:26px;border-radius:50%;border:2px solid var(--brand);background:none;flex:none;margin-top:2px;color:#fff;font-weight:700;display:grid;place-items:center;cursor:pointer}
+.tk-it.done .tk-ck{background:var(--brand)}.tk-it.done b{text-decoration:line-through;color:var(--mute)}
+.tk-main{flex:1;text-align:start;border:0;background:none;font:inherit;color:inherit;padding:0;cursor:pointer}
+.tk-sec summary{cursor:pointer;padding:8px 0;list-style:none}.tk-sec summary::-webkit-details-marker{display:none}.tk-sec+.tk-sec{border-top:1px solid var(--line)}
+.tk-note{display:block;width:100%;text-align:start;font:inherit;color:inherit;cursor:pointer}.tk-nb{white-space:pre-wrap;margin:4px 0}
+.tk-home{border-inline-start:4px solid var(--gold)}
 .lg{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 10%,rgba(226,193,113,.25),transparent 40%),linear-gradient(160deg,#7a1f2b,#3a0f17)}
 .lgc{background:var(--card);border-radius:24px;padding:26px 22px;width:min(380px,100%);display:grid;gap:10px;text-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .lgc h1{font-size:24px}.lgc input{width:100%;text-align:center;font-size:18px;padding:12px}.lgc .btn{width:100%;min-height:48px;font-size:16px}
@@ -1405,7 +1456,7 @@ function hsRestore(v){const els=[...document.querySelectorAll("#main .hs,#main .
 function keepScroll(fn){if(fn===render)return render();const y=window.scrollY;fn();if(Math.abs(window.scrollY-y)>2)window.scrollTo(0,y)}
 /* কবিতা পড়ার সময় যে বাইত চোখের সামনে, নতুন করে আঁকার পরেও সেটাই একই জায়গায় (অর্থ/হরকত/ফন্ট বদলালে উচ্চতা বদলায়) */
 function readAnchor(){if(!(S.view==="course"&&S.poem))return null;for(const el of document.querySelectorAll("#pane article.bayt")){const r=el.getBoundingClientRect();if(r.bottom>120)return{n:el.dataset.n,top:r.top}}return null}
-const VIEW_TTL={courses:["কোর্স","1st Year · 2nd Semester"],routine:["রুটিন","Class · Shuttle · Exam"],words:["শব্দভান্ডার","Vocabulary · Flashcard"],me:["আমি","Profile · Progress"],notices:["নোটিস","Announcements"],materials:["ম্যাটেরিয়াল","PDF & Slides"],qbank:["প্রশ্নব্যাংক","Past Questions"],teachers:["শিক্ষক","Faculty"],photocard:["ফটোকার্ড","Batchmates' Bliss & Card"],links:["লিংক ও গ্রুপ","Links & Chats"],profile:["আমার প্রোফাইল","Student Info"],plans:["প্যাকেজ","Free & Premium"]};
+const VIEW_TTL={courses:["কোর্স","1st Year · 2nd Semester"],routine:["রুটিন","Class · Shuttle · Exam"],words:["শব্দভান্ডার","Vocabulary · Flashcard"],me:["আমি","Profile · Progress"],marks:["আমার নম্বর","Marks · Target"],finance:["আয়-ব্যয়","Income · Expense"],tasks:["নোট ও কাজ","Notes · Tasks"],notices:["নোটিস","Announcements"],materials:["ম্যাটেরিয়াল","PDF & Slides"],qbank:["প্রশ্নব্যাংক","Past Questions"],teachers:["শিক্ষক","Faculty"],photocard:["ফটোকার্ড","Batchmates' Bliss & Card"],links:["লিংক ও গ্রুপ","Links & Chats"],profile:["আমার প্রোফাইল","Student Info"],plans:["প্যাকেজ","Free & Premium"]};
 function render(){const y0=window.scrollY,an=window.scrollY>150?readAnchor():null,v0=scKey();
  if(S.view==="routine"&&!rtAny())S.view="home";
  if(S.view==="plans"&&!S.payOn)S.view="home";
@@ -1422,11 +1473,17 @@ function render(){const y0=window.scrollY,an=window.scrollY>150?readAnchor():nul
   $("#top").innerHTML=`<div class="logo"><img src="${LOGO}" alt=""></div><div class="ttl"><b>আল-ইত্তিহাদ ৫২</b><span class="en">Arabic · CU · 2nd Sem</span></div><button class="ib" data-refresh="1" aria-label="রিফ্রেশ">🔄</button>${acc("notices")==="ok"?`<button class="ib" data-go="notices" aria-label="নোটিস">🔔${S.notices.length||evNotices().length?"<i></i>":""}</button>`:""}${typeof ME0!=="undefined"&&ME0&&ME0.sw&&!window.IT_OFFLINE?`<button class="ib swb" data-toadmin="1" aria-label="কাজের প্যানেল" title="এক চাপে কাজের প্যানেল">🛡️</button>`:""}<button class="ib" data-set="1" aria-label="সেটিং">⚙️</button>`;
  }
  const M=$("#main"),hsv=hsSave();
- ({home:vHome,courses:vCourses,course:vCourse,materials:vMaterials,qbank:vQbank,teachers:vTeachers,photocard:vPhotocard,links:vLinks,profile:vProfile,routine:vRoutine,words:vWords,me:vMe,notices:vNotices,plans:vPlans})[S.view](M);
+ /* v0.48 (RC-3): আঁকার মুহূর্তে পাতা ছোট হয়ে স্ক্রল কেটে না যায় — আগের উচ্চতা ধরে রেখে আঁকা, তারপর ছেড়ে দেওয়া */
+ if(window.scrollY>0){M.style.minHeight=M.offsetHeight+"px";requestAnimationFrame(()=>requestAnimationFrame(()=>{M.style.minHeight=""}))}
+ ({home:vHome,courses:vCourses,course:vCourse,materials:vMaterials,qbank:vQbank,teachers:vTeachers,photocard:vPhotocard,links:vLinks,profile:vProfile,routine:vRoutine,words:vWords,me:vMe,marks:vMarks,finance:vFinance,tasks:vTasks,notices:vNotices,plans:vPlans})[S.view](M);
  hsRestore(hsv);look();if(typeof fabSync==="function")fabSync();if(typeof photoTop==="function"&&$("#student").style.display!=="none")photoTop();if(typeof anTrackView==="function")anTrackView();
  /* নতুন করে আঁকার সময় পাতা ক্ষণিকের জন্য ছোট হলে ব্রাউজার স্ক্রল কেটে দেয় — তাই আগের জায়গায় ফেরানো (পাতা বদলালে memo নিজের জায়গা বসায়) */
  if(an&&scKey()===v0){const el=document.querySelector(`#pane article.bayt[data-n="${an.n}"]`);if(el){const d=el.getBoundingClientRect().top-an.top;if(Math.abs(d)>2)window.scrollTo(0,window.scrollY+d);return}}
+ if(window.NAVY){const ny=window.NAVY;if(ny.view!==S.view||Date.now()>ny.until)window.NAVY=null;else if(document.documentElement.scrollHeight>=ny.y+innerHeight*.5||Date.now()>ny.until-500){window.NAVY=null;window.scrollTo(0,ny.y);return}else{window.scrollTo(0,ny.y);return}}
  if(Math.abs(window.scrollY-y0)>2)window.scrollTo(0,Math.min(y0,document.documentElement.scrollHeight))}
+/* v0.48 (RC-3): হোমে নিয়মিত হালনাগাদ — পুরো পাতা না এঁকে শুধু যে কার্ড বদলেছে সেটা (হোমের সব বোতাম delegate, তাই নিরাপদ) */
+function homeSoft(){const M=$("#main"),t=document.createElement("div");vHome(t);const a=[...M.children],b=[...t.children];
+ if(a.length!==b.length)return keepScroll(render);a.forEach((el,i)=>{if(el.outerHTML!==b[i].outerHTML)el.replaceWith(b[i])})}
 /* পড়ার পছন্দ (ফন্ট, আকার, থিম, হরকত, সাজানো) এই ফোনে মনে থাকে — অ্যাপ বন্ধ করে খুললেও */
 const PREFK="itpref",PREFS=["font","size","theme","side","harakat","exBtn","fsb","gloss","qb","qbOn"];
 (function(){try{const p=JSON.parse(localStorage.getItem(PREFK)||"{}");PREFS.forEach(k=>{if(k in p)S[k]=p[k]});if(!["Amiri","Noto Naskh Arabic","Scheherazade New","KFGQPC Uthman Taha Naskh"].includes(S.font))S.font="Amiri";S.size=Math.min(44,Math.max(22,+S.size||30))}catch(e){}})();
@@ -1500,7 +1557,8 @@ function vHome(M){
  ${offBanner()}${msgBanner()}${profNudge()}
  ${planBanner()}
  ${examCountdown()}
- <div class="qgrid">${[["materials","📂","ম্যাটেরিয়াল"],["qbank","🗂️","প্রশ্নব্যাংক"],["teachers","👨‍🏫","শিক্ষক"],["photocard","🖼️","ফটোকার্ড"],["links","🔗","লিংক ও গ্রুপ"]].filter(x=>x[0]==="links"?linksOn():acc(x[0])==="ok").map(x=>`<button data-go="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join("")}</div>
+ ${tkHomeCard()}
+ <div class="qgrid">${[["materials","📂","ম্যাটেরিয়াল"],["qbank","🗂️","প্রশ্নব্যাংক"],["teachers","👨‍🏫","শিক্ষক"],["photocard","🖼️","ফটোকার্ড"],["marks","🧮","আমার নম্বর"],["finance","💰","আয়-ব্যয়"],["tasks","✅","নোট ও কাজ"],["links","🔗","লিংক ও গ্রুপ"]].filter(x=>x[0]==="links"?linksOn():acc(x[0])==="ok").map(x=>`<button data-go="${x[0]}"><span>${x[1]}</span>${x[2]}</button>`).join("")}</div>
  ${acc("routine")==="ok"?routineCard():""}
  ${acc("shuttle")==="ok"&&S.sh?shuttleCard():""}
  ${ne?`<button class="card exam-c" data-go="routine" data-rsub="exams"><div class="ring" style="--p:${Math.max(6,100-diffD(n.date,ne.date))}"><span class="en">${diffD(n.date,ne.date)}</span></div><div><span class="small mute">পরের ঘোষণা · ${EVI(ne.type)} ${esc(EVN(ne.type))}${ne.title?" · "+esc(ne.title):""}</span>${cname(CI(ne.c),18)}<span class="small en mute">${fmtEW(ne.date,1)} · ${fmtR(ne.s,ne.e)}</span></div></button>`:""}
@@ -1531,6 +1589,55 @@ function vCourse(M){
  ${a==="lock"?lockBox():a==="ok"&&(POEMS.some(p=>String(p.course)===c.id)||(typeof hasSyllabus==="function"&&hasSyllabus(c.id)))?`${POEMS.some(p=>String(p.course)===c.id)?`<div class="sec"><h2>কবিতা <span class="en">(${POEMS.filter(p=>String(p.course)===c.id&&p.acc!=="hidden").length})</span></h2></div><div class="card plist">${POEMS.filter(p=>String(p.course)===c.id&&p.acc!=="hidden").map(p=>{const pa=cacc(p.acc);return`<button class="it ${p.ready&&pa==="ok"?"":"soon"}" ${p.ready?`data-open-poem="${p.i}"`:""}><span class="n en">${p.i+1}</span><div><b>${esc(p.ar)}</b><span>${esc(p.poet)} · ${esc(p.era)}</span></div>${!p.ready?`<span class="pill">শীঘ্রই</span>`:pa==="lock"?`<span class="pill">🔒</span>`:`<span class="pill ok">পড়ুন</span>`}</button>`}).join("")}</div>`:""}${typeof vSyllabus==="function"&&hasSyllabus(c.id)?vSyllabus(c.id):""}`
  :`<div class="card"><div class="empty">📦 এই কোর্সের কনটেন্ট শীঘ্রই আসছে।<br>সিলেবাস পেলে ইউনিট অনুযায়ী সাজানো হবে।</div></div>`}${acc("materials")==="ok"&&S.materials.some(m=>String(m.course)===c.id)?`<div class="sec"><h2>📂 ম্যাটেরিয়াল</h2></div><div id="cmat"></div>`:""}${acc("qbank")==="ok"&&S.qbank.some(q=>String(q.course)===c.id)?`<div class="sec"><h2>🗂️ প্রশ্নব্যাংক</h2></div><div id="cqb"></div>`:""}${acc("teachers")==="ok"&&S.teachers.some(t=>tCourses(t).includes(c.id))?`<div class="sec"><h2>👨‍🏫 শিক্ষক</h2></div><div id="ctc"></div>`:""}`
  if(typeof sylWireSearch==="function")sylWireSearch();if($("#cmat"))vMaterials($("#cmat"),c.id);if($("#cqb"))vQbank($("#cqb"),c.id);if($("#ctc"))vTeachers($("#ctc"),c.id);}
+/* শিক্ষার্থী নিজে স্ক্রল/ছোঁয়া শুরু করলে হস্তান্তরের ধরে রাখা অবস্থান (NAVY) ছেড়ে দেওয়া — নইলে পরে আঁকার সময় টেনে নিত */
+["touchstart","wheel","keydown"].forEach(ev=>addEventListener(ev,()=>{window.NAVY=null},{passive:true}));
+
+/* ================= 📱 অফলাইন-আগে সংরক্ষণ ও সিংক (v0.46) =================
+   নিয়ম: শিক্ষার্থীর যেকোনো লেখা (মার্কস, আয়-ব্যয়, প্রোফাইলের সাধারণ ঘর) আগে ফোনে (localStorage) জমা হয়,
+   তারপর «পাঠানোর সারি» (outbox, iob:<roll>) থেকে নেট পেলে একে একে সার্ভারে যায়। একই জিনিসের (k) নতুন বদল পুরনোটাকে সরায়।
+   - নেট/সংযোগ না থাকলে: সারিতে থাকে, পরে আবার (online ইভেন্ট, ৩০ সেকেন্ড পরপর, অ্যাপ খোলার সময়)।
+   - সার্ভার নিজে «না» বললে (যাচাই-ভুল): সারি থেকে সরে, শিক্ষার্থীকে জানানো হয় — নইলে চিরকাল আটকে থাকত।
+   - অফলাইন কপি/তাৎক্ষণিক কপি (অন্য origin): সারিটা অগ্রগতির সাথে খোলসের হাত দিয়ে অনলাইন অ্যাপে আসে (p.ob), সেখানে মিশে পাঠানো হয়।
+     একই বদল দুবার না যেতে: পাঠানো বদলের চিহ্ন (k@t) iobs:<roll>-এ রাখা।
+   - পড়ার কপি (ix:<roll>): শেষ জানা মার্কস/আয়-ব্যয় — অফলাইনে খুললেও দেখা যায়; অফলাইন কপির এনক্রিপ্ট-ব্লবেও যায় (x)।
+   NID-এর মতো সংবেদনশীল তথ্য কখনো এখানে জমা হয় না। */
+const OBK=()=>"iob:"+(ME0&&ME0.roll||""),OBS=()=>"iobs:"+(ME0&&ME0.roll||""),IXK=()=>"ix:"+(ME0&&ME0.roll||"");
+let OFFX=null;
+function obAll(){try{const q=JSON.parse(localStorage.getItem(OBK())||"[]");return Array.isArray(q)?q:[]}catch(e){return[]}}
+function obSet(q){try{localStorage.setItem(OBK(),JSON.stringify(q))}catch(e){toast("⚠️ ফোনে জায়গা নেই — কিছু জায়গা খালি করুন")}}
+const obN=()=>obAll().length,obHas=k=>obAll().some(x=>x.k===k);
+function obSeen(){try{return JSON.parse(localStorage.getItem(OBS())||"[]")}catch(e){return[]}}
+function obMark(x){const s=obSeen();s.push(x.k+"@"+x.t);try{localStorage.setItem(OBS(),JSON.stringify(s.slice(-400)))}catch(e){}}
+/* সারিতে রাখা: k = কোন জিনিস (একই k-এর পুরনো বদল সরে), a = সার্ভারের কাজ, p = তথ্য */
+function obPut(k,a,p){if(!ME0||!ME0.roll)return;const q=obAll().filter(x=>x.k!==k);q.push({k,a,p,t:Date.now()});obSet(q);
+ try{if(typeof progLocal==="function")progLocal()}catch(e){}obUI();obSoon()}
+/* অন্য কপি থেকে আসা সারি মেশানো — আগে পাঠানো বা পুরনো বদল বাদ */
+function obMerge(list){if(!Array.isArray(list)||!list.length)return;const seen=new Set(obSeen());let q=obAll(),ch=false;
+ list.forEach(x=>{if(!x||!x.k||!x.a||seen.has(x.k+"@"+x.t))return;const o=q.find(y=>y.k===x.k);if(o&&o.t>=x.t)return;q=q.filter(y=>y.k!==x.k);q.push(x);ch=true});
+ if(ch){q.sort((a,b)=>a.t-b.t);obSet(q);obApplyAll();obUI();obSoon(300)}}
+let OBF=false,OBT=0;const OBH={};
+function obSoon(ms){clearTimeout(OBT);OBT=setTimeout(obFlush,ms==null?700:ms)}
+const obCan=()=>!!(typeof TOKEN!=="undefined"&&TOKEN&&TOKEN!=="offline"&&!window.IT_OFFLINE&&!window.IT_INSTANT&&navigator.onLine!==false);
+async function obFlush(){if(OBF||!obCan())return;OBF=true;let sent=0;
+ try{for(let i=0;i<200;i++){const q=obAll();if(!q.length)break;const x=q[0];const r=await call(x.a,x.p,true);
+  if(!r||r.net||r.offline||r.auth)break;
+  obSet(obAll().filter(y=>!(y.k===x.k&&y.t===x.t)));obMark(x);
+  if(r.ok){sent++;if(OBH[x.a])try{OBH[x.a](x.p,r)}catch(e){}}else{toast("⚠️ একটা বদল সার্ভার নেয়নি: "+(r.err||""));if(OBH[x.a+":fail"])try{OBH[x.a+":fail"](x.p,r)}catch(e){}}}}
+ finally{OBF=false;obUI();if(obN()&&obCan())obSoon(30000)}}
+/* সারিতে থাকা বদলগুলো চলতি তথ্যের ওপর বসানো (সার্ভার থেকে পুরনো তথ্য এলে যেন নতুন লেখা হারিয়ে না যায়) */
+const OBA={};function obApply(a,fn){OBA[a]=fn}
+function obApplyAll(){obAll().forEach(x=>{if(OBA[x.a])try{OBA[x.a](x.p)}catch(e){}})}
+/* পড়ার কপি */
+function ixAll(){let l={};try{l=JSON.parse(localStorage.getItem(IXK())||"{}")||{}}catch(e){}const o=OFFX||{};const out={};new Set([...Object.keys(l),...Object.keys(o)]).forEach(k=>{const a=l[k],b=o[k];out[k]=a&&b?(a.ts>=b.ts?a:b):a||b});return out}
+function ixGet(n){const v=ixAll()[n];return v&&v.v}
+function ixPut(n,v){const l=ixAll();l[n]={ts:Date.now(),v};try{localStorage.setItem(IXK(),JSON.stringify(l))}catch(e){}}
+/* কোথায় আছে — পাতায় ছোট লেখা */
+function obState(k,pre){return (pre?obAll().some(x=>x.k.indexOf(k)===0):obHas(k))?(obCan()?"⏳ সার্ভারে পাঠানো হচ্ছে…":"📱 ফোনে রাখা — নেট এলে নিজে সার্ভারে যাবে"):"☁️ সার্ভারে সংরক্ষিত"}
+function obUI(){document.querySelectorAll("[data-obk]").forEach(el=>el.textContent=obState(el.dataset.obk));document.querySelectorAll("[data-obp]").forEach(el=>el.textContent=obState(el.dataset.obp,1))}
+addEventListener("online",()=>obSoon(1500));
+setInterval(()=>{if(!document.hidden&&obN())obFlush()},30000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&obN())obSoon(500)});
+setTimeout(()=>{if(obN())obSoon()},5000);
 
 /* ================= কোর্স সিলেবাস ভিউয়ার (v0.41 — শিক্ষার্থী) ================= */
 function sylRows(cid){
@@ -2089,6 +2196,49 @@ document.addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return
  const M={e:"ex",t:"bn",b:"bm","+":"szp","=":"szp","-":"szm",g:"top",G:"end"};if(M[k]){e.preventDefault();qbDo(M[k]);return}
  if(k==="?"){e.preventDefault();toast(KBHELP)}});
 
+/* ================= 🛠️ সংশোধনের প্রস্তাব (v0.46) =================
+   অ্যাপের কোনো তথ্যে ভুল দেখলে শিক্ষার্থী সঠিকটা প্রস্তাব করে — হালকা, কিন্তু ভেবেচিন্তে:
+   ১) কোথায় → ২) এখন কী আছে ও সঠিক কী + উৎস (বাধ্যতামূলক) → ৩) তিনটা নিশ্চিতকরণ → ৪) শেষ দেখা, কয়েক সেকেন্ড পরে «পাঠাও»।
+   যায় পুরনো Reports শিটেই (target = "sug:<জায়গা>:<সূত্র>"), অ্যাডমিনের «🐞 রিপোর্ট» ট্যাবে দেখা যায়।
+   নেট না থাকলে ফোনের সারিতে থাকে (sync.js), পরে নিজে যায়। */
+const SUG_AREAS=[["routine","📅 ক্লাস রুটিন"],["teachers","👨‍🏫 শিক্ষকের তথ্য"],["syllabus","📘 সিলেবাস"],["marks","🧮 নম্বর-কাঠামো"],["notices","📌 নোটিস"],["materials","📂 ম্যাটেরিয়াল"],["qbank","🗂️ প্রশ্নব্যাংক"],["exam","📝 পরীক্ষার তারিখ"],["other","✳️ অন্য কিছু"]];
+const SUG_SRC=["শিক্ষকের ঘোষণা / ক্লাসে বলা","বিভাগের নোটিস বোর্ড","অফিসিয়াল সিলেবাস","ক্লাস নোট / হ্যান্ডআউট","CR / বিভাগীয় গ্রুপ","অন্য উৎস"];
+/* o = {area, ref, label, cur} — যেখান থেকে খোলা হলো সেটা আগে থেকে বসানো; না দিলে প্রথমে জায়গা বাছাই */
+function openSuggest(o){o=o||{};if(acc("report")!=="ok")return toast("এটা এখন বন্ধ আছে");
+ const st={s:o.area?2:1,area:o.area||"",ref:o.ref||"",label:o.label||"",cur:o.cur||"",fix:"",src:"",srcx:"",ck:[false,false,false]};
+ const areaName=()=>(SUG_AREAS.find(a=>a[0]===st.area)||["","—"])[1];
+ const draw=()=>{const sv=()=>{const g=id=>{const e=$("#"+id);return e?e.value:null};const a=g("sgcur"),b=g("sgfix"),c=g("sgsx"),d=g("sglab");if(a!=null)st.cur=a;if(b!=null)st.fix=b;if(c!=null)st.srcx=c;if(d!=null)st.label=d};
+  let h=`<div class="sug"><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=st.s?"on":""}"></i>`).join("")}</div>`;
+  if(st.s===1)h+=`<h3>🛠️ কোথায় ভুল দেখলেন?</h3><p class="hint">আপনার প্রস্তাব অ্যাডমিন যাচাই করে ঠিক করবেন — সবার কাজে লাগবে।</p>${SUG_AREAS.map(a=>`<button class="opt ${st.area===a[0]?"on":""}" data-sga="${a[0]}">${a[1]}</button>`).join("")}<div class="row" style="margin-top:10px"><button class="btn" data-sgn="1" ${st.area?"":"disabled"}>পরের ধাপ</button><button class="btn ghost" data-sgc="1">বাতিল</button></div>`;
+  if(st.s===2)h+=`<h3>${areaName()}${st.label&&o.label?` · ${esc(st.label)}`:""}</h3>
+   ${o.label?"":`<label class="small">ঠিক কোন জায়গা? (যেমন: রবিবারের ২য় ক্লাস, ARAB 1213)<input class="pf-i" id="sglab" maxlength="80" value="${esc(st.label)}"></label>`}
+   <label class="small">এখন অ্যাপে কী লেখা আছে<textarea class="pf-i" id="sgcur" rows="2" maxlength="300">${esc(st.cur)}</textarea></label>
+   <label class="small">সঠিকটা কী হওয়া উচিত <b>*</b><textarea class="pf-i" id="sgfix" rows="3" maxlength="500" placeholder="পরিষ্কার করে লিখুন — যেমন: «কুইজ ৫ নয়, ১০ নম্বর»">${esc(st.fix)}</textarea></label>
+   <div class="small" style="margin:8px 0 4px">কোথা থেকে নিশ্চিত হলেন? <b>*</b></div>${SUG_SRC.map(x=>`<button type="button" class="chip ${st.src===x?"on":""}" data-sgs="${esc(x)}" style="margin:2px">${esc(x)}</button>`).join("")}
+   <input class="pf-i" id="sgsx" maxlength="120" value="${esc(st.srcx)}" placeholder="বিস্তারিত (ঐচ্ছিক): যেমন «১০ ডিসেম্বরের ক্লাসে স্যার বলেছেন»" style="margin-top:6px">
+   <div class="row" style="margin-top:10px"><button class="btn" data-sgn="1">পরের ধাপ</button><button class="btn ghost" ${o.area?"data-sgc":"data-sgb"}="1">${o.area?"বাতিল":"পেছনে"}</button></div>`;
+  if(st.s===3)h+=`<h3>একটু মিলিয়ে নিন</h3><p class="hint">ভুল প্রস্তাব অন্যদের বিভ্রান্ত করতে পারে — তাই পাঠানোর আগে তিনটা বিষয় নিশ্চিত করুন।</p>
+   ${["আমি উৎসের সাথে আবার মিলিয়ে দেখেছি — আমার লেখাটাই সঠিক","লেখায় বানান/সংখ্যা/তারিখ ঠিক আছে","এটা শুধু আমার ধারণা নয়, নির্ভরযোগ্য উৎস থেকে জানা"].map((t,i)=>`<label class="sug-ck"><input type="checkbox" data-sgk="${i}" ${st.ck[i]?"checked":""}> ${t}</label>`).join("")}
+   <div class="row" style="margin-top:10px"><button class="btn" data-sgn="1" ${st.ck.every(Boolean)?"":"disabled"}>পরের ধাপ</button><button class="btn ghost" data-sgb="1">পেছনে</button></div>`;
+  if(st.s===4)h+=`<h3>শেষবার দেখে নিন</h3><div class="card sug-sum"><div class="small mute">${areaName()}${st.label?" · "+esc(st.label):""}</div>${st.cur?`<div><span class="small mute">এখন:</span> <s>${esc(st.cur)}</s></div>`:""}<div><span class="small mute">সঠিক:</span> <b>${esc(st.fix)}</b></div><div class="small mute">উৎস: ${esc(st.src)}${st.srcx?" — "+esc(st.srcx):""}</div></div>
+   <p class="hint">পাঠানোর পরে আর বদলানো যাবে না। অ্যাডমিন গ্রহণ করলে আপনার নামে অবদান যোগ হবে ✨</p>
+   <div class="row"><button class="btn gold" data-sgd="1" disabled>⏳ ৩</button><button class="btn ghost" data-sgb="1">পেছনে বদলাই</button></div>`;
+  h+=`</div>`;modal(h);const m=$("#mbox");
+  m.querySelectorAll("[data-sga]").forEach(b=>b.onclick=()=>{st.area=b.dataset.sga;draw()});
+  m.querySelectorAll("[data-sgs]").forEach(b=>b.onclick=()=>{sv();st.src=b.dataset.sgs;draw()});
+  m.querySelectorAll("[data-sgk]").forEach(c=>c.onchange=()=>{st.ck[+c.dataset.sgk]=c.checked;const n=m.querySelector("[data-sgn]");if(n)n.disabled=!st.ck.every(Boolean)});
+  m.querySelectorAll("[data-sgn]").forEach(b=>b.onclick=()=>{sv();
+   if(st.s===2){const fx=st.fix.trim();if(!o.label&&st.label.trim().length<2)return toast("ঠিক কোন জায়গা — লিখুন");if(fx.length<4)return toast("সঠিকটা পরিষ্কার করে লিখুন");if(st.cur.trim()&&fx===st.cur.trim())return toast("এখনকার লেখা আর সঠিকটা একই হয়ে গেছে");if(!st.src)return toast("কোথা থেকে নিশ্চিত হলেন — বেছে নিন")}
+   st.s++;draw()});
+  m.querySelectorAll("[data-sgb]").forEach(b=>b.onclick=()=>{sv();st.s--;draw()});
+  m.querySelectorAll("[data-sgc]").forEach(b=>b.onclick=closeModal);
+  const d=m.querySelector("[data-sgd]");if(d){let n=3;const tk=setInterval(()=>{n--;if(!document.body.contains(d))return clearInterval(tk);if(n>0)d.textContent="⏳ "+bn(n);else{clearInterval(tk);d.disabled=false;d.textContent="✅ হ্যাঁ, পাঠাও"}},1000);
+   d.onclick=()=>{const p={target:("sug:"+st.area+":"+(st.ref||"")).slice(0,60),label:(areaName().replace(/^\S+\s/,"")+(st.label?" · "+st.label:"")).slice(0,80),part:"সংশোধনের প্রস্তাব",why:("উৎস: "+st.src).slice(0,80),
+     fix:((st.cur?"এখন: "+st.cur.trim()+"\n":"")+"সঠিক: "+st.fix.trim()+(st.srcx?"\nউৎসের বিস্তারিত: "+st.srcx.trim():"")).slice(0,600)};
+    obPut("rep:"+Date.now(),"report",p);(S.reports=S.reports||[]).push({me:1,label:p.label,part:p.part,why:p.why,fix:p.fix,ts:Date.now(),status:"নতুন"});
+    closeModal();toast(obCan()?"🙏 ধন্যবাদ! প্রস্তাব পাঠানো হয়েছে — অ্যাডমিন যাচাই করবেন":"📱 প্রস্তাব ফোনে রাখা — নেট এলে নিজে যাবে")}}};
+ draw()}
+
 /* ================= WORDS / ME / PLANS ================= */
 function vWords(M){
  if(offLock()){M.innerHTML=`<div class="sec"><h2>🔤 শব্দ</h2></div><div class="card lockbox"><div class="big">📴</div><p>${offLockMsg()}</p></div>`;return}
@@ -2105,6 +2255,10 @@ function vMe(M){
  M.innerHTML=`<div class="card prof"><div class="av ${S.prof&&S.prof.photoURL?"has":""}" style="${S.prof&&S.prof.photoURL?`background-image:url(${S.prof.photoURL})`:""}">${S.prof&&S.prof.photoURL?"":esc((ME0.name||"?")[0])}</div><div style="flex:1"><b class="hd" style="font-size:18px">${esc(ME0.name)}</b><div class="small mute">Roll <span class="en">${esc(ME0.roll)}</span> · আল-ইত্তিহাদ ৫২</div></div>${S.payOn?`<span class="pill ${isPrem(ME0)?"pro":""}">${isPrem(ME0)?"✦ Premium":"Free"}</span>`:""}</div>
  ${ME0.sw&&!window.IT_OFFLINE?`<div class="card swc"><div class="swc-i">🛡️</div><div style="flex:1"><b>${esc(ME0.rn||"")} হিসেবে আপনার কাজ</b><div class="small mute">এক চাপে আপনার কাজের প্যানেলে যান — কাজ শেষে «↩ শিক্ষার্থী-অ্যাপ» চাপলে আবার এখানে</div></div><button class="btn gold" data-toadmin="1">🛠️ কাজের প্যানেল</button></div>`:""}
  ${acc("profile")==="ok"?`<button class="card linkc pf-link" data-go="profile"><span class="ring sm" style="--p:${Math.max(profPct(),4)}"><span class="en">${profPct()}%</span></span><span style="flex:1"><b>🪪 আমার প্রোফাইল</b><div class="small mute">${profPct()>=100?"✅ ১০০% সম্পূর্ণ — চমৎকার!":S.prof&&S.prof.ver>0?"আর কয়েকটা তথ্য দিলেই ১০০% — দেখো বা বদলাও":"নিজের তথ্য গুছিয়ে রাখো — ১০০% সম্পূর্ণ করো"}</div></span><span>→</span></button>`:""}
+ ${acc("marks")==="ok"?`<button class="card linkc" data-go="marks"><span style="flex:1"><b>🧮 আমার নম্বর</b><div class="small mute">কোন মূল্যায়নে কত পেলেন, কত বাকি, লক্ষ্যে পৌঁছাতে কত লাগবে — নিজের হিসাব</div></span><span>→</span></button>`:""}
+ ${acc("report")==="ok"?`<button class="card linkc sug-card" data-sugopen="1" type="button"><span style="flex:1"><b>🛠️ কোথাও ভুল দেখলেন?</b><div class="small mute">রুটিন, শিক্ষক, সিলেবাস, নম্বর-কাঠামো… সঠিকটা জানান — যাচাই করে ঠিক করা হবে</div></span><span>→</span></button>`:""}
+ ${acc("tasks")==="ok"?`<button class="card linkc" data-go="tasks"><span style="flex:1"><b>✅ নোট ও কাজ</b><div class="small mute">অ্যাসাইনমেন্ট, জমার তারিখ, ক্লাসের নোট — হোমে «আজকের কাজ»</div></span><span>→</span></button>`:""}
+ ${acc("finance")==="ok"?`<button class="card linkc" data-go="finance"><span style="flex:1"><b>💰 আমার আয়-ব্যয়</b><div class="small mute">টাকা কোথা থেকে এলো, কোথায় গেল — মাসভিত্তিক হিসাব, শুধু আপনার</div></span><span>→</span></button>`:""}
  ${linksOn()?`<button class="card linkc" data-go="links"><span style="flex:1"><b>🔗 দরকারি লিংক ও 💬 গ্রুপ</b><div class="small mute">বিভাগ, ফলাফল, স্যারদের হোয়াটসঅ্যাপ/টেলিগ্রাম গ্রুপ — এক জায়গায়</div></span><span>→</span></button>`:""}
  ${myMarks()}
  <div class="card"><h3>📈 আমার অগ্রগতি</h3><div class="stats"><div><b>${pct}%</b><span>পড়া</span></div><div><b>${S.knownB.size}</b><span>বাইত মুখস্থ</span></div><div><b>${S.knownW.size}</b><span>শব্দ শেখা</span></div></div></div>
@@ -2176,7 +2330,7 @@ function go(v,opts){opts=opts||{};
   const st=studyLoad();if(st&&st.course&&studyResume(st,false))return;
  }
  if(S.view!==v||(v==="courses"&&S.view==="course"))if(typeof navPush==="function"&&!opts.noPush)navPush();
- memo(()=>{if(S.view==="course"&&v!=="course"&&typeof studySave==="function")studySave();S.view=v;if(v!=="course")S.poem=false})}
+ memo(()=>{if(S.view==="course"&&v!=="course"&&typeof studySave==="function")studySave();S.view=v;if(v!=="course")S.poem=false;if(v==="marks"){S.mkC=null;S.mkEdit=false;S.mkDraft=null}})}
 $("#student").addEventListener("click",async e=>{
  const t=e.target.closest("button,[data-id],[data-sylu],.lay.blur,.fc");if(!t)return;const d=t.dataset;
  if(typeof sylHandleClick==="function"&&sylHandleClick(d))return;
@@ -2195,7 +2349,7 @@ $("#student").addEventListener("click",async e=>{
  if(d.studyReset){if(!studyResume(null,true))go("courses");return}
  if(d.resume!==undefined){const n=+d.resume;RPHIDE[TID]=1;const r=$("#resume");if(r)r.remove();if(n){const el=document.querySelector(`#pane article.bayt[data-n="${n}"]`);if(el)jumpTo(el,true)}else{window.scrollTo({top:0,behavior:"smooth"});if(typeof studySave==="function")studySave()}return}
  if(d.bmdel){const[tid,n]=d.bmdel.split("|");if(!await confirmBox({icon:"🔖",title:"বুকমার্কটা সরাবেন?",body:`বাইত ${bn(n)}`,ok:"হ্যাঁ, সরাও",no:"না"}))return;bmSet(tid,n,false);keepScroll(render);toast("বুকমার্ক সরানো হলো");return}
- if(d.pndis){try{localStorage.setItem(PNK(),String(Date.now()))}catch(e){}keepScroll(render);toast("ঠিক আছে — কয়েক দিন পর আবার মনে করিয়ে দেব");return}
+ if(d.pndis){pnDismiss();const c=t.closest(".pnudge");if(c)c.remove();toast("ঠিক আছে — কয়েক দিন পর আবার মনে করিয়ে দেব");return}
  if(d.tour){tourStart(true);return}
  if(d.go){go(d.go,{fromBnav:!!t.closest("#bnav")});return}
  if(d.back){if(typeof goBack==="function")goBack();else if(S.poem)memo(()=>{S.poem=false});else go("courses");return}
@@ -2231,6 +2385,7 @@ $("#student").addEventListener("click",async e=>{
  if(d.bm){const on=!S.bm[d.bm];bmSet(TID,d.bm,on);t.classList.toggle("on",on);t.setAttribute("aria-pressed",on?"true":"false");t.title=on?"বুকমার্ক রাখা আছে — চাপলে সরবে":"বুকমার্ক";saveSoon();toast(on?"🔖 বুকমার্ক রাখা হলো — «আমি» → 🔖 বুকমার্কে পাবেন":"বুকমার্ক সরানো হলো");return}
  if(d.exb){const n=+d.exb,o=!S.exOpen.has(n);o?S.exOpen.add(n):S.exOpen.delete(n);const bi=B.findIndex(x=>x.n===n),el=t.closest(".bayt");if(el&&bi>=0){const top=el.getBoundingClientRect().top;el.outerHTML=baytHTML(B[bi],bi);const ne=document.querySelector(`.bayt[data-n="${n}"]`);if(ne){const d2=ne.getBoundingClientRect().top-top;if(d2)window.scrollBy(0,d2);const f=ne.querySelector("[data-exb]");if(f)f.focus({preventScroll:true})}}return}
  if(d.note){openNote(d.note);return}
+ if(d.sugopen){openSuggest({});return}
  if(d.rep){openReport(d.rep);return}
  if(d.ctb){openContrib(+d.ctb);return}
  if(d.memo!==undefined){S.memo=+d.memo;pane();return}
@@ -2272,7 +2427,8 @@ function tourSteps(){const nm=esc(String(ME0.name||"").split(" ")[0]||"");return
  [null,"📖 পড়ার পাতায়","💾 চাপলে কবিতা নেট ছাড়াও পড়া যায় (নির্দিষ্ট দিন পর্যন্ত, অনলাইনে খুললেই মেয়াদ নতুন হয়) · 🔖 বুকমার্ক · 📝 নোট · 🐞 ভুল জানাও। আপনার নোট-বুকমার্ক ফোনেই সেভ থাকে, ব্যাকআপও থাকে।"],
  [null,"📴 নেট না থাকলেও","ইন্টারনেট না থাকলেও অ্যাপ খুলবে, হোম দেখাবে; যা অফলাইনে রেখেছেন সেটা পড়তে পারবেন। নতুন তথ্যের জন্য পরে একবার অনলাইনে খুলবেন।\n\nগাইডটা আবার দেখতে: «আমি» → 📖 অ্যাপ গাইড।"]
 ].filter(s=>!s[0]||document.querySelector(s[0]))}
-function tourStart(force){try{if(window.IT_OFFLINE)return;if(!force&&localStorage.getItem(TGK()))return}catch(e){}
+/* v0.48 (হোম-জাম্প): নিজে থেকে চালু হওয়া গাইড শিক্ষার্থী অন্য পাতায় থাকলে তাকে হোমে টেনে আনে না — পরের বার হোমে খুললে দেখাবে */
+function tourStart(force){try{if(window.IT_OFFLINE)return;if(!force&&localStorage.getItem(TGK()))return}catch(e){}if(!force&&(S.view!=="home"||window.NAVY))return;
  if(S.view!=="home"){go("home")}const st=tourSteps();let i=0;let o=document.getElementById("tour");if(!o){o=document.createElement("div");o.id="tour";document.body.appendChild(o)}
  const end=()=>{o.remove();try{localStorage.setItem(TGK(),"1")}catch(e){}window.removeEventListener("resize",draw)};
  function draw(){const s=st[i];const el=s[0]&&document.querySelector(s[0]);let r=el?el.getBoundingClientRect():null;
@@ -3008,70 +3164,387 @@ const BD={
 "ময়মনসিংহ":["ময়মনসিংহ","জামালপুর","শেরপুর","নেত্রকোনা"]
 };
 
-/* ================= আমার প্রোফাইল (নিজের তথ্য) =================
-   তথ্য ঐচ্ছিক — যেটুকু ইচ্ছা পূরণ করে সংরক্ষণ করা যায়। ছবি দিলেই সঙ্গে সঙ্গে সার্ভারে চলে যায়;
-   বাকি তথ্য "সংরক্ষণ" চাপলে যায়। সৎ ডিসক্লোজার লাইন নিচে দেখানো হয়। */
-const PROF_DISC="এই তথ্য তোমার প্রোফাইলে ও ক্লাসের তথ্যভান্ডারে সংরক্ষিত হবে — যেকোনো প্রয়োজনে পরে এখান থেকে কাজে লাগাতে পারবে।";
+/* ================= 🪪 আমার প্রোফাইল ও তথ্য-ভল্ট (v0.44) =================
+   ঘরের তালিকা সার্ভার থেকে আসে (Config.js → PROFILE_SECS, বুটে S.pfSchema) — নতুন ঘর যোগ করতে শুধু সার্ভারে এক লাইন।
+   সব ঘর ঐচ্ছিক। প্রতিটা ঘরের পাশে 📋 কপি; «বেছে কপি» দিয়ে কয়েকটা একসাথে।
+   সংবেদনশীল ঘর (NID, জন্মনিবন্ধন, বাবা-মায়ের NID): বুটে আসে শুধু মাস্ক (•••• ৮৯০); দেখতে/কপি করতে PIN আবার লাগে,
+   দেখা মান শুধু মেমরিতে ৩ মিনিট থাকে — ফোনে (localStorage/খসড়া/অফলাইন কপি) কখনো লেখা হয় না। */
+const PROF_DISC="তোমার তথ্য সার্ভারে তোমার আইডির সাথে সংরক্ষিত থাকে — অন্য ফোনে লগইন করলেও ফিরে পাবে। অন্য শিক্ষার্থী দেখতে পায় না; NID-এর মতো তথ্য এনক্রিপ্ট করা থাকে, শুধু মালিকের বিশেষ অনুমতিতে দেখা যায় (প্রতিবার লগ হয়)।";
 const BLOODS=["A+","A−","B+","B−","O+","O−","AB+","AB−"];
-const PF_SECS=[
- ["🪪 পরিচয়",[["name_bn","নাম (বাংলা)"],["name_en","Name (English)","en"],["name_ar","الاسم بالعربية","ar"],["sid","স্টুডেন্ট আইডি / রোল","en"]]],
- ["👪 পরিবার",[["father_bn","বাবার নাম (বাংলা)"],["father_en","Father's name (English)","en"],["mother_bn","মায়ের নাম (বাংলা)"],["mother_en","Mother's name (English)","en"]]],
- ["📞 যোগাযোগ",[["phone","মোবাইল নম্বর","tel"],["phone2","বিকল্প নম্বর (ঐচ্ছিক)","tel"],["email","ইমেইল","email"],["fb","ফেসবুক আইডি বা লিংক","url"]]],
- ["🎂 আরও তথ্য",[["nid","NID / জন্মনিবন্ধন নম্বর","tel"],["dob","জন্ম তারিখ","date"],["blood","রক্তের গ্রুপ","blood"],["note","আরও কিছু লিখতে চাইলে (ঐচ্ছিক)","area"]]]
-];
-const PF_ALL=["name_bn","name_en","name_ar","sid","father_bn","father_en","mother_bn","mother_en","phone","phone2","email","fb","nid","dob","blood","note","division","district","thana","address"];
+/* সার্ভারের রেজিস্ট্রি না এলে (খুব পুরনো ফোন-কপি) ন্যূনতম তালিকা */
+const PF_FALLBACK=[{id:"me",t:"🪪 ব্যক্তিগত তথ্য",f:[["name_bn","পূর্ণ নাম (বাংলা)","t","c"],["name_en","Full name (English)","en","c"],["phone","মোবাইল নম্বর","tel","c"],["email","ইমেইল","email","c"]]}];
+const pfSchema=()=>(S.pfSchema&&S.pfSchema.length?S.pfSchema:PF_FALLBACK);
+const pfAll=()=>pfSchema().flatMap(s=>s.f);
+const pfSens=f=>String(f[3]||"").includes("s");
+const PF_CORE_K=()=>pfAll().filter(f=>String(f[3]||"").includes("c")).map(f=>f[0]);
 const PFK=()=>"ipf:"+(ME0.roll||"");
-/* প্রোফাইল কতটা সম্পূর্ণ — মূল ঘরগুলো + ছবি (বিকল্প নম্বর, ফেসবুক, নোট গোনা হয় না) */
-const PF_CORE=["name_bn","name_en","name_ar","sid","father_bn","father_en","mother_bn","mother_en","phone","email","nid","dob","blood","division","district","thana","address"];
-function profPct(P){P=P||(S.prof&&S.prof.data)||{};const n=PF_CORE.filter(k=>String(P[k]||"").trim()).length+(S.prof&&S.prof.photo?1:0);return Math.round(n/(PF_CORE.length+1)*100)}
+/* প্রোফাইল কতটা সম্পূর্ণ — মূল ঘর (চিহ্ন c) + ছবি */
+function profMissing(P){P=P||(S.prof&&S.prof.data)||{};return pfAll().filter(f=>String(f[3]||"").includes("c")&&!String(P[f[0]]||"").trim())}
+function profPct(P){P=P||(S.prof&&S.prof.data)||{};const core=PF_CORE_K(),n=core.filter(k=>String(P[k]||"").trim()).length+(S.prof&&S.prof.photo?1:0);return Math.round(n/(core.length+1)*100)}
+/* রিমাইন্ডার: % অনুযায়ী লেখা; ✕ চাপলে ৩ → ৭ → ১৪ দিন বিরতি (বারবার নয়); ১০০% হলে আর দেখায় না */
 const PNK=()=>"itpn:"+(ME0.roll||"");
+function pnGet(){try{const v=JSON.parse(localStorage.getItem(PNK())||"null");return typeof v==="number"?{at:v,n:1}:(v||{at:0,n:0})}catch(e){return{at:0,n:0}}}
+function pnDismiss(){const v=pnGet();try{localStorage.setItem(PNK(),JSON.stringify({at:Date.now(),n:Math.min(3,(v.n||0)+1)}))}catch(e){}}
 function profNudge(){if(window.IT_OFFLINE||acc("profile")!=="ok")return"";const p=profPct();if(p>=100)return"";
- try{if(Date.now()-(+localStorage.getItem(PNK())||0)<3*864e5)return""}catch(e){}
- const msg=p===0?"নিজের প্রোফাইল সাজিয়ে নিন — ছবি, নাম, যোগাযোগ; ক্লাসের দরকারি কাজে সব হাতের কাছে থাকবে।":p<50?"শুরুটা দারুণ! আর কয়েকটা তথ্য দিলেই প্রোফাইল অর্ধেক পার।":p<90?"প্রায় হয়ে এসেছে — বাকি ঘরগুলো পূরণ করলেই ১০০% ✨":"আর একটু! এক-দুইটা ঘর বাকি, তারপরই ১০০% সম্পূর্ণ 🎉";
+ const v=pnGet(),gap=[0,3,7,14][Math.min(3,v.n||0)]*864e5;if(v.at&&Date.now()-v.at<gap)return"";
+ const miss=profMissing().length;
+ const msg=p===0?"প্রোফাইলটা সাজিয়ে রাখুন — ভর্তি, স্কলারশিপ বা যেকোনো ফর্মে তথ্য এক চাপে কপি করতে পারবেন।":p<50?`ভালো শুরু! আর ${bn(miss)}টা দরকারি তথ্য দিলেই আবেদনের সময় সব হাতের কাছে।`:p<90?`প্রায় হয়ে এসেছে — বাকি ${bn(miss)}টা ঘর পূরণ করে রাখুন।`:"আর সামান্য বাকি — একবারে শেষ করে ফেলুন!";
  return `<div class="card pnudge"><div class="ring" style="--p:${Math.max(p,4)}"><span class="en">${p}%</span></div><div style="flex:1;min-width:0"><b>🪪 প্রোফাইল ${bn(p)}% সম্পূর্ণ</b><div class="small mute">${msg}</div><button class="btn sm gold" data-go="profile" style="margin-top:6px">সম্পূর্ণ করুন →</button></div><button class="ib sm" data-pndis="1" aria-label="এখন না">✕</button></div>`}
 function pfDraft(){try{localStorage.setItem(PFK(),JSON.stringify(S.pf))}catch(e){}}
-function pfInit(){if(!S.pf){let dr=null;try{dr=JSON.parse(localStorage.getItem(PFK())||"null")}catch(e){}S.pf={...(S.prof&&S.prof.data||{}),...(dr||{})};S.pfRestored=!!dr&&JSON.stringify(dr)!==JSON.stringify(S.prof&&S.prof.data||{});if(!S.pf.sid)S.pf.sid=ME0.roll||"";if(!S.pf.name_bn&&ME0.name)S.pf.name_bn=ME0.name}}
-function pfField(f){const[k,lab,kind]=f;const v=esc(S.pf[k]||"");
- if(kind==="blood")return `<label class="pf-l">${esc(lab)}<select data-pf="${k}" class="pf-i"><option value="">—</option>${BLOODS.map(b=>`<option value="${esc(b)}" ${S.pf[k]===b?"selected":""}>${b}</option>`).join("")}</select></label>`;
- if(kind==="area")return `<label class="pf-l pf-wide">${esc(lab)}<textarea data-pf="${k}" class="pf-i" rows="2" maxlength="300">${v}</textarea></label>`;
+/* অফলাইন-আগে: সারিতে থাকা (এখনো না-পাঠানো) প্রোফাইল-বদল সার্ভারের পুরনো তথ্যের ওপর বসে */
+obApply("profile",p=>{if(S.prof&&p.fields){S.prof.data={...p.fields};S.pf=null}});
+OBH.profile=(p,r)=>{if(S.prof){S.prof.ver=r.ver;if(r.mask)S.prof.mask=r.mask}};
+function pfInit(){if(!S.pf&&S.prof&&obHas("profile")){const q=obAll().find(x=>x.k==="profile");if(q&&q.p.fields)S.prof.data={...q.p.fields}}if(!S.pf){let dr=null;try{dr=JSON.parse(localStorage.getItem(PFK())||"null")}catch(e){}if(dr)pfAll().filter(pfSens).forEach(f=>delete dr[f[0]]);
+ S.pf={...(S.prof&&S.prof.data||{}),...(dr||{})};S.pfRestored=!!dr&&JSON.stringify(dr)!==JSON.stringify(S.prof&&S.prof.data||{});
+ if(!S.pf.sid)S.pf.sid=ME0.roll||"";if(!S.pf.name_bn&&ME0.name)S.pf.name_bn=ME0.name;if(!S.pf.university)S.pf.university="চট্টগ্রাম বিশ্ববিদ্যালয়";if(!S.pf.dept)S.pf.dept="আরবি বিভাগ";if(!S.pf.nationality)S.pf.nationality="বাংলাদেশি"}
+ S.pfSE=S.pfSE||{}}
+/* ===== সংবেদনশীল মান: শুধু মেমরিতে, ৩ মিনিট ===== */
+let PFSV=null,PFST=0;
+function pfSensClear(){PFSV=null;clearTimeout(PFST);S.pfSE={}}
+function pfSensKeep(v){PFSV=v||{};clearTimeout(PFST);PFST=setTimeout(()=>{PFSV=null;if(S.view==="profile")keepScroll(render)},180000)}
+async function pfReveal(){
+ if(PFSV)return true;if(window.IT_OFFLINE){toast(OFFMSG);return false}
+ modal(`<h3>🔐 নিজের সংবেদনশীল তথ্য দেখুন</h3><p class="hint">NID ও জন্মনিবন্ধনের মতো তথ্য দেখতে বা কপি করতে আপনার PIN আবার দিন। ৩ মিনিট পর নিজে থেকেই আবার লুকিয়ে যাবে।</p><input id="pfpin" type="password" inputmode="numeric" maxlength="6" autocomplete="off" class="pf-i enfield" placeholder="PIN"><div class="row" style="margin-top:12px;gap:8px"><button class="btn gold" id="pfpok" type="button">দেখুন</button><button class="btn ghost" id="pfpno" type="button">বাতিল</button></div>`);
+ return await new Promise(res=>{const i=$("#pfpin");setTimeout(()=>i&&i.focus(),50);
+  const go=async()=>{const b=$("#pfpok");b.disabled=true;b.textContent="যাচাই হচ্ছে…";const r=await call("profileReveal",{pin:i.value});
+   if(r.ok){pfSensKeep(r.sens);closeModal();res(true)}else{b.disabled=false;b.textContent="দেখুন";toast(r.err||"হয়নি");i.value="";i.focus()}};
+  $("#pfpok").onclick=go;i.onkeydown=e=>{if(e.key==="Enter")go()};$("#pfpno").onclick=()=>{closeModal();res(false)}})}
+/* ===== কপি ===== */
+async function pfCopy(txt,what){txt=String(txt||"");if(!txt)return toast("এই ঘরটা খালি");
+ let ok=false;try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);ok=true}}catch(e){}
+ if(!ok)try{const t=document.createElement("textarea");t.value=txt;t.setAttribute("readonly","");t.style.cssText="position:fixed;top:-200px;opacity:0";document.body.appendChild(t);t.select();ok=document.execCommand("copy");t.remove()}catch(e){}
+ toast(ok?`📋 কপি হয়েছে${what?" — "+what:""}`:"কপি করা গেল না — ঘরটা চেপে ধরে কপি করুন")}
+function pfVal(f){if(pfSens(f))return S.pfSE[f[0]]!==undefined?S.pfSE[f[0]]:(PFSV&&PFSV[f[0]])||"";const v=S.pf[f[0]]||"";return f[2]==="date"&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v.split("-").reverse().join("-"):v}
+const cpBtn=(f)=>`<button type="button" class="pf-cp" data-pfcp="${f[0]}" aria-label="কপি: ${esc(f[1])}" title="কপি">📋</button>`;
+function pfField(f){const[k,lab,kind]=f;const v=esc(S.pf[k]||""),head=`<span class="pf-lh"><span>${esc(lab)}</span>${cpBtn(f)}</span>`;
+ if(pfSens(f)){const m=(S.prof.mask||{})[k],ed=S.pfSE[k]!==undefined,rv=PFSV&&!ed;
+  if(m&&!ed&&!rv)return `<div class="pf-l pf-sens">${head}<div class="pf-mask"><span class="en">${esc(m)}</span><button type="button" class="btn sm ghost" data-pfrev="1">👁 দেখুন</button><button type="button" class="btn sm ghost" data-pfse="${k}">✏️ বদলান</button></div></div>`;
+  const val=ed?S.pfSE[k]:(rv?(PFSV[k]||""):"");
+  return `<label class="pf-l pf-sens">${head}<input data-pfs="${k}" type="text" inputmode="numeric" autocomplete="off" class="pf-i enfield" value="${esc(val)}" maxlength="24" placeholder="শুধু অঙ্ক"><span class="small mute">🔒 এনক্রিপ্ট করে রাখা হবে${m?" · খালি রাখলে আগেরটা থাকবে না":""}</span></label>`}
+ if(kind==="blood")return `<label class="pf-l">${head}<select data-pf="${k}" class="pf-i"><option value="">—</option>${BLOODS.map(b=>`<option value="${esc(b)}" ${S.pf[k]===b?"selected":""}>${b}</option>`).join("")}</select></label>`;
+ if(/^sel:/.test(kind)){const op=kind.slice(4).split("|");return `<label class="pf-l">${head}<select data-pf="${k}" class="pf-i"><option value="">—</option>${op.map(o=>`<option value="${esc(o)}" ${S.pf[k]===o?"selected":""}>${esc(o)}</option>`).join("")}</select></label>`}
+ if(kind==="div"){const dv=S.pf.division||"";return `<label class="pf-l">${head}<select data-pf="division" class="pf-i" id="pfdiv"><option value="">— বিভাগ —</option>${(typeof BD!=="undefined"?Object.keys(BD):[]).map(d=>`<option value="${esc(d)}" ${dv===d?"selected":""}>${d}</option>`).join("")}</select></label>`}
+ if(kind==="dist"){const dv=S.pf.division||"",ds=(typeof BD!=="undefined"&&BD[dv])||[];return `<label class="pf-l">${head}<select data-pf="district" class="pf-i" id="pfdis" ${dv?"":"disabled"}><option value="">${dv?"— জেলা —":"আগে বিভাগ"}</option>${ds.map(d=>`<option value="${esc(d)}" ${S.pf.district===d?"selected":""}>${d}</option>`).join("")}</select></label>`}
+ if(kind==="area")return `<label class="pf-l pf-wide">${head}<textarea data-pf="${k}" class="pf-i" rows="2" maxlength="300">${v}</textarea></label>`;
  const cls=kind==="ar"?"pf-i arfield":(["en","tel","email","url","date"].includes(kind)?"pf-i enfield":"pf-i");
  const type=kind==="date"?"date":kind==="tel"?"tel":kind==="email"?"email":"text";
  const im=kind==="tel"?' inputmode="numeric"':kind==="email"?' inputmode="email"':"";
- return `<label class="pf-l">${esc(lab)}<input data-pf="${k}" type="${type}"${im} class="${cls}" value="${v}" maxlength="120" dir="${kind==="ar"?"rtl":"auto"}"></label>`}
+ return `<label class="pf-l">${head}<input data-pf="${k}" type="${type}"${im} class="${cls}" value="${v}" maxlength="120" dir="${kind==="ar"?"rtl":"auto"}"></label>`}
+function pfSecCount(s){const P=S.pf;return[s.f.filter(f=>pfSens(f)?((S.prof.mask||{})[f[0]]||S.pfSE[f[0]]):String(P[f[0]]||"").trim()).length,s.f.length]}
+S.pfOpenSec=S.pfOpenSec||{me:1,contact:1};
 function vProfile(M){pfInit();const P=S.pf;
- const pct=profPct(P),filled=PF_CORE.filter(k=>String(P[k]||"").trim()).length+(S.prof&&S.prof.photo?1:0);
- const dv=P.division||"",dists=(typeof BD!=="undefined"&&BD[dv])||[];
- M.innerHTML=`<div class="sec"><h2>🪪 আমার প্রোফাইল</h2><span class="small mute">নিজের তথ্য গুছিয়ে রাখো — সব ঐচ্ছিক</span></div>
+ const pct=profPct(P),miss=profMissing(P);
+ M.innerHTML=`<div class="sec"><h2>🪪 আমার প্রোফাইল</h2><span class="small mute">আবেদন ও ফর্মের তথ্য এক জায়গায় — সব ঐচ্ছিক</span></div>
  <div class="card pf-head">
   <div class="pf-av ${S.prof.photoURL?"has":""}" id="pfav" style="${S.prof.photoURL?`background-image:url(${S.prof.photoURL})`:""}">${S.prof.photoURL?"":"📷"}</div>
   <div style="flex:1;min-width:0"><b class="hd" style="font-size:17px">${esc(P.name_bn||ME0.name||"তোমার নাম")}</b><div class="small mute en">${esc(P.sid||ME0.roll||"")}</div>
    <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><label class="btn sm ghost" style="display:inline-flex;gap:6px;cursor:pointer">📷 ছবি ${S.prof.photoURL?"বদলাও":"দাও"}<input type="file" accept="image/\x2a" id="pfimg" hidden></label>${S.prof.photoURL?`<button class="btn sm ghost" id="pfedit" type="button">✏️ ছবি ঠিক করুন</button>`:""}</div>
    <div class="small mute" id="pfst" style="margin-top:4px">${S.prof.photo?"✓ ছবি সংরক্ষিত":""}</div></div></div>
- <div class="card pf-prog"><div class="row" style="justify-content:space-between"><b class="small">পূরণ হয়েছে</b><span class="small en" id="pfpct">${pct}%</span></div><div class="prog" style="margin-top:6px"><i id="pfbar" style="width:${Math.max(pct,3)}%"></i></div>
-  <div class="small mute" style="margin-top:6px"><span id="pffill">${filled?`${bn(filled)}টি ঘর পূরণ করেছ।`:"এখনো কিছু পূরণ করোনি।"}</span> যতটুকু চাও ততটুকুই দাও — কোনো ঘর বাধ্যতামূলক নয়।</div></div>
- ${PF_SECS.map(s=>`<div class="card"><h3>${s[0]}</h3><div class="pf-grid">${s[1].map(pfField).join("")}</div></div>`).join("")}
- <div class="card"><h3>🏠 ঠিকানা</h3><div class="pf-grid">
-   <label class="pf-l">বিভাগ<select data-pf="division" class="pf-i" id="pfdiv"><option value="">— বিভাগ —</option>${(typeof BD!=="undefined"?Object.keys(BD):[]).map(d=>`<option value="${esc(d)}" ${dv===d?"selected":""}>${d}</option>`).join("")}</select></label>
-   <label class="pf-l">জেলা<select data-pf="district" class="pf-i" id="pfdis" ${dv?"":"disabled"}><option value="">${dv?"— জেলা —":"আগে বিভাগ"}</option>${dists.map(d=>`<option value="${esc(d)}" ${P.district===d?"selected":""}>${d}</option>`).join("")}</select></label>
-   <label class="pf-l">থানা / উপজেলা<input data-pf="thana" class="pf-i" value="${esc(P.thana||"")}" maxlength="60" placeholder="নিজে লিখো"></label>
-   <label class="pf-l pf-wide">বিস্তারিত ঠিকানা (ঐচ্ছিক)<input data-pf="address" class="pf-i" value="${esc(P.address||"")}" maxlength="150"></label></div></div>
+ <div class="card pf-prog"><div class="row" style="justify-content:space-between"><b class="small">${pct>=100?"✅ প্রোফাইল সম্পূর্ণ — চমৎকার!":"পূরণ হয়েছে"}</b><span class="small en" id="pfpct">${pct}%</span></div><div class="prog" style="margin-top:6px"><i id="pfbar" style="width:${Math.max(pct,3)}%"></i></div>
+  <div class="small mute" style="margin-top:6px" id="pffill">${pfMissHTML(miss)}</div></div>
+ <div class="row pf-tools"><button class="btn sm ghost" type="button" id="pfcpsel">📋 বেছে কপি করুন</button>${Object.keys(S.prof.mask||{}).length?`<button class="btn sm ghost" type="button" data-pfrev="1">${PFSV?"🔓 সংবেদনশীল তথ্য খোলা":"👁 NID ইত্যাদি দেখুন"}</button>`:""}</div>
+ ${pfSchema().map(s=>{const[n,t]=pfSecCount(s);return `<details class="card pf-sec" data-pfsec="${s.id}" ${S.pfOpenSec[s.id]?"open":""}><summary><h3>${esc(s.t)}</h3><span class="pill ${n===t?"ok":""} en">${n}/${t}</span></summary><div class="pf-grid">${s.f.map(pfField).join("")}</div></details>`}).join("")}
  ${S.pfRestored?`<div class="card pf-note">📝 আগের না-সংরক্ষিত লেখাটা ফিরিয়ে আনা হয়েছে — দেখে নিয়ে "সংরক্ষণ করো" চাপো।</div>`:""}
  <div class="card pf-note">🔒 ${PROF_DISC}</div>
- <button class="btn gold" id="pfsave" style="width:100%">💾 সংরক্ষণ করো</button>
+ <button class="btn gold" id="pfsave" style="width:100%">💾 সংরক্ষণ করো</button>${obHas("profile")?`<div class="small mute" style="text-align:center;margin-top:6px" data-obk="profile">${obState("profile")}</div>`:""}
  ${S.prof.ver>0?`<button class="btn ghost sm" id="pfdel" style="width:100%;margin-top:10px">তালিকা থেকে সরাও</button>`:""}
  <p class="small mute" style="text-align:center;margin:10px 0 0">${S.prof.ver>0?`সর্বশেষ সংরক্ষণ · সংস্করণ ${bn(S.prof.ver)}`:""}</p>`;
  if(S.prof.photo&&!S.prof.photoURL)call("profilePhotoGet",{}).then(r=>{if(r.ok&&r.photo){S.prof.photoURL=r.photo;const el=$("#pfav");if(el){el.style.backgroundImage=`url(${r.photo})`;el.classList.add("has");el.textContent=""}}});
  M.querySelectorAll("[data-pf]").forEach(x=>{const k=x.dataset.pf;
-  if(k==="division")x.onchange=e=>{P.division=e.target.value;P.district="";pfDraft();vProfile(M)};
+  if(k==="division")x.onchange=e=>{P.division=e.target.value;P.district="";pfDraft();keepScroll(()=>vProfile(M))};
   else if(k==="district")x.onchange=e=>{P.district=e.target.value;pfDraft();pfLive(P)};
-  else x.oninput=e=>{P[k]=e.target.value;pfDraft();pfLive(P)}});
+  else x.oninput=x.onchange=e=>{P[k]=e.target.value;pfDraft();pfLive(P)}});
+ M.querySelectorAll("[data-pfs]").forEach(x=>x.oninput=e=>{S.pfSE[x.dataset.pfs]=e.target.value});
+ M.querySelectorAll("details[data-pfsec]").forEach(d=>d.ontoggle=()=>{S.pfOpenSec[d.dataset.pfsec]=d.open?1:0});
+ M.querySelectorAll("[data-pfcp]").forEach(b=>b.onclick=async e=>{e.preventDefault();e.stopPropagation();const f=pfAll().find(x=>x[0]===b.dataset.pfcp);if(!f)return;
+  if(pfSens(f)&&S.pfSE[f[0]]===undefined&&(S.prof.mask||{})[f[0]]&&!PFSV){if(!await pfReveal())return;keepScroll(()=>vProfile(M))}pfCopy(pfVal(f),f[1])});
+ M.querySelectorAll("[data-pfrev]").forEach(b=>b.onclick=async()=>{if(PFSV){PFSV=null;clearTimeout(PFST);toast("🔒 আবার লুকানো হলো");return keepScroll(()=>vProfile(M))}if(await pfReveal())keepScroll(()=>vProfile(M))});
+ M.querySelectorAll("[data-pfse]").forEach(b=>b.onclick=()=>{const k=b.dataset.pfse;S.pfSE[k]=PFSV&&PFSV[k]||"";keepScroll(()=>vProfile(M));const i=M.querySelector(`[data-pfs="${k}"]`);if(i)i.focus()});
+ M.querySelectorAll("[data-pfgo]").forEach(b=>b.onclick=()=>{const k=b.dataset.pfgo,s=pfSchema().find(x=>x.f.some(f=>f[0]===k));if(s&&!S.pfOpenSec[s.id]){S.pfOpenSec[s.id]=1;keepScroll(()=>vProfile(M))}const i=M.querySelector(`[data-pf="${k}"]`);if(i){i.scrollIntoView({block:"center"});i.focus()}});
+ const cs=$("#pfcpsel");if(cs)cs.onclick=()=>pfCopySel();
  const pe=$("#pfedit");if(pe)pe.onclick=()=>{const src=S.pfOrig||S.prof.photoURL;cropEditor(src,{round:true,out:640,title:"✏️ প্রোফাইলের ছবি ঠিক করুন"}).then(async data=>{if(!data)return;S.prof.photoURL=data;const el=$("#pfav");if(el)el.style.backgroundImage=`url(${data})`;const st=$("#pfst");if(st)st.textContent="সংরক্ষণ হচ্ছে…";const r=await call("profilePhoto",{photo:data});if(st)st.textContent=r.ok?"✓ ছবি সংরক্ষিত":"সংরক্ষণ হয়নি — আবার চেষ্টা করুন";if(r.ok){try{localStorage.removeItem(PHK())}catch(e){}if(typeof avTop==="function")avTop()}})};
  const fi=$("#pfimg");if(fi)fi.onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>12*1024*1024)return toast("ছবিটা অনেক বড়");const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{S.pfOrig=im;const data=shrink(im,640,.8);   /* ছোট ফাইল (~৫০–৮০KB): কম ডেটা, কম Drive-জায়গা */S.prof.photoURL=data;const el=$("#pfav");if(el){el.style.backgroundImage=`url(${data})`;el.classList.add("has");el.textContent=""}const st=$("#pfst");if(st)st.textContent="সংরক্ষণ হচ্ছে…";const res=await call("profilePhoto",{photo:data});if(st)st.textContent=res.ok?"✓ ছবি সংরক্ষিত":"ছবি সংরক্ষণ হয়নি — আবার চেষ্টা করো";if(res.ok){try{localStorage.removeItem(PHK())}catch(e){}if(!$("#pfedit")){const row=$("#pfimg").closest(".row");if(row){const b=document.createElement("button");b.className="btn sm ghost";b.id="pfedit";b.type="button";b.textContent="✏️ ছবি ঠিক করুন";row.appendChild(b);b.onclick=()=>cropEditor(S.pfOrig||S.prof.photoURL,{round:true,out:640,title:"✏️ প্রোফাইলের ছবি ঠিক করুন"}).then(async data=>{if(!data)return;S.prof.photoURL=data;const el=$("#pfav");if(el)el.style.backgroundImage=`url(${data})`;const r=await call("profilePhoto",{photo:data});toast(r.ok?"✓ ছবি সংরক্ষিত":"সংরক্ষণ হয়নি");try{localStorage.removeItem(PHK())}catch(e){}if(typeof avTop==="function")avTop()})}}}if(res.ok)S.prof.photo=true;else toast(res.err||"ছবি সংরক্ষণ হয়নি")};im.src=r.result};r.readAsDataURL(f)};
- const sb=$("#pfsave");if(sb)sb.onclick=async()=>{sb.disabled=true;sb.textContent="সংরক্ষণ হচ্ছে…";const res=await call("profile",{fields:P});sb.disabled=false;sb.textContent="💾 সংরক্ষণ করো";if(res.ok){S.prof.data={...P};S.prof.ver=res.ver;S.pfRestored=false;try{localStorage.removeItem(PFK())}catch(e){}toast("✅ তোমার প্রোফাইল সংরক্ষিত হয়েছে");vProfile(M)}else toast(res.err||"সংরক্ষণ হয়নি")};
- const db=$("#pfdel");if(db)db.onclick=async()=>{if(!await confirmBox({icon:"🪪",danger:true,title:"প্রোফাইলের তথ্য সরাবেন?",body:"আপনার প্রোফাইলের সব তথ্য ও ছবি এই অ্যাপ থেকে সরে যাবে; ফটোকার্ডে নামও আর নিজে থেকে বসবে না। পরে নতুন করে পূরণ করা যাবে।",ok:"হ্যাঁ, সরাও",no:"না, রাখো"}))return;const res=await call("profileHide",{});if(res.ok){S.prof={data:{},ver:0,photo:false,photoURL:null};S.pf=null;try{localStorage.removeItem(PFK())}catch(e){}toast("তোমার তালিকা থেকে সরানো হলো");vProfile(M)}else toast(res.err)}}
+ const sb=$("#pfsave");if(sb)sb.onclick=async()=>{const sens={};Object.keys(S.pfSE).forEach(k=>{sens[k]=String(S.pfSE[k]||"").trim()});
+  sb.disabled=true;sb.textContent="সংরক্ষণ হচ্ছে…";const res=await call("profile",{fields:P,sens});sb.disabled=false;sb.textContent="💾 সংরক্ষণ করো";
+  /* নেট নেই: সাধারণ ঘরগুলো ফোনের সারিতে — নেট এলে নিজে যাবে। NID-এর মতো গোপন তথ্য ফোনে রাখা হয় না, তাই সেটা নেট পেলে আবার দিতে হবে */
+  if(!res.ok&&(res.net||res.offline)){obPut("profile","profile",{fields:{...P}});S.prof.data={...P};try{localStorage.removeItem(PFK())}catch(e){}
+   const hasS=Object.keys(sens).length;toast(hasS?"📱 সাধারণ তথ্য ফোনে রাখা — নেট এলে নিজে যাবে। NID/জন্মনিবন্ধন নেট পেলে আবার «সংরক্ষণ» চাপুন":"📱 ফোনে রাখা হলো — নেট এলে নিজে সার্ভারে যাবে");return}
+  if(res.ok){S.prof.data={...P};S.prof.ver=res.ver;if(res.mask)S.prof.mask=res.mask;if(PFSV)Object.keys(sens).forEach(k=>{if(sens[k])PFSV[k]=sens[k].replace(/[০-৯]/g,c=>"০১২৩৪৫৬৭৮৯".indexOf(c)).replace(/[\s-]/g,"");else delete PFSV[k]});S.pfSE={};S.pfRestored=false;try{localStorage.removeItem(PFK())}catch(e){}toast(profPct(P)>=100?"🎉 প্রোফাইল ১০০% সম্পূর্ণ — সংরক্ষিত!":"✅ তোমার প্রোফাইল সংরক্ষিত হয়েছে");keepScroll(()=>vProfile(M))}
+  else{toast(res.err||"সংরক্ষণ হয়নি");if(res.bad){const i=M.querySelector(`[data-pfs="${res.bad[0]}"]`);if(i){i.scrollIntoView({block:"center"});i.focus()}}}};
+ const db=$("#pfdel");if(db)db.onclick=async()=>{if(!await confirmBox({icon:"🪪",danger:true,title:"প্রোফাইলের তথ্য সরাবেন?",body:"আপনার প্রোফাইলের সব তথ্য ও ছবি এই অ্যাপ থেকে সরে যাবে; ফটোকার্ডে নামও আর নিজে থেকে বসবে না। পরে নতুন করে পূরণ করা যাবে।",ok:"হ্যাঁ, সরাও",no:"না, রাখো"}))return;const res=await call("profileHide",{});if(res.ok){S.prof={data:{},mask:{},ver:0,photo:false,photoURL:null};S.pf=null;pfSensClear();try{localStorage.removeItem(PFK())}catch(e){}toast("তোমার তালিকা থেকে সরানো হলো");vProfile(M)}else toast(res.err)}}
 
-/* লেখার সাথে সাথে পূরণের % বদলায় */
-function pfLive(P){const p=profPct(P),f=PF_CORE.filter(k=>String(P[k]||"").trim()).length+(S.prof&&S.prof.photo?1:0);const a=$("#pfpct"),b=$("#pfbar"),c=$("#pffill");if(a)a.textContent=p+"%";if(b)b.style.width=Math.max(p,3)+"%";if(c)c.textContent=f?`${bn(f)}টি ঘর পূরণ করেছ।`:"এখনো কিছু পূরণ করোনি।"}
+function pfMissHTML(miss){if(!miss.length)return S.prof&&S.prof.photo?"সব দরকারি ঘর পূরণ হয়েছে।":"সব দরকারি ঘর পূরণ হয়েছে — একটা ছবি দিলেই ১০০%।";
+ return `বাকি দরকারি ঘর (${bn(miss.length)}): ${miss.slice(0,6).map(f=>`<button type="button" class="chip" data-pfgo="${f[0]}">${esc(f[1])}</button>`).join(" ")}${miss.length>6?" …":""}`}
+/* লেখার সাথে সাথে পূরণের % বদলায় (পুরো পাতা না এঁকে) */
+function pfLive(P){const p=profPct(P);const a=$("#pfpct"),b=$("#pfbar"),c=$("#pffill");if(a)a.textContent=p+"%";if(b)b.style.width=Math.max(p,3)+"%";if(c){c.innerHTML=pfMissHTML(profMissing(P));c.querySelectorAll("[data-pfgo]").forEach(x=>x.onclick=()=>{const i=document.querySelector(`[data-pf="${x.dataset.pfgo}"]`);if(i){const d=i.closest("details");if(d)d.open=true;i.scrollIntoView({block:"center"});i.focus()}})}}
+/* ===== 📋 বেছে কপি: কোন ঘরগুলো লাগবে বাছুন → «লেবেল: মান» লাইন করে এক চাপে কপি ===== */
+function pfCopySel(){const P=S.pf,F=pfAll().filter(f=>pfSens(f)?(PFSV&&PFSV[f[0]]):String(P[f[0]]||"").trim());
+ const hid=pfAll().filter(f=>pfSens(f)&&(S.prof.mask||{})[f[0]]&&!PFSV).length;
+ modal(`<h3>📋 বেছে কপি করুন</h3><p class="hint">যে তথ্যগুলো লাগবে সেগুলোতে টিক দিন — প্রতিটা আলাদা লাইনে «লেবেল: মান» হিসেবে কপি হবে।</p>
+ <div class="row" style="gap:6px;margin-bottom:8px"><button class="chip" type="button" id="pcsa">সব</button><button class="chip" type="button" id="pcsn">কোনোটা না</button><label class="small mute" style="display:flex;gap:6px;align-items:center;margin-inline-start:auto"><input type="checkbox" id="pcsv"> শুধু মান (লেবেল ছাড়া)</label></div>
+ <div class="pf-cpl">${F.map(f=>`<label class="frow" style="grid-template-columns:auto 1fr;gap:10px"><input type="checkbox" data-pcs="${f[0]}"><span><span class="small mute">${esc(f[1])}</span><br><b>${esc(pfVal(f))}</b></span></label>`).join("")||`<div class="empty">এখনো কোনো তথ্য দেওয়া হয়নি</div>`}</div>
+ ${hid?`<p class="small mute">🔒 NID/জন্মনিবন্ধন এখানে আনতে আগে «👁 দেখুন» চাপুন।</p>`:""}
+ <div class="row" style="margin-top:12px;gap:8px"><button class="btn gold" type="button" id="pcsgo">📋 কপি করুন</button><button class="btn ghost" type="button" id="pcsno">বন্ধ</button></div>`);
+ const all=v=>document.querySelectorAll("[data-pcs]").forEach(x=>x.checked=v);$("#pcsa").onclick=()=>all(true);$("#pcsn").onclick=()=>all(false);$("#pcsno").onclick=closeModal;
+ $("#pcsgo").onclick=()=>{const only=$("#pcsv").checked,sel=[...document.querySelectorAll("[data-pcs]:checked")].map(x=>F.find(f=>f[0]===x.dataset.pcs));if(!sel.length)return toast("আগে অন্তত একটা বাছুন");
+  pfCopy(sel.map(f=>only?pfVal(f):f[1]+": "+pfVal(f)).join("\n"),bn(sel.length)+"টা তথ্য");closeModal()}}
+
+/* ================= 🧮 আমার নম্বর — মার্কস ক্যালকুলেটর (v0.45) =================
+   কাঠামো আসে অ্যাডমিনের কাছ থেকে (marksGet → schemes); শিক্ষার্থী চাইলে নিজের মতো সাজাতে পারে (custom)।
+   প্রতিটা কোর্স আলাদা সারি হিসেবে সার্ভারে যায় (marksSave) — পুরো অ্যাপ বা বুট আবার আসে না।
+   বুটে কিছু যায় না: পাতাটা প্রথমবার খুললে তবেই আনা হয় (lazy)। হিসাব mkCalc — বিশুদ্ধ ফাংশন, tests/marks.test.js। */
+const r2=x=>Math.round(x*100)/100;
+/* হিসাব: comps=[{id,name,max,kind}], rows={id:{got}}, target=% (০ = নেই), only = "f" দিলে শুধু ফর্মেটিভ অংশ */
+function mkCalc(comps,rows,target,only){
+ const C=(comps||[]).filter(c=>!only||c.kind===only),R=rows||{};
+ let total=0,doneMax=0,got=0,n=0;
+ C.forEach(c=>{const m=+c.max||0;total+=m;const g=R[c.id]&&R[c.id].got;if(g!==""&&g!=null&&isFinite(+g)){doneMax+=m;got+=+g;n++}});
+ const remMax=total-doneMax,o={total:r2(total),doneMax:r2(doneMax),got:r2(got),remMax:r2(remMax),done:n,count:C.length,
+  pctDone:doneMax>0?r2(got/doneMax*100):null,pctTotal:total>0?r2(got/total*100):0,best:r2(got+remMax),bestPct:total>0?r2((got+remMax)/total*100):0};
+ const t=+target||0;
+ if(t>0&&total>0){const need=t/100*total-got;o.need=r2(Math.max(0,need));
+  o.status=need<=1e-9?"done":remMax<=0?"miss":need>remMax+1e-9?"hard":"ok";
+  o.needAvg=remMax>0&&need>0?r2(need/remMax*100):0}
+ return o}
+/* উৎসাহের কথা — কখনো তুলনা, লজ্জা বা ভয় নয় */
+function mkTalk(o,t){
+ if(!o.done)return"প্রথম মূল্যায়নের নম্বর দিন — তারপর এখান থেকেই নিজের অবস্থান দেখতে পাবেন।";
+ const p=o.pctDone;let s=p>=80?`চমৎকার! সম্পন্ন মূল্যায়নে আপনি ${bn(p)}% নম্বর পেয়েছেন।`:p>=60?`ভালো চলছে — সম্পন্ন মূল্যায়নে ${bn(p)}%। নিয়মিত প্রস্তুতি রাখলে আরও ভালো হবে।`:`সম্পন্ন মূল্যায়নে ${bn(p)}%। বাকি মূল্যায়নগুলোতে এগিয়ে যাওয়ার যথেষ্ট সুযোগ আছে — অল্প অল্প করে নিয়মিত পড়ুন।`;
+ if(o.remMax>0&&!t)s+=` বাকি আরও ${bn(o.remMax)} নম্বরের মূল্যায়ন আছে।`;
+ if(t&&o.status==="done")s+=` 🎯 লক্ষ্য ${bn(t)}% ইতিমধ্যে নিশ্চিত হয়েছে!`;
+ else if(t&&o.status==="ok")s+=` 🎯 ${bn(t)}% পেতে বাকি মূল্যায়নে গড়ে ${bn(o.needAvg)}% (মোট ${bn(o.need)} নম্বর) লাগবে।`;
+ else if(t&&o.status==="hard")s+=` এই কোর্সে এখন সর্বোচ্চ ${bn(o.bestPct)}% পর্যন্ত সম্ভব — লক্ষ্যটা একটু সাজিয়ে নিতে পারেন, আর বাকিগুলোতে সেরাটা দিন।`;
+ return s}
+S.mk=S.mk||null;S.mkC=S.mkC||null;S.mkEdit=false;
+/* আগে সার্ভার; না পেলে ফোনে রাখা শেষ কপি — তারপর সারিতে থাকা (এখনো না-পাঠানো) বদল ওপরে বসে */
+async function mkLoad(force){if(S.mk&&!force)return true;let r=window.IT_OFFLINE?{ok:false}:await call("marksGet",{},true);
+ if(r.ok)ixPut("mk",{session:r.session,schemes:r.schemes,mine:r.mine});else{const c=ixGet("mk");if(!c){toast(window.IT_OFFLINE?"📴 অফলাইনে এই পাতা প্রথমবার খোলা যাচ্ছে না — নেট পেলে একবার খুলুন, তারপর অফলাইনেও চলবে":(r.err||"আনা যায়নি"));return false}r={...c,cached:true}}
+ S.mk={...r,map:{}};r.mine.forEach(m=>S.mk.map[m.course]=m);obApplyAll();return true}
+function mkCache(){if(S.mk)ixPut("mk",{session:S.mk.session,schemes:S.mk.schemes,mine:Object.values(S.mk.map)})}
+obApply("marksSave",p=>{if(S.mk)S.mk.map[p.course]={...(S.mk.map[p.course]||{}),...p}});
+OBH.marksSave=(p,r)=>{const m=S.mk&&S.mk.map[p.course];if(m)m.updated=r.updated;mkCache()};
+const mkScheme=cid=>S.mk&&S.mk.schemes.find(s=>s.course===String(cid));
+/* কোর্সের চলতি অবস্থা: নিজের রাখা থাকলে সেটা (নিজের কাঠামোসহ), না থাকলে অ্যাডমিনের কাঠামো খালি নম্বরে */
+function mkCur(cid){const m=S.mk.map[cid],sc=mkScheme(cid);if(m)return{...m,newer:!m.custom&&sc&&sc.ver>m.sver?sc:null};return sc?{course:cid,sver:sc.ver,comps:sc.comps,rows:{},target:0,custom:false}:null}
+function vMarks(M){
+ if(!S.mk){M.innerHTML=`<div class="card"><div class="empty">⏳ আপনার নম্বর আনা হচ্ছে…</div></div>`;mkLoad().then(ok=>{if(ok&&S.view==="marks")keepScroll(render)});return}
+ if(S.mkC)return vMarkCourse(M,S.mkC);
+ const L=COURSES.filter(c=>c.acc!=="hidden");
+ M.innerHTML=`<div class="sec"><h2>🧮 আমার নম্বর</h2><span class="small mute en">${esc(S.mk.session||"")}</span></div>
+ <p class="small mute" style="margin:0 4px 10px">নিজের পাওয়া নম্বর লিখে রাখুন — কত পেলেন, কত বাকি, লক্ষ্যে পৌঁছাতে কত লাগবে, সব নিজে থেকে হিসাব হবে। শুধু আপনিই দেখেন।</p>
+ ${L.map(c=>{const cur=mkCur(c.id);if(!cur)return `<button class="card mk-ov" data-mkc="${c.id}" style="--c:${c.c}"><div class="mk-h"><span class="en cd">${esc(c.code)}</span><b>${esc(cName(c,1))}</b></div><div class="small mute">নম্বর-কাঠামো এখনো দেওয়া হয়নি · চাইলে নিজে সাজিয়ে নিন →</div></button>`;
+  const o=mkCalc(cur.comps,cur.rows,cur.target),f=mkCalc(cur.comps,cur.rows,0,"f");
+  return `<button class="card mk-ov" data-mkc="${c.id}" style="--c:${c.c}"><div class="mk-h"><span class="en cd">${esc(c.code)}</span><b>${esc(cName(c,1))}</b>${cur.custom?`<span class="pill">নিজের কাঠামো</span>`:""}${cur.newer?`<span class="pill w">নতুন কাঠামো</span>`:""}</div>
+  <div class="mk-nums"><div><b class="en">${o.got}/${o.doneMax||0}</b><span>পেয়েছি / সম্পন্ন</span></div><div><b class="en">${o.total}</b><span>মোট নম্বর</span></div><div><b class="en">${o.remMax}</b><span>বাকি</span></div></div>
+  ${f.count?`<div class="small mute" style="margin-top:6px">ফর্মেটিভ: ${bn(f.done)}/${bn(f.count)}টি সম্পন্ন${f.pctDone!=null?` · ${bn(f.pctDone)}%`:""}</div><div class="prog"><i style="width:${Math.max(2,f.total?f.doneMax/f.total*100:0)}%"></i></div>`:""}
+  ${cur.target?`<div class="small" style="margin-top:6px">🎯 লক্ষ্য ${bn(cur.target)}% · ${o.status==="done"?"✅ নিশ্চিত":o.status==="ok"?`বাকিতে গড়ে ${bn(o.needAvg)}% লাগবে`:o.status==="hard"?"লক্ষ্যটা একটু সাজিয়ে নিন":"—"}</div>`:""}</button>`}).join("")}`;
+ M.querySelectorAll("[data-mkc]").forEach(b=>b.onclick=()=>{navPush();S.mkC=b.dataset.mkc;S.mkEdit=!mkCur(S.mkC);render();window.scrollTo(0,0)})}
+let MKT=0;
+function mkSaveSoon(cid,ms){clearTimeout(MKT);const st=$("#mkst");if(st)st.textContent="✏️ লেখা হচ্ছে…";MKP=()=>{MKP=null;mkSave(cid)};MKT=setTimeout(()=>MKP&&MKP(),ms==null?500:ms)}
+/* অ্যাপ বন্ধ/পেছনে গেলে অপেক্ষার বদল সঙ্গে সঙ্গে ফোনে */
+let MKP=null;addEventListener("pagehide",()=>MKP&&MKP());document.addEventListener("visibilitychange",()=>{if(document.hidden&&MKP)MKP()});
+/* আগে ফোনে, তারপর সারি থেকে সার্ভারে (sync.js) — নেট না থাকলেও কিছু হারায় না */
+function mkSave(cid){const m=S.mk.map[cid];if(!m)return;mkCache();
+ obPut("mk:"+cid,"marksSave",{course:cid,comps:m.comps,rows:m.rows,target:m.target,custom:m.custom,sver:m.sver})}
+/* প্রথম লেখার সময় অ্যাডমিনের কাঠামোর নিজের কপি তৈরি হয় */
+function mkMine(cid){if(!S.mk.map[cid]){const c=mkCur(cid)||{course:cid,sver:0,comps:[],rows:{},target:0,custom:true};S.mk.map[cid]={...c,comps:JSON.parse(JSON.stringify(c.comps)),rows:{...c.rows}}}return S.mk.map[cid]}
+function mkResHTML(cur){const o=mkCalc(cur.comps,cur.rows,cur.target),f=mkCalc(cur.comps,cur.rows,cur.target,"f"),hasS=cur.comps.some(c=>c.kind==="s");
+ const box=(t,x)=>`<div class="mk-res"><b>${t}</b><div class="mk-nums"><div><b class="en">${x.got}</b><span>পেয়েছি</span></div><div><b class="en">${x.doneMax}</b><span>সম্পন্ন মূল্যায়নের মোট</span></div><div><b class="en">${x.remMax}</b><span>বাকি নম্বর</span></div><div><b class="en">${x.pctDone==null?"—":x.pctDone+"%"}</b><span>সম্পন্নে হার</span></div></div>
+ <div class="prog mk-bar" title="পেয়েছি / সম্ভাব্য সর্বোচ্চ"><i style="width:${x.total?x.got/x.total*100:0}%"></i><u style="width:${x.total?x.remMax/x.total*100:0}%"></u></div><div class="small mute">মোট ${x.total}-এর মধ্যে এখন ${x.got} (${x.pctTotal}%) · সব বাকিগুলোতে পুরো পেলে সর্বোচ্চ ${x.best} (${x.bestPct}%)</div></div>`;
+ return `${f.count&&hasS?box("📝 ফর্মেটিভ (CIE)",f):""}${box(hasS?"📊 পুরো কোর্স":"📊 মোট",o)}<p class="mk-talk">${mkTalk(o,cur.target)}</p>
+ ${o.remMax>0?`<div class="mk-what"><b class="small">বাকি মূল্যায়নে গড়ে কত পেলে মোট কত হবে</b><div class="mk-wt">${[60,70,80,90,100].map(a=>{const v=r2(o.got+o.remMax*a/100);return `<span><b class="en">${a}%</b> → <span class="en">${v}</span> (${r2(o.total?v/o.total*100:0)}%)</span>`}).join("")}</div></div>`:""}`}
+function vMarkCourse(M,cid){const c=CI(cid),cur=mkCur(cid)||{comps:[],rows:{},target:0,custom:true};
+ if(S.mkEdit)return vMarkEdit(M,cid,cur);
+ M.innerHTML=`<div class="card chero mk-hero" style="--c:${c.c}"><span class="en cd">${esc(c.code)}</span><h2 style="font-size:19px;margin:4px 0 0">${esc(cName(c,1))}</h2><div class="small mute">${cur.custom?"আপনার নিজের সাজানো কাঠামো":"বিভাগের নম্বর-কাঠামো"}${!cur.custom&&mkScheme(cid)&&mkScheme(cid).note?" · "+esc(mkScheme(cid).note):""}</div></div>
+ ${cur.newer?`<div class="card pf-note">🔔 এই কোর্সের নম্বর-কাঠামো হালনাগাদ হয়েছে (সংস্করণ ${bn(cur.newer.ver)})। আপনার রাখা নম্বর আগের কাঠামোতেই আছে — চাইলে নতুনটায় নিন, মিলে যাওয়া অংশের নম্বর থেকে যাবে। <button class="btn sm gold" id="mknew" type="button" style="margin-top:6px">নতুন কাঠামোয় নিন</button></div>`:""}
+ <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">নম্বর লিখুন</h3><span class="small mute" id="mkst" data-obk="mk:${cid}">${S.mk.map[cid]?obState("mk:"+cid):""}</span></div>
+ <div class="mk-rows"><div class="mk-r mk-rh"><span>মূল্যায়ন</span><span>পূর্ণমান</span><span>প্রাপ্ত</span></div>
+ ${cur.comps.map(x=>{const r=cur.rows[x.id]||{};return `<div class="mk-r"><span><b>${esc(x.name)}</b>${x.kind==="s"?` <span class="pill">সামেটিভ</span>`:""}<button type="button" class="mk-more" data-mkmore="${esc(x.id)}" aria-label="তারিখ ও নোট">${r.date||r.note?"🗓️":"＋"}</button></span><span class="en">${x.max}</span><input class="pf-i enfield" inputmode="decimal" data-mkg="${esc(x.id)}" value="${r.got===""||r.got==null?"":r.got}" placeholder="—" aria-label="${esc(x.name)}: প্রাপ্ত নম্বর"></div>
+  <div class="mk-x" id="mkx-${esc(x.id)}" ${r.date||r.note?"":"hidden"}><input type="date" class="pf-i enfield" data-mkd="${esc(x.id)}" value="${esc(r.date||"")}"><input class="pf-i" data-mkn="${esc(x.id)}" value="${esc(r.note||"")}" maxlength="200" placeholder="নোট (ঐচ্ছিক)"></div>`}).join("")}</div></div>
+ <div class="card"><h3>🎯 লক্ষ্য</h3><div class="row" style="gap:6px;flex-wrap:wrap">${[70,75,80,85,90].map(t=>`<button type="button" class="chip ${cur.target===t?"on":""}" data-mkt="${t}">${bn(t)}%</button>`).join("")}<input class="pf-i enfield" style="width:90px" inputmode="decimal" id="mktc" placeholder="অন্য %" value="${cur.target&&![70,75,80,85,90].includes(cur.target)?cur.target:""}">${cur.target?`<button type="button" class="chip" data-mkt="0">লক্ষ্য সরান</button>`:""}</div></div>
+ <div class="card" id="mkres">${mkResHTML(cur)}</div>
+ <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm ghost" type="button" id="mkedit">✏️ ${cur.custom?"নিজের কাঠামো বদলান":"নিজের মতো সাজান"}</button>${cur.custom&&mkScheme(cid)?`<button class="btn sm ghost" type="button" id="mkadm">↩ বিভাগের কাঠামোয় ফিরুন</button>`:""}</div>
+ ${!cur.custom&&mkScheme(cid)&&acc("report")==="ok"?`<button type="button" class="sug-link" id="mksug">🛠️ বিভাগের কাঠামোয় ভুল মনে হচ্ছে? সঠিকটা জানান</button>`:""}`;
+ const live=()=>{const m=S.mk.map[cid]||cur;const b=$("#mkres");if(b)b.innerHTML=mkResHTML(m)};
+ M.querySelectorAll("[data-mkg]").forEach(i=>i.oninput=()=>{const id=i.dataset.mkg,x=cur.comps.find(z=>z.id===id);let v=i.value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).trim();
+  const bad=v!==""&&!(isFinite(+v)&&+v>=0&&+v<=x.max);i.classList.toggle("bad",bad);if(bad){const st=$("#mkst");if(st)st.textContent=`⚠️ ০ থেকে ${x.max}-এর মধ্যে দিন`;return}
+  const m=mkMine(cid);m.rows[id]={...(m.rows[id]||{}),got:v===""?"":+v};live();mkSaveSoon(cid)});
+ M.querySelectorAll("[data-mkmore]").forEach(b=>b.onclick=()=>{const x=$("#mkx-"+b.dataset.mkmore);if(x)x.hidden=!x.hidden});
+ M.querySelectorAll("[data-mkd],[data-mkn]").forEach(i=>i.oninput=i.onchange=()=>{const id=i.dataset.mkd||i.dataset.mkn,m=mkMine(cid);m.rows[id]={got:"",...(m.rows[id]||{}),[i.dataset.mkd?"date":"note"]:i.value};mkSaveSoon(cid,1500)});
+ const setT=t=>{const m=mkMine(cid);m.target=t;keepScroll(()=>vMarkCourse(M,cid));mkSaveSoon(cid,300)};
+ M.querySelectorAll("[data-mkt]").forEach(b=>b.onclick=()=>setT(+b.dataset.mkt));
+ const tc=$("#mktc");if(tc)tc.onchange=()=>{const v=+tc.value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));if(v>0&&v<=100)setT(r2(v));else toast("১ থেকে ১০০-এর মধ্যে দিন")};
+ const sg=$("#mksug");if(sg)sg.onclick=()=>openSuggest({area:"marks",ref:cid,label:c.code,cur:cur.comps.map(x=>x.name+" "+x.max).join(", ")});
+ const ed=$("#mkedit");if(ed)ed.onclick=()=>{S.mkEdit=true;keepScroll(()=>vMarkCourse(M,cid))};
+ const nw=$("#mknew");if(nw)nw.onclick=()=>{const m=mkMine(cid),sc=cur.newer,keep={};sc.comps.forEach(x=>{if(m.rows[x.id])keep[x.id]=m.rows[x.id]});m.comps=JSON.parse(JSON.stringify(sc.comps));m.rows=keep;m.sver=sc.ver;keepScroll(()=>vMarkCourse(M,cid));mkSaveSoon(cid,0);toast("✅ নতুন কাঠামোয় নেওয়া হলো")};
+ const ba=$("#mkadm");if(ba)ba.onclick=async()=>{if(!await confirmBox({icon:"↩",title:"বিভাগের কাঠামোয় ফিরবেন?",body:"আপনার নিজের সাজানো অংশগুলো সরে যাবে; নাম মিলে যাওয়া অংশের নম্বর থেকে যাবে।",ok:"হ্যাঁ, ফিরুন",no:"না"}))return;
+  const m=mkMine(cid),sc=mkScheme(cid),keep={};sc.comps.forEach(x=>{if(m.rows[x.id])keep[x.id]=m.rows[x.id]});Object.assign(m,{comps:JSON.parse(JSON.stringify(sc.comps)),rows:keep,custom:false,sver:sc.ver});keepScroll(()=>vMarkCourse(M,cid));mkSaveSoon(cid,0)}}
+/* নিজের মতো কাঠামো: অংশ যোগ/বাদ, নাম, পূর্ণমান, ধরন — শুধু নিজের জন্য */
+function vMarkEdit(M,cid,cur){const c=CI(cid);S.mkDraft=S.mkDraft&&S.mkDraft.cid===cid?S.mkDraft:{cid,comps:JSON.parse(JSON.stringify(cur.comps.length?cur.comps:[{id:"c1",name:"",max:"",kind:"f"}]))};const D=S.mkDraft.comps;
+ M.innerHTML=`<div class="card chero mk-hero" style="--c:${c.c}"><span class="en cd">${esc(c.code)}</span><h2 style="font-size:19px;margin:4px 0 0">✏️ নিজের মতো সাজান</h2><div class="small mute">শুধু আপনার হিসাবের জন্য — বিভাগের কাঠামো বা অন্য কারো ওপর কোনো প্রভাব নেই।</div></div>
+ <div class="card"><div class="mk-rows">${D.map((x,i)=>`<div class="mk-e"><input class="pf-i" data-mke="${i}:name" value="${esc(x.name)}" maxlength="60" placeholder="মূল্যায়নের নাম (যেমন CT 1)"><input class="pf-i enfield" data-mke="${i}:max" inputmode="decimal" value="${esc(x.max)}" placeholder="পূর্ণমান"><select class="pf-i" data-mke="${i}:kind"><option value="f" ${x.kind!=="s"?"selected":""}>ফর্মেটিভ</option><option value="s" ${x.kind==="s"?"selected":""}>সামেটিভ</option></select><button type="button" class="ib sm" data-mkdel="${i}" aria-label="বাদ দিন">✕</button></div>`).join("")}</div>
+ <button type="button" class="btn sm ghost" id="mkadd" style="margin-top:8px">＋ অংশ যোগ করুন</button><div class="small mute" style="margin-top:8px">মোট: <b class="en" id="mksum">${r2(D.reduce((a,x)=>a+(+x.max||0),0))}</b></div></div>
+ <div class="row" style="gap:8px"><button class="btn gold" type="button" id="mkok">সংরক্ষণ</button>${cur.comps.length?`<button class="btn ghost" type="button" id="mkno">বাতিল</button>`:""}</div>`;
+ M.querySelectorAll("[data-mke]").forEach(i=>i.oninput=i.onchange=()=>{const[n,k]=i.dataset.mke.split(":");D[+n][k]=k==="max"?i.value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)):i.value;const s=$("#mksum");if(s)s.textContent=r2(D.reduce((a,x)=>a+(+x.max||0),0))});
+ M.querySelectorAll("[data-mkdel]").forEach(b=>b.onclick=()=>{D.splice(+b.dataset.mkdel,1);keepScroll(()=>vMarkEdit(M,cid,cur))});
+ $("#mkadd").onclick=()=>{let n=D.length+1;while(D.some(x=>x.id==="c"+n))n++;D.push({id:"c"+n,name:"",max:"",kind:"f"});keepScroll(()=>vMarkEdit(M,cid,cur))};
+ const no=$("#mkno");if(no)no.onclick=()=>{S.mkDraft=null;S.mkEdit=false;keepScroll(()=>vMarkCourse(M,cid))};
+ $("#mkok").onclick=async()=>{const bad=D.find(x=>!String(x.name).trim()||!(+x.max>=0.5&&+x.max<=1000));if(!D.length||bad)return toast("প্রতিটা অংশের নাম আর পূর্ণমান (০.৫–১০০০) দিন");
+  const m=mkMine(cid),comps=D.map(x=>({id:x.id,name:String(x.name).trim(),max:r2(+x.max),kind:x.kind==="s"?"s":"f"})),keep={};comps.forEach(x=>{const r=m.rows[x.id];if(r&&!(r.got!==""&&+r.got>x.max))keep[x.id]=r});
+  Object.assign(m,{comps,rows:keep,custom:true,sver:0});S.mkDraft=null;S.mkEdit=false;mkSave(cid);keepScroll(()=>vMarkCourse(M,cid))}}
+
+/* ================= 💰 আমার আয়-ব্যয় (v0.46) =================
+   প্রতিটা লেনদেন সার্ভারে আলাদা সারি (finSave/finDel) — শুধু নিজের। প্রথমবার পাতা খুললে তবেই আনা (finList)।
+   হিসাব finSum — বিশুদ্ধ ফাংশন, tests/finance.test.js। */
+const FIN_OUT=["খাবার","যাতায়াত","বই ও খাতা","ফটোকপি/প্রিন্ট","মোবাইল/ইন্টারনেট","বাসা/হোস্টেল ভাড়া","পোশাক","চিকিৎসা","বিনোদন","অন্যান্য"];
+const FIN_IN=["বাড়ি থেকে","টিউশন","বৃত্তি","পার্ট-টাইম কাজ","উপহার","অন্যান্য"];
+const FIN_MT=[["cash","নগদ টাকা"],["bkash","বিকাশ"],["nagad","নগদ (Nagad)"],["rocket","রকেট"],["bank","ব্যাংক"],["card","কার্ড"],["other","অন্যান্য"]];
+const fr2=x=>Math.round(x*100)/100;
+/* items=[{type,amount,cat,date}], ym="2026-12" (খালি = সব সময়) → মাসের আয়, ব্যয়, বাকি; খাতভিত্তিক ব্যয় (বড় থেকে ছোট); মাস পর্যন্ত মোট জমা */
+function finSum(items,ym){let inc=0,exp=0,upto=0;const by={},byIn={};
+ (items||[]).forEach(x=>{const a=+x.amount||0,d=String(x.date||"");if(!ym||d.slice(0,7)<=ym)upto+=x.type==="in"?a:-a;if(ym&&d.slice(0,7)!==ym)return;
+  if(x.type==="in"){inc+=a;byIn[x.cat]=(byIn[x.cat]||0)+a}else{exp+=a;by[x.cat]=(by[x.cat]||0)+a}});
+ const L=(o,t)=>Object.keys(o).map(k=>({cat:k,amt:fr2(o[k]),pct:t?fr2(o[k]/t*100):0})).sort((a,b)=>b.amt-a.amt);
+ return{inc:fr2(inc),exp:fr2(exp),bal:fr2(inc-exp),cats:L(by,exp),incCats:L(byIn,inc),upto:fr2(upto)}}
+const tk=n=>"৳"+bn((+n||0).toLocaleString("en-IN",{maximumFractionDigits:2}));
+S.fin=S.fin||null;S.finM=S.finM||null;S.finF=S.finF||"all";
+/* আগে সার্ভার, না পেলে ফোনের শেষ কপি; তারপর না-পাঠানো বদল ওপরে (sync.js) */
+async function finLoad(){if(S.fin)return true;let r=window.IT_OFFLINE?{ok:false}:await call("finList",{},true);
+ if(r.ok)ixPut("fin",{items:r.items,cats:r.cats});else{const c=ixGet("fin");if(!c){toast(window.IT_OFFLINE?"📴 অফলাইনে এই পাতা প্রথমবার খোলা যাচ্ছে না — নেট পেলে একবার খুলুন, তারপর অফলাইনেও চলবে":(r.err||"আনা যায়নি"));return false}r=c}
+ S.fin={items:r.items||[],cats:r.cats||{in:[],out:[]}};obApplyAll();return true}
+const finSort=()=>S.fin.items.sort((a,b)=>(b.date+b.time+b.ts)<(a.date+a.time+a.ts)?-1:1);
+function finCache(){if(S.fin)ixPut("fin",{items:S.fin.items,cats:S.fin.cats})}
+const finUp=it=>{S.fin.items=[it,...S.fin.items.filter(x=>x.id!==it.id)];finSort()};
+obApply("finSave",p=>{if(S.fin)finUp({...p})});obApply("finDel",p=>{if(S.fin)S.fin.items=S.fin.items.filter(x=>x.id!==p.id)});obApply("finCats",p=>{if(S.fin)S.fin.cats=p.cats});
+OBH["finSave:fail"]=()=>{S.fin=null;if(S.view==="finance")render()};
+/* লেখা/মোছা: আগে ফোনে, তারপর সারি থেকে সার্ভারে */
+function finPut(it){finUp(it);finCache();obPut("fin:"+it.id,"finSave",it)}
+function finRm(it){S.fin.items=S.fin.items.filter(x=>x.id!==it.id);finCache();obPut("fin:"+it.id,"finDel",{id:it.id})}
+const finYM=()=>S.finM||today().slice(0,7);
+function finMonthName(ym){const[y,m]=ym.split("-").map(Number);try{return new Date(y,m-1,1).toLocaleDateString(typeof LOC==="function"?LOC():"bn-BD",{month:"long",year:"numeric"})}catch(e){return ym}}
+function finShift(ym,d){let[y,m]=ym.split("-").map(Number);m+=d;while(m<1){m+=12;y--}while(m>12){m-=12;y++}return y+"-"+String(m).padStart(2,"0")}
+function vFinance(M){
+ if(!S.fin){M.innerHTML=`<div class="card"><div class="empty">⏳ আপনার হিসাব আনা হচ্ছে…</div></div>`;finLoad().then(ok=>{if(ok&&S.view==="finance")keepScroll(render)});return}
+ const ym=finYM(),s=finSum(S.fin.items,ym),q=(S.finQ||"").trim().toLowerCase();
+ const L=S.fin.items.filter(x=>x.date.slice(0,7)===ym&&(S.finF==="all"||x.type===S.finF)&&(!q||(x.cat+" "+x.note).toLowerCase().includes(q)));
+ const days={};L.forEach(x=>(days[x.date]=days[x.date]||[]).push(x));
+ M.innerHTML=`<div class="sec"><h2>💰 আমার আয়-ব্যয়</h2><span class="small mute" data-obp="fin">${obState("fin",1)}</span></div>
+ <div class="card fin-top"><div class="row" style="justify-content:space-between;align-items:center"><button class="btn sm ghost" data-fm="-1" type="button" aria-label="আগের মাস">‹</button><b>${esc(finMonthName(ym))}</b><button class="btn sm ghost" data-fm="1" type="button" aria-label="পরের মাস" ${ym>=today().slice(0,7)?"disabled":""}>›</button></div>
+ <div class="mk-nums" style="margin-top:10px"><div class="fin-in"><b>${tk(s.inc)}</b><span>আয়</span></div><div class="fin-out"><b>${tk(s.exp)}</b><span>ব্যয়</span></div><div><b class="${s.bal<0?"fin-neg":""}">${tk(s.bal)}</b><span>এই মাসে বাকি</span></div></div>
+ <div class="small mute" style="margin-top:8px">এ মাস পর্যন্ত মোট হাতে: <b class="${s.upto<0?"fin-neg":""}">${tk(s.upto)}</b>${s.inc>0?` · আয়ের ${bn(fr2(Math.min(999,s.exp/s.inc*100)))}% খরচ হয়েছে`:""}</div></div>
+ <button class="btn gold" id="finadd" type="button" style="width:100%;margin-bottom:12px">＋ নতুন হিসাব লিখুন</button>
+ ${s.cats.length?`<div class="card"><h3>📊 কোথায় খরচ হলো</h3>${s.cats.map(c=>`<div class="fin-cat"><span>${esc(c.cat)}</span><span class="en">${tk(c.amt)} · ${bn(c.pct)}%</span><div class="prog"><i style="width:${Math.max(2,c.pct)}%"></i></div></div>`).join("")}</div>`:""}
+ <div class="card"><div class="row" style="gap:6px;flex-wrap:wrap">${[["all","সব"],["in","আয়"],["out","ব্যয়"]].map(f=>`<button type="button" class="chip ${S.finF===f[0]?"on":""}" data-ff="${f[0]}">${f[1]}</button>`).join("")}<input class="pf-i" id="finq" placeholder="🔎 খাত বা নোট খুঁজুন" value="${esc(S.finQ||"")}" style="flex:1;min-width:140px"></div>
+ ${L.length?Object.keys(days).sort().reverse().map(d=>`<div class="fin-day"><div class="small mute">${esc(new Date(d+"T00:00:00").toLocaleDateString(typeof LOC==="function"?LOC():"bn-BD",{weekday:"short",day:"numeric",month:"short"}))}</div>${days[d].map(x=>`<button type="button" class="fin-it" data-fe="${esc(x.id)}"><span class="fin-ic ${x.type}">${x.type==="in"?"＋":"−"}</span><span style="flex:1;text-align:start"><b>${esc(x.cat)}</b>${x.note?`<div class="small mute">${esc(x.note)}</div>`:""}<div class="small mute">${esc((FIN_MT.find(m=>m[0]===x.method)||["","নগদ টাকা"])[1])}${x.time?" · "+bn(x.time):""}</div></span><b class="${x.type==="in"?"fin-pos":"fin-neg"}">${x.type==="in"?"+":"−"}${tk(x.amount)}</b></button>`).join("")}</div>`).join(""):`<div class="empty" style="margin-top:10px">${S.fin.items.length?"এই মাসে এমন কোনো হিসাব নেই":"এখনো কোনো হিসাব নেই — «＋ নতুন হিসাব লিখুন» চাপুন। নিয়মিত লিখলে মাস শেষে বুঝবেন টাকা কোথায় যায়।"}</div>`}</div>`;
+ M.querySelectorAll("[data-fm]").forEach(b=>b.onclick=()=>{S.finM=finShift(ym,+b.dataset.fm);keepScroll(()=>vFinance(M))});
+ M.querySelectorAll("[data-ff]").forEach(b=>b.onclick=()=>{S.finF=b.dataset.ff;keepScroll(()=>vFinance(M))});
+ const qi=$("#finq");let qt=0;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{S.finQ=qi.value;const p=qi.selectionStart;keepScroll(()=>vFinance(M));const n=$("#finq");if(n){n.focus();n.setSelectionRange(p,p)}},350)};
+ $("#finadd").onclick=()=>finForm(null);
+ M.querySelectorAll("[data-fe]").forEach(b=>b.onclick=()=>finForm(S.fin.items.find(x=>x.id===b.dataset.fe)))}
+/* লেখার/বদলানোর ফর্ম (মডাল) */
+function finForm(it){const e=it||{type:S.finLastT||"out",amount:"",cat:"",date:today(),time:"",note:"",method:S.finLastM||"cash"};let T=e.type,cat=e.cat;
+ const cats=()=>[...(T==="in"?FIN_IN:FIN_OUT),...((S.fin.cats||{})[T]||[])];
+ const draw=()=>{modal(`<h3>${it?"✏️ হিসাব বদলান":"＋ নতুন হিসাব"}</h3>
+ <div class="seg3 fin-seg"><button type="button" data-ft="out" class="${T==="out"?"on":""}">− ব্যয়</button><button type="button" data-ft="in" class="${T==="in"?"on":""}">＋ আয়</button></div>
+ <label class="small">টাকার পরিমাণ<input class="pf-i enfield" id="fiamt" inputmode="decimal" value="${esc(e.amount)}" placeholder="যেমন 250"></label>
+ <div class="small" style="margin:8px 0 4px">খাত</div><div class="row" style="gap:6px;flex-wrap:wrap">${cats().map(c=>`<button type="button" class="chip ${c===cat?"on":""}" data-fc="${esc(c)}">${esc(c)}</button>`).join("")}<button type="button" class="chip" id="ficn">＋ নতুন খাত</button></div><div class="row" id="ficbox" style="gap:6px;margin-top:6px" hidden><input class="pf-i" id="ficin" maxlength="40" placeholder="নতুন খাতের নাম" style="flex:1"><button type="button" class="btn sm gold" id="ficok">যোগ</button></div>
+ <div class="row" style="gap:8px;margin-top:8px"><label class="small" style="flex:1">তারিখ<input type="date" class="pf-i enfield" id="fidt" value="${esc(e.date)}" max="${today()}"></label><label class="small" style="flex:1">সময় (ঐচ্ছিক)<input type="time" class="pf-i enfield" id="fitm" value="${esc(e.time)}"></label></div>
+ <label class="small">মাধ্যম<select class="pf-i" id="fimt">${FIN_MT.map(m=>`<option value="${m[0]}" ${m[0]===e.method?"selected":""}>${m[1]}</option>`).join("")}</select></label>
+ <label class="small">নোট (ঐচ্ছিক)<input class="pf-i" id="fint" maxlength="200" value="${esc(e.note)}" placeholder="যেমন: সেমিস্টার ফি"></label>
+ <div class="row" style="gap:8px;margin-top:12px"><button class="btn gold" id="fiok" type="button" style="flex:1">সংরক্ষণ</button>${it?`<button class="btn ghost warn" id="fidel" type="button">মুছুন</button>`:""}<button class="btn ghost" id="fino" type="button">বাতিল</button></div>`);
+  const keep=()=>{e.amount=$("#fiamt").value;e.date=$("#fidt").value;e.time=$("#fitm").value;e.method=$("#fimt").value;e.note=$("#fint").value};
+  document.querySelectorAll("[data-ft]").forEach(b=>b.onclick=()=>{keep();if(T!==b.dataset.ft){T=b.dataset.ft;cat=""}draw()});
+  document.querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{keep();cat=b.dataset.fc;draw()});
+  $("#ficn").onclick=()=>{const bx=$("#ficbox");bx.hidden=!bx.hidden;if(!bx.hidden)$("#ficin").focus()};
+  $("#ficin").onkeydown=ev=>{if(ev.key==="Enter")$("#ficok").click()};
+  $("#ficok").onclick=async()=>{keep();const n=$("#ficin").value.trim().slice(0,40);if(!n)return toast("খাতের নাম লিখুন");const C={in:[...(S.fin.cats.in||[])],out:[...(S.fin.cats.out||[])]};if(!cats().includes(n))C[T].push(n);cat=n;S.fin.cats=C;finCache();obPut("fincats","finCats",{cats:C});draw()};
+  $("#fino").onclick=closeModal;
+  const dl=$("#fidel");if(dl)dl.onclick=()=>{finRm(it);closeModal();if(S.view==="finance")keepScroll(render);finUndo(it)};
+  $("#fiok").onclick=async()=>{keep();const amt=+String(e.amount).replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d));
+   if(!(amt>0))return toast("টাকার পরিমাণ দিন");if(!cat)return toast("একটা খাত বেছে নিন");if(!e.date)return toast("তারিখ দিন");
+   const n=new Date(),ts=n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")+" "+String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");
+   const item={id:it?it.id:"f"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36),type:T,amount:fr2(amt),cat,date:e.date,time:e.time,method:e.method,note:String(e.note||"").slice(0,200),ts};
+   finPut(item);S.finLastT=T;S.finLastM=e.method;S.finM=item.date.slice(0,7);closeModal();toast(obCan()?"☁️ সংরক্ষিত":"📱 ফোনে রাখা হলো — নেট এলে নিজে সার্ভারে যাবে");if(S.view==="finance")keepScroll(render)}};
+ draw();setTimeout(()=>{const a=$("#fiamt");if(a&&!it)a.focus()},60)}
+function finUndo(it){const t=$("#toast");if(!t)return;t.innerHTML=`🗑️ মুছে ফেলা হলো <button type="button" class="btn sm ghost" id="finund">↩ ফেরান</button>`;clearTimeout(t._t);t.classList.add("show");
+ const b=$("#finund");if(b)b.onclick=()=>{t.classList.remove("show");finPut(it);if(S.view==="finance")keepScroll(render);toast("↩ ফেরানো হলো")};
+ t._t=setTimeout(()=>t.classList.remove("show"),6000)}
+
+/* ================= ✅ নোট ও কাজ (v0.47) =================
+   কাজ: শিরোনাম, তারিখ/সময় (ঐচ্ছিক), অগ্রাধিকার, কোর্স, অবস্থা (বাকি/সম্পন্ন/পিছিয়েছে)। নোট: শিরোনাম + লেখা।
+   অফলাইন-আগে (sync.js): লেখা আগে ফোনে, তারপর সারি থেকে সার্ভারে (taskSave/taskDel); id ফোনেই তৈরি।
+   হোমে «আজকের কাজ» — আজকের ও পেছনে পড়ে থাকা বাকি কাজ (tkBuckets — বিশুদ্ধ, tests/tasks.test.js)। */
+const TK_PR=[["high","🔴 জরুরি"],["mid","🟡 সাধারণ"],["low","🟢 ধীরে"]],TK_PO={high:0,mid:1,low:2};
+/* items, today ("YYYY-MM-DD") → {today, over(পেছনে পড়া), soon(সামনের ৭ দিন), later, nodate, done} — প্রতিটা ভাগ সাজানো */
+function tkBuckets(items,td){const o={today:[],over:[],soon:[],later:[],nodate:[],done:[]};
+ const add7=(()=>{const d=new Date(td+"T00:00:00");d.setDate(d.getDate()+7);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")})();
+ (items||[]).filter(x=>x.kind!=="note").forEach(x=>{if(x.status==="done")return o.done.push(x);const d=x.date;if(!d)o.nodate.push(x);else if(d<td)o.over.push(x);else if(d===td)o.today.push(x);else if(d<=add7)o.soon.push(x);else o.later.push(x)});
+ const by=(a,b)=>(a.date||"9")<(b.date||"9")?-1:(a.date||"9")>(b.date||"9")?1:(TK_PO[a.prio]??1)-(TK_PO[b.prio]??1)||((a.time||"99")<(b.time||"99")?-1:1);
+ Object.keys(o).forEach(k=>o[k].sort(by));o.done.sort((a,b)=>(b.done_at||"")<(a.done_at||"")?-1:1);return o}
+S.tk=S.tk||null;S.tkTab=S.tkTab||"task";
+async function tkLoad(quiet){if(S.tk)return true;let r=window.IT_OFFLINE?{ok:false}:await call("taskList",{},true);
+ if(r.ok)ixPut("tk",{items:r.items});else{const c=ixGet("tk");if(!c){if(!quiet)toast(window.IT_OFFLINE?"📴 অফলাইনে এই পাতা প্রথমবার খোলা যাচ্ছে না — নেট পেলে একবার খুলুন, তারপর অফলাইনেও চলবে":(r.err||"আনা যায়নি"));return false}r=c}
+ S.tk={items:r.items||[]};obApplyAll();return true}
+function tkCache(){if(S.tk)ixPut("tk",{items:S.tk.items})}
+const tkUp=it=>{S.tk.items=[it,...S.tk.items.filter(x=>x.id!==it.id)]};
+obApply("taskSave",p=>{if(S.tk)tkUp({...p})});obApply("taskDel",p=>{if(S.tk)S.tk.items=S.tk.items.filter(x=>x.id!==p.id)});
+OBH["taskSave:fail"]=()=>{S.tk=null;if(S.view==="tasks")render()};
+const tkNow=()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")+" "+String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")};
+function tkPut(it){it.ts=tkNow();tkUp(it);tkCache();obPut("tk:"+it.id,"taskSave",it)}
+function tkRm(it){S.tk.items=S.tk.items.filter(x=>x.id!==it.id);tkCache();obPut("tk:"+it.id,"taskDel",{id:it.id})}
+const tkNewId=()=>"t"+Date.now().toString(36)+Math.floor(Math.random()*1e6).toString(36);
+function tkDay(d){if(!d)return"";const t=today();if(d===t)return"আজ";try{return new Date(d+"T00:00:00").toLocaleDateString(typeof LOC==="function"?LOC():"bn-BD",{weekday:"short",day:"numeric",month:"short"})}catch(e){return d}}
+function tkRowHTML(x){const c=x.course&&CI(x.course),late=x.status!=="done"&&x.date&&x.date<today();
+ return `<div class="tk-it ${x.status==="done"?"done":""}"><button type="button" class="tk-ck" data-tkd="${esc(x.id)}" aria-label="${x.status==="done"?"আবার বাকি করুন":"সম্পন্ন"}">${x.status==="done"?"✓":""}</button>
+ <button type="button" class="tk-main" data-tke="${esc(x.id)}"><b>${esc(x.title)}</b><div class="small mute">${x.prio==="high"?"🔴 ":x.prio==="low"?"🟢 ":""}${x.date?`<span class="${late?"fin-neg":""}">${late?"⏰ ":""}${esc(tkDay(x.date))}${x.time?" · "+bn(x.time):""}</span>`:"তারিখ নেই"}${c?" · "+esc(c.code):""}${x.status==="postponed"?" · ⏭️ পিছিয়েছে":""}</div></button></div>`}
+/* হোমের কার্ড — আগে থেকে লোড না থাকলে চুপচাপ এনে নেয় */
+/* হোমে দেরিতে কার্ড ঢুকে পাতা নিচে না সরে (iOS-এ স্ক্রল-নোঙর নেই): ফোনের কপি থাকলে সঙ্গে সঙ্গে তা দিয়ে আঁকা, পেছনে চুপচাপ মেলানো */
+function tkHomeCard(){if(acc("tasks")!=="ok")return"";if(!S.tk){const c=ixGet("tk");if(c){S.tk={items:c.items||[]};obApplyAll();if(!window.IT_OFFLINE&&!window.IT_INSTANT&&!S._tkHL){S._tkHL=1;call("taskList",{},true).then(r=>{if(!r.ok||S.view!=="home")return;const keep=S.tk;S.tk=null;ixPut("tk",{items:r.items});S.tk={items:r.items};obApplyAll();if(JSON.stringify(keep.items)!==JSON.stringify(S.tk.items)){const el=$("#tkhome");if(el)el.outerHTML=tkHomeCard()}})}}}if(!S.tk){if(!S._tkHL){S._tkHL=1;tkLoad(true).then(ok=>{if(ok&&S.view==="home"){const el=$("#tkhome");if(el)el.outerHTML=tkHomeCard()}})}return `<div id="tkhome"></div>`}
+ const b=tkBuckets(S.tk.items,today()),L=[...b.over,...b.today],n=L.length;
+ return `<div class="card tk-home" id="tkhome"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">✅ আজকের কাজ</h3><button type="button" class="btn sm ghost" data-go="tasks">সব দেখুন →</button></div>
+ ${n?L.slice(0,4).map(tkRowHTML).join("")+(n>4?`<div class="small mute" style="margin-top:6px">আরও ${bn(n-4)}টি…</div>`:""):`<div class="small mute" style="margin-top:6px">${b.soon.length?`আজ কোনো কাজ বাকি নেই 🌿 সামনের ৭ দিনে ${bn(b.soon.length)}টি কাজ আছে।`:"আজ কোনো কাজ বাকি নেই 🌿"} <button type="button" class="sug-link" style="display:inline;margin:0" data-tkq="1">＋ কাজ যোগ করুন</button></div>`}</div>`}
+function vTasks(M){
+ if(!S.tk){M.innerHTML=`<div class="card"><div class="empty">⏳ আপনার নোট ও কাজ আনা হচ্ছে…</div></div>`;tkLoad().then(ok=>{if(ok&&S.view==="tasks")keepScroll(render)});return}
+ const q=(S.tkQ||"").trim().toLowerCase(),T=S.tkTab;
+ let body="";
+ if(T==="task"){const b=tkBuckets(S.tk.items.filter(x=>!q||(x.title+" "+x.body).toLowerCase().includes(q)),today());
+  const sec=(t,L,open)=>L.length?`<details class="tk-sec" ${open?"open":""}><summary><b>${t}</b> <span class="pill">${bn(L.length)}</span></summary>${L.map(tkRowHTML).join("")}</details>`:"";
+  body=sec("⏰ পেছনে পড়ে আছে",b.over,1)+sec("📌 আজ",b.today,1)+sec("🗓️ সামনের ৭ দিন",b.soon,1)+sec("পরে",b.later,0)+sec("তারিখ ছাড়া",b.nodate,1)+sec("✓ সম্পন্ন",b.done.slice(0,50),0);
+  if(!body)body=`<div class="empty">${q?"এমন কোনো কাজ নেই":"কোনো কাজ নেই — «＋ নতুন» চাপুন। অ্যাসাইনমেন্ট, পরীক্ষার প্রস্তুতি, জমা দেওয়ার তারিখ… সব এক জায়গায়।"}</div>`}
+ else{const N=S.tk.items.filter(x=>x.kind==="note"&&(!q||(x.title+" "+x.body).toLowerCase().includes(q))).sort((a,b)=>(b.ts||"")<(a.ts||"")?-1:1);
+  body=N.length?N.map(x=>`<button type="button" class="card tk-note" data-tke="${esc(x.id)}"><b>${esc(x.title||"(শিরোনাম নেই)")}</b><div class="small mute tk-nb">${esc(x.body.slice(0,180))}</div><div class="small mute">${x.course&&CI(x.course)?esc(CI(x.course).code)+" · ":""}${esc(String(x.ts||"").slice(0,10))}</div></button>`).join(""):`<div class="empty">${q?"এমন কোনো নোট নেই":"কোনো নোট নেই — ক্লাসে শোনা কথা, মনে রাখার বিষয় লিখে রাখুন।"}</div>`}
+ M.innerHTML=`<div class="sec"><h2>✅ নোট ও কাজ</h2><span class="small mute" data-obp="tk">${obState("tk",1)}</span></div>
+ <div class="row" style="gap:6px;margin-bottom:10px"><div class="seg3">${[["task","✅ কাজ"],["note","📝 নোট"]].map(t=>`<button type="button" data-tkt="${t[0]}" class="${T===t[0]?"on":""}">${t[1]}</button>`).join("")}</div><input class="pf-i" id="tkq" placeholder="🔎 খুঁজুন" value="${esc(S.tkQ||"")}" style="flex:1;min-width:100px"></div>
+ <button class="btn gold" id="tkadd" type="button" style="width:100%;margin-bottom:12px">＋ নতুন ${T==="task"?"কাজ":"নোট"}</button>
+ <div class="${T==="task"?"card":""}">${body}</div>`;
+ M.querySelectorAll("[data-tkt]").forEach(b=>b.onclick=()=>{S.tkTab=b.dataset.tkt;keepScroll(()=>vTasks(M))});
+ const qi=$("#tkq");let qt=0;qi.oninput=()=>{clearTimeout(qt);qt=setTimeout(()=>{S.tkQ=qi.value;const p=qi.selectionStart;keepScroll(()=>vTasks(M));const n=$("#tkq");if(n){n.focus();n.setSelectionRange(p,p)}},350)};
+ $("#tkadd").onclick=()=>tkForm(null,T)}
+/* হোম ও কাজের পাতা — দুই জায়গার চাপ এখানে (delegate) */
+document.addEventListener("click",e=>{const t=e.target.closest("[data-tkd],[data-tke],[data-tkq]");if(!t||!S.tk&&!t.dataset.tkq)return;
+ if(t.dataset.tkq){if(!S.tk)return tkLoad().then(ok=>ok&&tkForm(null,"task"));return tkForm(null,"task")}
+ const it=S.tk.items.find(x=>x.id===(t.dataset.tkd||t.dataset.tke));if(!it)return;
+ if(t.dataset.tkd){const done=it.status!=="done";tkPut({...it,status:done?"done":"pending",done_at:done?tkNow():""});if(done)toast("🎉 দারুণ! একটা কাজ শেষ");tkRefresh();return}
+ tkForm(it,it.kind)});
+function tkRefresh(){if(S.view==="tasks")keepScroll(render);else if(S.view==="home"){const el=$("#tkhome");if(el)el.outerHTML=tkHomeCard()}}
+function tkForm(it,kind){kind=(it&&it.kind)||kind||"task";const e=it?{...it}:{id:"",kind,title:"",body:"",date:kind==="task"?today():"",time:"",prio:"mid",status:"pending",course:""};
+ const L=COURSES.filter(c=>c.acc!=="hidden");
+ modal(`<h3>${it?"✏️ বদলান":"＋ নতুন "+(kind==="task"?"কাজ":"নোট")}</h3>
+ <label class="small">${kind==="task"?"কী করতে হবে":"শিরোনাম (ঐচ্ছিক)"}<input class="pf-i" id="tkti" maxlength="120" value="${esc(e.title)}" placeholder="${kind==="task"?"যেমন: ARAB 1215 অ্যাসাইনমেন্ট জমা":"যেমন: কুইজের সিলেবাস"}"></label>
+ ${kind==="task"?`<div class="row" style="gap:8px"><label class="small" style="flex:1">তারিখ<input type="date" class="pf-i enfield" id="tkdt" value="${esc(e.date)}"></label><label class="small" style="flex:1">সময় (ঐচ্ছিক)<input type="time" class="pf-i enfield" id="tktm" value="${esc(e.time)}"></label></div>
+ <div class="small" style="margin:8px 0 4px">অগ্রাধিকার</div><div class="row" style="gap:6px">${TK_PR.map(p=>`<button type="button" class="chip ${e.prio===p[0]?"on":""}" data-tkp="${p[0]}">${p[1]}</button>`).join("")}</div>`:""}
+ <label class="small">${kind==="task"?"বিস্তারিত (ঐচ্ছিক)":"লেখা"}<textarea class="pf-i" id="tkbd" rows="${kind==="task"?2:6}" maxlength="5000">${esc(e.body)}</textarea></label>
+ <label class="small">কোর্স (ঐচ্ছিক)<select class="pf-i" id="tkco"><option value="">— নেই —</option>${L.map(c=>`<option value="${esc(c.id)}" ${String(e.course)===String(c.id)?"selected":""}>${esc(c.code)} · ${esc(cName(c))}</option>`).join("")}</select></label>
+ <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn gold" id="tkok" type="button" style="flex:1">সংরক্ষণ</button>${it&&kind==="task"&&e.status!=="done"?`<button class="btn ghost" id="tkpp" type="button">⏭️ কাল করব</button>`:""}${it?`<button class="btn ghost warn" id="tkdl" type="button">মুছুন</button>`:""}<button class="btn ghost" id="tkno" type="button">বাতিল</button></div>`);
+ document.querySelectorAll("[data-tkp]").forEach(b=>b.onclick=()=>{e.prio=b.dataset.tkp;document.querySelectorAll("[data-tkp]").forEach(x=>x.classList.toggle("on",x===b))});
+ const rd=()=>{e.title=$("#tkti").value.trim();e.body=$("#tkbd").value;e.course=$("#tkco").value;if(kind==="task"){e.date=$("#tkdt").value;e.time=$("#tktm").value}};
+ $("#tkno").onclick=closeModal;
+ $("#tkok").onclick=()=>{rd();if(kind==="task"&&!e.title)return toast("কী করতে হবে — লিখুন");if(kind==="note"&&!e.title&&!e.body.trim())return toast("নোটে কিছু লিখুন");
+  tkPut({...e,id:e.id||tkNewId(),kind});closeModal();toast(obCan()?"☁️ সংরক্ষিত":"📱 ফোনে রাখা — নেট এলে নিজে সার্ভারে যাবে");tkRefresh()};
+ const pp=$("#tkpp");if(pp)pp.onclick=()=>{rd();const d=new Date((e.date&&e.date>today()?e.date:today())+"T00:00:00");d.setDate(d.getDate()+1);
+  tkPut({...e,status:"postponed",date:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")});closeModal();toast("⏭️ কালকের তালিকায় রাখা হলো");tkRefresh()};
+ const dl=$("#tkdl");if(dl)dl.onclick=async()=>{if(!await confirmBox({icon:"🗑️",danger:true,title:"মুছে ফেলবেন?",body:"«"+(e.title||"নোট")+"» মুছে যাবে।",ok:"হ্যাঁ, মুছুন",no:"না"}))return;tkRm(it);closeModal();tkRefresh()};
+ setTimeout(()=>{const a=$("#tkti");if(a&&!it)a.focus()},60)}
 
 /* ===== শিক্ষার্থী অ্যাপ ব্যবহার ট্র্যাকিং (ফোরগ্রাউন্ড + সেশন + ফিচার + অফলাইন কিউ ও সিঙ্ক) ===== */
 (function(){
@@ -3256,7 +3729,7 @@ var OFFMSG="📴 আপনি অফলাইনে আছেন — এই ক�
 function rpc(fn,a,p,quiet){if(window.IT_OFFLINE)return Promise.resolve({ok:false,offline:true,err:OFFMSG});return new Promise(r=>{let done=false;const fin=x=>{if(done)return;done=true;if(!quiet&&--NET.busy<=0){NET.busy=0;clearInterval(NET.tm);NET.tm=null;if(!NET.off)netSay("")}r(x)};
  if(!quiet){if(!NET.busy++){NET.t0=Date.now();clearInterval(NET.tm);NET.tm=setInterval(netTick,1000)}}
  if(NET.off&&!quiet)netTick();
- try{google.script.run.withSuccessHandler(x=>fin(x||{ok:false,err:"খালি উত্তর"})).withFailureHandler(()=>fin({ok:false,err:navigator.onLine?"সার্ভারের সাথে সংযোগে সমস্যা — একটু পরে আবার চেষ্টা করুন":"ইন্টারনেট সংযোগ নেই — সংযোগ দিয়ে আবার চেষ্টা করুন"}))[fn](a,p||{},TOKEN)}catch(e){fin({ok:false,err:"সংযোগ পাওয়া যায়নি"})}})}
+ try{google.script.run.withSuccessHandler(x=>fin(x||{ok:false,err:"খালি উত্তর"})).withFailureHandler(()=>fin({ok:false,net:true,err:navigator.onLine?"সার্ভারের সাথে সংযোগে সমস্যা — একটু পরে আবার চেষ্টা করুন":"ইন্টারনেট সংযোগ নেই — সংযোগ দিয়ে আবার চেষ্টা করুন"}))[fn](a,p||{},TOKEN)}catch(e){fin({ok:false,net:true,err:"সংযোগ পাওয়া যায়নি"})}})}
 /* ফোনের পরিচয়: নাম (মডেল · ব্রাউজার) আর একটা ছাপ — একই ফোনের ব্রাউজার ও ইনস্টল করা অ্যাপকে এক ফোন ধরতে */
 async function devInfo(){const u=navigator.userAgent||"";let m=(u.match(/Android [\d.]+; ([^;)]+)/)||[])[1]||"";m=m.replace(/ Build.*$/,"").trim();if(!m||m==="K")m=/iPhone/.test(u)?"iPhone":/iPad/.test(u)?"iPad":/Android/.test(u)?"Android ফোন":/Windows/.test(u)?"Windows কম্পিউটার":/Mac/.test(u)?"Mac":/Linux/.test(u)?"Linux কম্পিউটার":"ডিভাইস";
  const b=/SamsungBrowser/.test(u)?"Samsung Internet":/EdgA?[/]/.test(u)?"Edge":/OPR[/]/.test(u)?"Opera":/Firefox|FxiOS/.test(u)?"Firefox":/CriOS|Chrome/.test(u)?"Chrome":/Safari/.test(u)?"Safari":"";
@@ -3273,7 +3746,7 @@ function applyCommon(d){
  S.sem={name:st.sem_name||"",start:st.sem_start||"2099-01-01",end:st.sem_end||""};
  S.examStart=st.exam_start||"";S.examName=st.exam_name||"";S.brandUrl=st.brand_url||"";S.brandName=st.brand_name||"";S.showPhone=st.show_teacher_phone!==false;S.dataVer=st.data_ver||1;
  S.teachers=d.teachers||[];S.materials=d.materials||[];S.qbank=d.qbank||[];S.cards=d.cards||[];S.links=d.links||[];S.chats=d.chats||[];S.syllabi=d.syllabi||[];S.sh=d.sh||null;
- const op=S.prof;S.prof={...(d.profile||{data:{},ver:0,photo:false}),photoURL:op&&op.photoURL&&(d.profile||{}).photo?op.photoURL:null};
+ S.pfSchema=d.pfSchema||S.pfSchema||null;const op=S.prof;S.prof={...(d.profile||{data:{},ver:0,photo:false}),photoURL:op&&op.photoURL&&(d.profile||{}).photo?op.photoURL:null};
 }
 /* ===== স্প্ল্যাশ ও লগইন ===== */
 function splash(host,msg,actions){host.style.display="";host.innerHTML=`<div class="lg"><div class="lgc sp"><div class="lgo"><span class="ring"></span><img src="${LOGO}" alt=""></div><h1>আল-ইত্তিহাদ ৫২</h1><p class="ar sp-ar">الاتحاد</p><p class="mute small sp-msg">${msg||""}</p>${actions||'<div class="dots"><i></i><i></i><i></i></div>'}</div></div>`}
@@ -3323,7 +3796,7 @@ async function logoutAsk(){
 function relaunch(msg){TOKEN=null;try{cfmClose();closeModal();closeSheet()}catch(e){}
  if(SHELLO){try{window.top.postMessage({type:"it-go",to:"app",tok:""},SHELLO);return}catch(e){}}
  /* খোলস ছাড়া: আগের জনের তথ্য মুছে লগইন পাতা */
- BOOTD=null;LASTB="";LASTP="";DIRTY=false;ME0={};ST=[];S.view="home";S.poem=false;S.tab="poem";S.prof=null;S.pf=null;S.cards=[];S.msgs=[];S.pc=pcDefault();S.bb=null;S.pcKind="";S._pcHyd=0;S.pcDraftAt={};S.study=null;if(typeof NAV_STACK!=="undefined")NAV_STACK.length=0;
+ BOOTD=null;LASTB="";LASTP="";DIRTY=false;ME0={};ST=[];S.view="home";S.poem=false;S.tab="poem";S.prof=null;S.pf=null;if(typeof pfSensClear==="function")pfSensClear();S.cards=[];S.msgs=[];S.pc=pcDefault();S.bb=null;S.pcKind="";S._pcHyd=0;S.pcDraftAt={};S.study=null;if(typeof NAV_STACK!=="undefined")NAV_STACK.length=0;
  try{document.getElementById("rfab")&&document.getElementById("rfab").remove();document.getElementById("rpanel")&&document.getElementById("rpanel").remove();document.querySelectorAll(".avtop").forEach(x=>x.remove());photoTop.busy=0;photoTop.done=0}catch(e){}
  ["#main","#bnav","#top"].forEach(q=>{const e=$(q);if(e)e.innerHTML=""});window.scrollTo(0,0);$("#student").style.display="none";start().then(()=>{if(msg)toast(msg)})}
 window.IT_RESTART=()=>relaunch();
@@ -3355,19 +3828,21 @@ async function offSync(){try{if(window.IT_OFFLINE||!TOPO||!BOOTD||!ME0.roll||win
  const d=ok?BOOTD:{...BOOTD,texts:{}};
  const key=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
  const k=await crypto.subtle.importKey("raw",key,"AES-GCM",false,["encrypt"]);
- const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify({d,p:progObj(),pts:Date.now(),savedAt:ok?Date.now():0}))));
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify({d,p:progObj(),pts:Date.now(),savedAt:ok?Date.now():0,x:typeof ixAll==="function"?ixAll():null}))));
  window.top.postMessage({type:"it-off",roll:String(ME0.roll),name:ME0.name,at:Date.now(),blob:u8b64(iv)+"."+u8b64(ct),key:u8b64(key)},TOPO)}catch(e){}}
 function offClear(){try{if(TOPO&&window.top!==window)window.top.postMessage({type:"it-offclear"},TOPO)}catch(e){}}
 /* খোলসের কাছে অফলাইনে করা বুকমার্ক/নোট থাকলে সেগুলো ফিরিয়ে আনা */
 addEventListener("message",e=>{try{if(!TOPO||e.origin!==TOPO||e.source!==window.top)return;const m=e.data||{};if(m.type!=="it-offprog"||String(m.roll)!==String(ME0.roll)||!m.p)return;
+ if(m.p.ob&&typeof obMerge==="function")obMerge(m.p.ob);
  let lt=0;try{lt=(JSON.parse(localStorage.getItem(PKEY())||"null")||{}).ts||0}catch(x){}
  if(+m.ts>lt&&+m.ts>LASTMSGTS){LASTMSGTS=+m.ts;restoreProg(m.p);progLocal();DIRTY=true;LASTP="";flushProg(true);keepScroll(render);if(!m.quiet)toast("📴 অফলাইনে করা নোট/বুকমার্ক যুক্ত হয়েছে")}}catch(x){}});
 /* তাৎক্ষণিক কপিতে যে পাতা/বাইত খোলা ছিল, অনলাইন অ্যাপ ঠিক সেখানেই খোলে (খোলস «it-nav» পাঠায়) */
-const NAVOK=["home","courses","course","materials","qbank","teachers","photocard","links","profile","routine","words","me","notices"];
+const NAVOK=["home","courses","course","materials","qbank","teachers","photocard","links","profile","routine","words","me","notices","marks","finance","tasks","plans"];
 addEventListener("message",e=>{try{if(!TOPO||e.origin!==TOPO||e.source!==window.top)return;const m=e.data||{};if(m.type!=="it-nav"||String(m.roll)!==String(ME0.roll))return;const n=m.nav||{};
  if(n.poem&&n.tid){const p=POEMS.find(x=>x.text_id===n.tid);if(!p||cacc(p.acc)==="lock"||(n.tid!==TID&&!useText(n.tid)))return;S.course=n.course||String(p.course||"");S.view="course";S.poem=true;S.tab=n.tab||"poem";render();
   const el=n.bayt&&document.querySelector(`#pane article.bayt[data-n="${+n.bayt}"]`);if(el)window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.scrollY-(+n.anTop||130)));else window.scrollTo(0,+n.y||0);return}
- if(NAVOK.includes(n.view)){S.view=n.view;if(n.course)S.course=n.course;S.poem=false;render();window.scrollTo(0,+n.y||0)}}catch(x){}});
+ /* v0.48 (RC-2): সাব-ট্যাবসহ পুরো অবস্থা; দেরিতে আসা অংশের জন্য অবস্থান কয়েক সেকেন্ড ধরে রাখা (NAVY, core.js render) */
+ if(NAVOK.includes(n.view)){S.view=n.view;if(n.course)S.course=n.course;S.poem=false;["rtSub","wsub","pcKind","mkC","tkTab","finM","sylTab"].forEach(k=>{if(n[k])S[k]=n[k]});window.NAVY={view:n.view,y:+n.y||0,until:Date.now()+5000};render();window.scrollTo(0,+n.y||0)}}catch(x){}});
 let LASTMSGTS=0,OFFB=null;
 async function offLoad(){try{const v=JSON.parse(localStorage.getItem("ito")||"null");if(!v||!v.blob)return null;const[a,b]=v.blob.split(".");
  const k=await crypto.subtle.importKey("raw",b64u8(v.key),"AES-GCM",false,["decrypt"]);
@@ -3384,7 +3859,7 @@ async function startOffline(host){
  const v=await offLoad();
  if(INST&&(!v||!v.d||!v.d.me))return instSay({type:"it-inst",ok:false});
  if(!v||!v.d||!v.d.me){$("#student").style.display="none";return splash(host,"📴 ইন্টারনেট নেই। প্রথমবার ইন্টারনেট চালু করে অ্যাপটা একবার খুলুন — তারপর নেট ছাড়াও খোলা যাবে।",`<div class="row" style="justify-content:center"><button class="btn" onclick="location.replace('./')">আবার চেষ্টা</button></div>`)}
- OFFB={savedAt:v.savedAt||0,at:v.pts||0};TOKEN="offline";applyBoot(v.d);
+ OFFB={savedAt:v.savedAt||0,at:v.pts||0};if(v.x&&typeof v.x==="object")OFFX=v.x;TOKEN="offline";applyBoot(v.d);
  if(v.p)restoreProg(v.p);try{const ul=v.p&&v.p.ui&&v.p.ui.lang;if(ul&&ul!==LANG&&LANGS.some(x=>x[0]===ul))langSet(ul)}catch(e){}try{const lp=JSON.parse(localStorage.getItem(PKEY())||"null");if(lp&&lp.p&&lp.ts>(v.pts||0))restoreProg(lp.p)}catch(e){}
  S.saved=!!OFFB.savedAt;if(offLock()){B=[];W={};TOK=[];VAR=[];ALT=[];QS=[]}
  LASTP=progSend();host.style.display="none";$("#student").style.display="";
@@ -3393,7 +3868,7 @@ async function startOffline(host){
 }
 /* ===== তাৎক্ষণিক খোলা (#instant): খোলসকে «তৈরি» জানানো, অনলাইন অ্যাপ তৈরি হলে কোন পাতায়/কোন বাইতে আছি তা দিয়ে বিদায় ===== */
 function instSay(m){try{window.parent.postMessage(m,location.origin)}catch(e){}}
-function instNav(){const w=window.INSTWANT;if(w)return{view:"course",course:w.course,poem:true,tid:w.tid,tab:"poem",y:0,bayt:0,anTop:0};const a=readAnchor();return{view:S.view,course:S.course||"",poem:!!(S.view==="course"&&S.poem),tid:TID,tab:S.tab,y:Math.round(window.scrollY),bayt:a?+a.n:0,anTop:a?Math.round(a.top):0}}
+function instNav(){const w=window.INSTWANT;if(w)return{view:"course",course:w.course,poem:true,tid:w.tid,tab:"poem",y:0,bayt:0,anTop:0};const a=readAnchor();return{view:S.view,course:S.course||"",poem:!!(S.view==="course"&&S.poem),tid:TID,tab:S.tab,y:Math.round(window.scrollY),bayt:a?+a.n:0,anTop:a?Math.round(a.top):0,rtSub:S.rtSub||"",wsub:S.wsub||"",pcKind:S.pcKind||"",mkC:S.mkC||"",tkTab:S.tkTab||"",finM:S.finM||"",sylTab:S.sylTab||""}}
 const instLite=()=>{const p=progObj();delete p.rp;delete p.ui;delete p.pct;return JSON.stringify(p)};
 let INST0="";
 function instStart(){INST0=instLite();
@@ -3401,7 +3876,7 @@ function instStart(){INST0=instLite();
  addEventListener("message",e=>{if(e.origin!==location.origin||e.source!==window.parent||!e.data||e.data.type!=="it-handoff")return;
   const t0=Date.now(),go=()=>{const busy=$("#modal").classList.contains("show")||$("#sheet").classList.contains("show")||(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))||Date.now()-LASTMOVE<700;
    if(busy&&Date.now()-t0<8000)return setTimeout(go,300);
-   try{rpMark()}catch(x){}const ch=instLite()!==INST0;instSay({type:"it-state",roll:String(ME0.roll),nav:instNav(),ts:Date.now(),p:ch?progObj():null})};go()});
+   try{rpMark()}catch(x){}const ob=typeof obAll==="function"?obAll():[],ch=instLite()!==INST0;instSay({type:"it-state",roll:String(ME0.roll),nav:instNav(),ts:Date.now(),p:ch||ob.length?{...progObj(),ob}:null})};go()});
  instSay({type:"it-inst",ok:true,roll:String(ME0.roll)})}
 /* নেট ফিরলে নিজে থেকেই অনলাইন অ্যাপে ফেরা — বারবার রিফ্রেশ করতে হয় না; নোট/বুকমার্ক/পড়ার জায়গা আগে ফোনে লেখা হয় */
 async function netProbe(){if(!navigator.onLine)return false;try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);const r=await fetch("manifest.json?ping="+Date.now(),{method:"HEAD",cache:"no-store",signal:c.signal});clearTimeout(t);return r.ok}catch(e){return false}}
@@ -3419,7 +3894,7 @@ function progObj(){const z=TID===ZID?ptSer():{seen:[],knownB:[],knownW:[],tapped
 /* হঠাৎ কেটে দিলেও না হারানো: প্রতিটা বদল সঙ্গে সঙ্গে ফোনে লেখা; সার্ভার নিশ্চিত করলে চিহ্ন; পরের বার বাকি থাকলে নিজে পাঠানো */
 const PKEY=()=>"ipg:"+(ME0&&ME0.roll||""),SKEY=()=>"ipgs:"+(ME0&&ME0.roll||"");
 /* তাৎক্ষণিক কপির বদল খোলসের হাত দিয়ে (it-state) যায়, পুরনো কপি দিয়ে অনলাইনের অগ্রগতি যেন না মোছে */
-function progLocal(){if(window.IT_INSTANT)return;try{if(ME0&&ME0.roll)localStorage.setItem(PKEY(),JSON.stringify({ts:Date.now(),p:progObj()}))}catch(e){}}
+function progLocal(){if(window.IT_INSTANT)return;try{if(ME0&&ME0.roll)localStorage.setItem(PKEY(),JSON.stringify({ts:Date.now(),p:{...progObj(),ob:typeof obAll==="function"?obAll():[]}}))}catch(e){}}
 function progRecover(){try{const v=JSON.parse(localStorage.getItem(PKEY())||"null"),sent=+(localStorage.getItem(SKEY())||0);if(v&&v.p&&v.ts>sent){restoreProg(v.p);DIRTY=true;LASTP="";setTimeout(()=>flushProg(true),1500)}}catch(e){}if(typeof studyLoad==="function")studyLoad()}
 function progSend(){const p=progObj();let s=JSON.stringify(p);if(s.length>40000){p.tapped=[];s=JSON.stringify(p)}if(s.length>40000){p.knownW=p.knownW.slice(-300);s=JSON.stringify(p)}return s}
 function flushProg(final){clearTimeout(PT_);if(!TOKEN||!ME0.roll)return;progLocal();const s=progSend();if(s===LASTP)return;LASTP=s;const ts=Date.now();
@@ -3460,8 +3935,8 @@ setInterval(()=>{if(!document.hidden&&TOKEN&&!window.IT_OFFLINE&&Date.now()-LAST
 /* ===== ব্যাক বাটন ও গ্লোবাল নেভিগেশন: ওভারলে বন্ধ → এক ধাপ পেছনে (অবস্থানসহ) → হোমে প্রতিবার বের হওয়ার অনুমতি ===== */
 const NAVH={on:false,leaving:false,asking:false},NAV_STACK=[];
 const GHIS=()=>{try{return google.script.history&&google.script.history.setChangeHandler?google.script.history:null}catch(e){return null}};
-function navSnap(){return{view:S.view,course:S.course||null,poem:!!S.poem,tid:TID,tab:S.tab||"poem",rtSub:S.rtSub||"class",wsub:S.wsub||"mine",pcKind:S.pcKind||"",y:Math.round(window.scrollY)}}
-function navSame(a,b){return a&&b&&a.view===b.view&&a.course===b.course&&!!a.poem===!!b.poem&&a.tid===b.tid&&a.tab===b.tab&&a.rtSub===b.rtSub&&a.wsub===b.wsub}
+function navSnap(){return{view:S.view,course:S.course||null,poem:!!S.poem,tid:TID,tab:S.tab||"poem",rtSub:S.rtSub||"class",wsub:S.wsub||"mine",pcKind:S.pcKind||"",mkC:S.mkC||null,y:Math.round(window.scrollY)}}
+function navSame(a,b){return a&&b&&a.view===b.view&&a.course===b.course&&!!a.poem===!!b.poem&&a.tid===b.tid&&a.tab===b.tab&&a.rtSub===b.rtSub&&a.wsub===b.wsub&&(a.mkC||null)===(b.mkC||null)}
 function navPush(){const s=navSnap(),top=NAV_STACK[NAV_STACK.length-1];if(navSame(s,top))return;NAV_STACK.push(s);if(NAV_STACK.length>40)NAV_STACK.shift()}
 function histPush(){if(NAVH.leaving)return;try{const g=GHIS();if(g)g.push({t:1},{},"");else history.pushState({t:1},"")}catch(e){}}
 function exitCancel(){if(!NAVH.asking)return;NAVH.asking=false;closeModal()}
@@ -3478,7 +3953,7 @@ function backStep(){
   SCM[scKey()]=window.scrollY;
   if(prev.poem&&prev.tid&&prev.tid!==TID&&(S.textsAll||{})[prev.tid])useText(prev.tid);
   S.view=prev.view||"home";S.course=prev.course;S.poem=!!prev.poem;S.tab=prev.tab||"poem";
-  if(prev.rtSub)S.rtSub=prev.rtSub;if(prev.wsub)S.wsub=prev.wsub;if(prev.pcKind)S.pcKind=prev.pcKind;
+  if(prev.rtSub)S.rtSub=prev.rtSub;if(prev.wsub)S.wsub=prev.wsub;if(prev.pcKind)S.pcKind=prev.pcKind;S.mkC=prev.mkC||null;S.mkEdit=false;S.mkDraft=null;
   render();requestAnimationFrame(()=>window.scrollTo(0,prev.y||0));return true;
  }
  if(S.view==="course"){if(S.poem)memo(()=>{S.poem=false});else memo(()=>{S.view="courses";S.poem=false});return true}
@@ -3511,7 +3986,7 @@ async function start(){
   if(r!==true){BOOTFAIL=true;return failView(host,r&&r.slow?"সার্ভার সাড়া দিতে দেরি করছে। ইন্টারনেট দেখে আবার চেষ্টা করুন।":"তথ্য আনা যায়নি। আবার চেষ্টা করুন।",start)}
   LASTP=progSend();progRecover();S.saved=!!savedAt();host.style.display="none";$("#student").style.display="";render();navInit();offSync();shellReady();pdfOffInit();setTimeout(()=>{tourStart(false);msgCheck()},900)}
  }catch(e){console.error(e);return failView(host,"কিছু একটা ঠিকমতো লোড হয়নি। আবার চেষ্টা করুন।",()=>{try{localStorage.removeItem("itc")}catch(x){}start()})}
- if(!window.__tick){window.__tick=setInterval(()=>{if(document.hidden)return;if(Date.now()-LASTFETCH>600000)fetchFresh(false,true).catch(()=>{});else if((S.view==="home"||(S.view==="routine"&&S.rtSub==="shuttle"))&&!$("#modal").classList.contains("show")&&!$("#sheet").classList.contains("show")&&Date.now()-LASTMOVE>5000)try{keepScroll(render)}catch(e){}},60000)}
+ if(!window.__tick){window.__tick=setInterval(()=>{if(document.hidden)return;if(Date.now()-LASTFETCH>600000)fetchFresh(false,true).catch(()=>{});else if((S.view==="home"||(S.view==="routine"&&S.rtSub==="shuttle"))&&!$("#modal").classList.contains("show")&&!$("#sheet").classList.contains("show")&&Date.now()-LASTMOVE>5000)try{if(S.view==="home"&&typeof homeSoft==="function")homeSoft();else keepScroll(render)}catch(e){}},60000)}
 }
 start();
 
