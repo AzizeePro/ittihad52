@@ -1272,6 +1272,17 @@ body.t-dark .btn.ghost,body.t-night .btn.ghost{box-shadow:0 2px 8px -6px rgba(0,
 .gda-row.ch{background:var(--goldsoft);border-radius:10px;padding:8px 10px;margin-top:10px;border-bottom:0}
 .gda-ed{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:10px;margin:6px 0 10px}
 .gda-ed label{display:block;font-size:13px;margin-top:8px;color:var(--mute)}.gda-ed input,.gda-ed textarea{width:100%;margin-top:3px}
+/* v0.60 গাইড: অনুশীলন-মোড */
+.gd-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.gd-modes .gd-tile{margin:0}
+.gd-tile.dim,.gd-ti.dim{opacity:.6}
+.gd-fc{display:block;width:100%;min-height:190px;border:1px solid var(--line,#ddd);border-radius:18px;background:var(--card,#fff);color:inherit;padding:22px 18px;text-align:center;cursor:pointer;font:inherit}
+.gd-fc.flip{background:var(--soft,#f5f1e6)}
+.gd-opt{display:block;width:100%;text-align:left;margin:6px 0;padding:11px 14px;border:1px solid var(--line,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer}
+.gd-opt.ok{border-color:#2e9b5b;background:rgba(46,155,91,.14)}
+.gd-opt.bad{border-color:#c0392b;background:rgba(192,57,43,.14)}
+.gd-de{padding:8px 2px;border-bottom:1px solid var(--line,#e5e5e5)}
+.gda-acc{max-width:120px;font-size:12px;padding:4px;border-radius:8px}
 .lg{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 10%,rgba(226,193,113,.25),transparent 40%),linear-gradient(160deg,#7a1f2b,#3a0f17)}
 .lgc{background:var(--card);border-radius:24px;padding:26px 22px;width:min(380px,100%);display:grid;gap:10px;text-align:center;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .lgc h1{font-size:24px}.lgc input{width:100%;text-align:center;font-size:18px;padding:12px}.lgc .btn{width:100%;min-height:48px;font-size:16px}
@@ -2161,7 +2172,7 @@ function gdMk(s,D,noGl){const P=gdP(),seen=new Set(),G=D.gloss||{};
 const gdB=s=>s?`<span class="gd-bn">${esc(s)}</span>`:"";
 /* ---------- পড়া / বুকমার্ক / নোট ---------- */
 const gdRead=()=>gdLS.get("read",{}),gdMarks=()=>gdLS.get("marks",{}),gdNotes=()=>gdLS.get("notes",{});
-function gdProg(cid,chId){const r=gdRead(),L=gdTopics(cid,chId);return [L.filter(t=>r[t.id]).length,L.length]}
+function gdProg(cid,chId){const r=gdRead(),L=gdTopics(cid,chId).filter(t=>((t.data||{}).a||"ok")==="ok");return [L.filter(t=>r[t.id]).length,L.length]}
 function gdLabel(cid,t,list){const L=list||gdTopics(cid,t.sec),s=(t.data||{}).s||(t.data||{}).sec||"";const same=L.filter(x=>((x.data||{}).s||(x.data||{}).sec||"")===s);return s+(same.indexOf(t)+1)}
 /* ---------- কোর্স-পাতার কার্ড ---------- */
 function vGuide(cid){
@@ -2177,10 +2188,11 @@ function gdPage(M,c){
  const cid=c.id,D=GD.cache[cid];
  if(!D){M.innerHTML=GD.fail===cid?`<div class="card"><div class="empty">গাইডটা এখন আনা যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।<div style="margin-top:10px"><button class="btn" data-gdretry="${esc(cid)}">আবার চেষ্টা</button></div></div></div>`:`<div class="card"><div class="empty">⏳ গাইড খোলা হচ্ছে…</div></div>`;if(GD.fail!==cid)gdEnsure(cid);return true}
  let h="";
- if(st.notes)h=gdNotesV(cid,D);else if(st.tp)h=gdTopicV(cid,D,st.tp);else if(st.ch)h=gdChapterV(cid,D,st.ch);else h=gdHomeV(cid,D);
+ if(st.mode)h=gdModeV(cid,D);else if(st.notes)h=gdNotesV(cid,D);else if(st.tp)h=gdTopicV(cid,D,st.tp);else if(st.ch)h=gdChapterV(cid,D,st.ch);else h=gdHomeV(cid,D);
  const P=gdP();
  M.innerHTML=`<div class="gd ${P.bn?"":"nobn"}">${h}</div>`;
- const q=document.getElementById("gdq");if(q&&!st.tp&&!st.ch&&!st.notes){q.oninput=()=>{st.q=q.value;const pos=q.selectionStart;gdSearchPane(cid,D);};}
+ const q=document.getElementById("gdq");if(q&&!st.tp&&!st.ch&&!st.notes){q.oninput=()=>{st.q=q.value;gdSearchPane(cid,D);};}
+ const dq=document.getElementById("gdd");if(dq&&st.mode==="dict"){dq.oninput=()=>{st.dq=dq.value;const l=document.getElementById("gddl");if(l)l.innerHTML=gdDictList(D)}}
  return true}
 function gdPrefsBar(){const P=gdP();return `<div class="gd-prefs"><button class="chip ${P.bn?"on":""}" data-gdbnt="1">📖 বাংলা অনুবাদ</button><button class="chip ${P.gloss?"on":""}" data-gdglt="1">🔤 শব্দার্থ</button></div>`}
 function gdHomeV(cid,D){
@@ -2193,11 +2205,16 @@ function gdHomeV(cid,D){
  <div class="card gd-sb"><input id="gdq" value="${esc(st.q||"")}" placeholder="🔍 বিষয় বা শব্দ খুঁজুন · Search" autocomplete="off"></div>
  <div id="gdsr">${st.q?gdSearchHTML(cid,D,st.q):""}</div>
  <div id="gdmain" ${st.q?'style="display:none"':""}>${cont}
+ <div class="sec"><h2>অনুশীলন · Practice</h2></div>
+ <div class="gd-modes"><button class="gd-tile" data-gdmode="fc"><b>🃏 ফ্ল্যাশকার্ড</b><small>কঠিন শব্দ ঘুরিয়ে শেখো</small></button><button class="gd-tile" data-gdmode="dict"><b>📖 অভিধান</b><small>সব শব্দ A–Z, বাংলা অর্থসহ</small></button><button class="gd-tile" data-gdmode="quiz"><b>🎯 শব্দ-কুইজ</b><small>১০ প্রশ্নে নিজেকে যাচাই</small></button><button class="gd-tile" data-gdmode="exam"><b>✍ প্রশ্ন অনুশীলন</b><small>সম্ভাব্য প্রশ্ন → উত্তর দেখো</small></button></div>
  <button class="gd-tile" data-gdnotes="1"><b>📝 আমার নোট ও বুকমার্ক</b><small>${nn?bn(nn)+"টি":"এখনো কিছু নেই"}</small></button>
  <div class="sec"><h2>অধ্যায় · Chapters</h2></div>
  ${chs.map(c=>{const d=c.data||{};if(d.soon)return `<div class="gd-tile dim"><b><span class="en">Chapter ${esc(d.n)}</span> · ${esc(d.en||c.title)}</b>${gdB(d.bn)}<span class="pill" style="margin-top:6px">Coming soon · শীঘ্রই আসছে</span></div>`;
+  const ac=(d.a||"ok");if(ac!=="ok")return gdLockTile(c,ac);
   const p=gdProg(cid,c.id);return `<button class="gd-tile" data-gdch="${esc(c.id)}"><b><span class="en gd-chn">Chapter ${esc(d.n)}</span> · ${esc(d.en||c.title)}</b>${gdB(d.bn)}<div class="prog" style="margin:8px 0 4px"><i style="width:${p[1]?p[0]*100/p[1]:0}%"></i></div><small>${bn(p[0])}/${bn(p[1])} পড়া হয়েছে</small></button>`}).join("")}
  <p class="small mute" style="margin-top:10px">আরও বই ও নোট শীঘ্রই যোগ হবে।</p></div>`}
+const gdLockPill=a=>a==="lock"?"🔒 প্রিমিয়াম · Premium":"⏳ Coming soon · শীঘ্রই আসছে";
+function gdLockTile(c,a){const d=c.data||{};return `<button class="gd-tile dim" data-gdlock="${a}"><b><span class="en">Chapter ${esc(d.n)}</span> · ${esc(d.en||c.title)}</b>${gdB(d.bn)}<span class="pill" style="margin-top:6px">${gdLockPill(a)}</span></button>`}
 function gdSearchHTML(cid,D,qq){
  const q=String(qq||"").trim().toLowerCase();if(!q)return "";
  const hits=[];gdChapters(cid).forEach(c=>gdTopics(cid,c.id).forEach(t=>{const x=D.tops[t.id];if(!x)return;
@@ -2218,7 +2235,8 @@ function gdChapterV(cid,D,chId){
  ${(d.bookmap||[]).length?`<details style="margin-top:8px"><summary class="gd-sum">📚 কোন বইয়ে কোন অধ্যায় · Books used</summary><div class="gd-tw"><table>${d.bookmap.map(b=>`<tr><td><b>${esc(b[0])}</b></td><td>${esc(b[1])}</td></tr>`).join("")}</table></div></details>`:""}</div>`;
  (d.sections||[]).forEach(s=>{const ts=L.filter(t=>((t.data||{}).s||(t.data||{}).sec)===s.id);if(!ts.length)return;
   h+=`<div class="gd-sec"><span class="l">${esc(s.id)}</span><h3>${esc(s.en)}</h3></div>${gdB(s.bn)}`;
-  ts.forEach(t=>{h+=`<button class="gd-ti ${r[t.id]?"read":""} ${last===t.id?"last":""}" data-gdtp="${esc(t.id)}"><span class="n en">${esc(gdLabel(cid,t,L))}</span><span class="t">${esc(t.title)}${gdB((t.data||{}).bn)}</span>${mk[t.id]?"<span>🔖</span>":""}${r[t.id]?`<span class="gd-ok">✓</span>`:""}</button>`})});
+  ts.forEach(t=>{const ta=(t.data||{}).a||"ok";if(ta!=="ok"){h+=`<button class="gd-ti dim" data-gdlock="${ta}"><span class="n en">${esc(gdLabel(cid,t,L))}</span><span class="t">${esc(t.title)}${gdB((t.data||{}).bn)}</span><span class="pill">${ta==="lock"?"🔒 প্রিমিয়াম":"⏳ শীঘ্রই"}</span></button>`;return}
+   h+=`<button class="gd-ti ${r[t.id]?"read":""} ${last===t.id?"last":""}" data-gdtp="${esc(t.id)}"><span class="n en">${esc(gdLabel(cid,t,L))}</span><span class="t">${esc(t.title)}${gdB((t.data||{}).bn)}</span>${mk[t.id]?"<span>🔖</span>":""}${r[t.id]?`<span class="gd-ok">✓</span>`:""}</button>`})});
  return h}
 function gdFact(x){const st=GDFACT[x.st]||GDFACT.info;
  return `<div class="gd-fact ${esc(x.st)}"><div class="gd-fh"><span class="pill ${st[1]}">${st[0]}</span><span class="small mute">${esc(x.who)} · ${esc(x.where)}</span></div>
@@ -2235,7 +2253,7 @@ function gdTopicV(cid,D,tpId){
  <div class="gd-tools"><button class="chip ${mk[tpId]?"on":""}" data-gdbm="1">🔖 ${mk[tpId]?"বুকমার্ক করা":"বুকমার্ক"}</button><button class="chip ${nt[tpId]?"on":""}" data-gdnote="1">📝 নোট</button><button class="chip" data-gdrep="1">🐞 ভুল জানাও</button></div>
  <h3 class="gd-h">Understand · বুঝে নাও</h3><div class="gd-one">${M(t.one.en)}${gdB(t.one.bn)}</div>
  <div class="gd-exp">${(t.exp||[]).map(x=>`<p>${M(x.en)}</p>${gdB(x.bn)}`).join("")}</div>`;
- if(t.table)h+=`<div class="gd-tw"><table><tr>${t.table.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${t.table.r.map(rw=>`<tr>${rw.map(c2=>`<td>${gdMk(c2,D,1)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+ if(t.table)h+=`<div class="gd-tw"><table><tr>${t.table.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${t.table.r.map(rw=>`<tr>${rw.map(c2=>`<td>${gdMk(c2,D,1)}</td>`).join("")}</tr>`).join("")}</table></div>${gdB(t.table.bn)}`;
  const fx=t.fx||[];
  if(t.diff||fx.length){h+=`<h3 class="gd-h">Good to know · জেনে রাখো</h3>`;
   if(t.diff)h+=`<div class="gd-box note"><span class="k">📌 Note · নোট</span>${M(t.diff.en)}${gdB(t.diff.bn)}</div>`;
@@ -2244,7 +2262,7 @@ function gdTopicV(cid,D,tpId){
   srcs.forEach((k,ix)=>{const s=t.src[k];h+=`<details class="gd-src s-${k}" ${ix===0?"open":""}><summary><span class="pill">${esc(GDSRC[k])}</span><span class="small mute">${esc(s.ref)}</span></summary><div class="gd-sbd"><p style="margin:4px 0">${M(s.en)}</p>${gdB(s.bn)}</div></details>`});
   if(srcs.length<4)h+=`<div class="small mute" style="margin:6px 2px">More books and notes will be added here soon. · আরও বই ও নোট শীঘ্রই যোগ হবে।</div>`}
  h+=`<h3 class="gd-h">Exam answer · পরীক্ষায় লেখো</h3><div class="gd-box exam"><span class="k">✍ Write this in simple English</span>${M(t.exam.en)}${gdB(t.exam.bn)}</div>`;
- if((t.qs||[]).length)h+=`<div class="card" style="padding:10px 14px"><b class="small">Likely questions · সম্ভাব্য প্রশ্ন</b><ul style="margin:4px 0;padding-left:20px">${t.qs.map(q=>`<li>${esc(q)}</li>`).join("")}</ul></div>`;
+ if((t.qs||[]).length)h+=`<div class="card" style="padding:10px 14px"><b class="small">Likely questions · সম্ভাব্য প্রশ্ন</b><ul style="margin:4px 0;padding-left:20px">${t.qs.map(q=>typeof q==="string"?`<li>${esc(q)}</li>`:`<li>${esc(q.en)}${gdB(q.bn)}</li>`).join("")}</ul></div>`;
  h+=`<h3 class="gd-h">My note · আমার নোট</h3><div class="card">${nt[tpId]?`<p style="white-space:pre-wrap;margin:0 0 10px">${esc(nt[tpId])}</p>`:`<p class="gd-bn" style="margin:0 0 10px">এখনো কোনো নোট নেই।</p>`}<div class="row"><button class="btn sm" data-gdnote="1">📝 ${nt[tpId]?"নোট বদলান":"নোট লিখুন"}</button><button class="btn sm ${rd[tpId]?"gold":"ghost"}" data-gdrd="1">${rd[tpId]?"✓ পড়া হয়েছে":"☐ পড়া হয়েছে"}</button></div></div>
  <div class="gd-pn"><button class="${pv?"":"off"}" ${pv?`data-gdtp="${esc(pv.id)}"`:"disabled"}><small>← আগের · Previous</small><b>${pv?esc(pv.title):""}</b></button><button class="nx ${nx?"":"off"}" ${nx?`data-gdtp="${esc(nx.id)}"`:"disabled"}><small>পরের · Next →</small><b>${nx?esc(nx.title):""}</b></button></div>`;
  return h}
@@ -2270,9 +2288,12 @@ function gdHandleClick(d){
  if(d.gdretry){GD.fail=null;render();return true}
  if(d.gdt){gdTerm(d.gdt);return true}
  if(!st.open)return false;
- if(d.gdhome){st.ch=null;st.tp=null;st.notes=false;render();window.scrollTo(0,0);return true}
+ if(d.gdlock){toast(d.gdlock==="lock"?"এই অংশ প্রিমিয়াম — এখন খোলা নেই":"এই অংশ শীঘ্রই আসছে");return true}
+ if(d.gdmode){st.mode=d.gdmode;st.q="";gdModeInit(d.gdmode);render();window.scrollTo(0,0);return true}
+ if(gdModeClick(d))return true
+ if(d.gdhome){st.mode=null;st.ch=null;st.tp=null;st.notes=false;render();window.scrollTo(0,0);return true}
  if(d.gdch){st.ch=d.gdch;st.tp=null;st.notes=false;render();window.scrollTo(0,0);return true}
- if(d.gdtp){const row=gdAll(st.open).find(r=>r.id===d.gdtp);st.tp=d.gdtp;if(row)st.ch=row.sec;st.notes=false;st.q="";gdLS.set("last",{cid:st.open,tp:d.gdtp});render();window.scrollTo(0,0);return true}
+ if(d.gdtp){const row=gdAll(st.open).find(r=>r.id===d.gdtp);if(row&&((row.data||{}).a||"ok")!=="ok"){toast("এই অংশ এখন খোলা নেই");return true}st.mode=null;st.tp=d.gdtp;if(row)st.ch=row.sec;st.notes=false;st.q="";gdLS.set("last",{cid:st.open,tp:d.gdtp});render();window.scrollTo(0,0);return true}
  if(d.gdnotes){st.notes=true;st.tp=null;render();window.scrollTo(0,0);return true}
  if(d.gdbnt){const P=gdP();P.bn=!P.bn;gdLS.set("p",P);keepScroll(render);return true}
  if(d.gdglt){const P=gdP();P.gloss=!P.gloss;gdLS.set("p",P);keepScroll(render);return true}
@@ -2283,10 +2304,78 @@ function gdHandleClick(d){
  return false}
 /* পেছনের বোতাম: বিষয় → অধ্যায়-সূচি → গাইডের হোম → কোর্স-পাতা */
 function gdBack(){const st=S.gd;if(!st||!st.open||S.view!=="course")return false;
+ if(st.mode){st.mode=null;render();return true}
  if(st.notes){st.notes=false;render();return true}
  if(st.tp){st.tp=null;render();return true}
  if(st.ch){st.ch=null;render();return true}
  st.open=null;render();return true}
+
+/* ================= v0.60: ফ্ল্যাশকার্ড · অভিধান · শব্দ-কুইজ · প্রশ্ন অনুশীলন ================= */
+function gdSay(w){try{if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(String(w));u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}}catch(e){}}
+function gdEntries(D){const out=[],seen=new Set();
+ Object.entries(D.terms||{}).forEach(([k,v])=>{out.push({k,w:v[0],bn:v[1],d:v[2],db:v[3]});seen.add(String(v[0]).toLowerCase())});
+ Object.entries(D.gloss||{}).forEach(([w,b])=>{if(!seen.has(w.toLowerCase())){out.push({w,bn:b});seen.add(w.toLowerCase())}});
+ return out}
+function gdShuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function gdModeInit(m){const st=gdSt(),D=GD.cache[st.open];if(!D)return;
+ if(m==="fc"){const known=gdLS.get("fc",{}),all=Object.keys(D.terms),unk=all.filter(k=>!known[k]);st.fc={deck:gdShuf(unk.length?unk:all),i:0,flip:false}}
+ if(m==="dict"){st.dq=""}
+ if(m==="quiz")st.qz=gdQuizNew(D);
+ if(m==="exam"){st.ex={}}}
+function gdQuizNew(D){const E=gdEntries(D).filter(e=>e.bn&&e.w&&!/\s/.test(e.w.trim())||e.k);const pool=gdShuf(E),qs=[];
+ for(let i=0;i<Math.min(10,pool.length-4);i++){const e=pool[i],rev=i%2===1;
+  const wrong=gdShuf(E.filter(x=>x.w!==e.w)).slice(0,3),opts=gdShuf([e].concat(wrong));
+  qs.push({e,rev,opts,ans:opts.indexOf(e),sel:-1})}
+ return {qs,i:0,score:0}}
+function gdModeV(cid,D){const st=gdSt(),m=st.mode;
+ const top=`<div class="gd-crumb"><button class="gd-back" data-gdhome="1">← মূল পাতা</button></div>`;
+ if(m==="fc")return top+gdFcV(D);
+ if(m==="dict")return top+gdDictV(D);
+ if(m==="quiz")return top+gdQuizV(D);
+ if(m==="exam")return top+gdExamV(cid,D);
+ return top}
+function gdFcV(D){const st=gdSt(),f=st.fc;if(!f||!f.deck.length)return `<div class="card"><div class="empty">এখনো কোনো শব্দ নেই।</div></div>`;
+ const known=gdLS.get("fc",{}),nk=Object.keys(known).filter(k=>D.terms[k]).length,tot=Object.keys(D.terms).length;
+ if(f.i>=f.deck.length)return `<h2 class="gd-h1">🃏 ফ্ল্যাশকার্ড</h2><div class="card"><div class="empty">🎉 রাউন্ড শেষ!<br>মোট জানা শব্দ: ${bn(nk)}/${bn(tot)}</div><div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap"><button class="btn" data-gdfc="again">যেগুলো জানি না সেগুলো আবার</button><button class="btn ghost" data-gdfc="all">সব শব্দ আবার</button></div></div>`;
+ const k=f.deck[f.i],t=D.terms[k];
+ return `<h2 class="gd-h1">🃏 ফ্ল্যাশকার্ড</h2><div class="small mute">${bn(f.i+1)}/${bn(f.deck.length)} · জানা শব্দ ${bn(nk)}/${bn(tot)}</div><div class="prog" style="margin:6px 0 10px"><i style="width:${f.i*100/f.deck.length}%"></i></div>
+ <button class="gd-fc ${f.flip?"flip":""}" data-gdfc="flip">${f.flip?`<div class="gd-bn" style="font-size:20px;display:block">${esc(t[1])}</div><p style="margin:10px 0 2px">${esc(t[2])}</p><span class="gd-bn" style="display:block">${esc(t[3])}</span>`:`<div class="en" style="font-size:24px;font-weight:800">${esc(t[0])}</div><div class="small mute" style="margin-top:8px">ট্যাপ করে অর্থ দেখো</div>`}</button>
+ <div class="row" style="gap:6px;margin:10px 0;flex-wrap:wrap"><button class="btn sm ghost" data-gdsay="${esc(t[0])}">🔊 উচ্চারণ</button><button class="btn sm ghost" data-gdt="${esc(k)}">ℹ️ ছবিসহ বিস্তারিত</button></div>
+ <div class="row" style="gap:8px"><button class="btn ghost" style="flex:1" data-gdfc="no">🔁 আবার দেখব</button><button class="btn" style="flex:1" data-gdfc="yes">✓ জানি</button></div>`}
+function gdDictList(D){const st=gdSt(),q=String(st.dq||"").trim().toLowerCase();
+ let L=gdEntries(D).sort((a,b)=>a.w.toLowerCase().localeCompare(b.w.toLowerCase()));
+ if(q)L=L.filter(e=>(e.w+" "+e.bn).toLowerCase().includes(q));
+ if(!L.length)return `<div class="empty">কিছু পাওয়া যায়নি</div>`;
+ let last="";const out=[];
+ L.slice(0,300).forEach(e=>{const ch=e.w[0].toUpperCase();if(ch!==last&&!q){last=ch;out.push(`<div class="gd-sec"><span class="l">${esc(ch)}</span></div>`)}
+  out.push(`<div class="gd-de"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><div style="min-width:0"><b class="en">${e.k?`<button type="button" class="gd-t" data-gdt="${esc(e.k)}">${esc(e.w)}</button>`:esc(e.w)}</b> <span class="gd-bn" style="display:inline">${esc(e.bn)}</span></div><button class="btn sm ghost" data-gdsay="${esc(e.w)}" aria-label="উচ্চারণ">🔊</button></div>${e.d?`<div class="small mute">${esc(e.d)}</div>`:""}</div>`)});
+ return out.join("")+(L.length>300?`<div class="small mute">আরও দেখতে খুঁজুন…</div>`:"")}
+function gdDictV(D){const st=gdSt();return `<h2 class="gd-h1">📖 অভিধান <small class="en">Dictionary</small></h2><p class="small mute">${bn(gdEntries(D).length)}টি শব্দ — ইংরেজি বা বাংলা লিখে খুঁজুন।</p><div class="card gd-sb"><input id="gdd" value="${esc(st.dq||"")}" placeholder="🔍 শব্দ খুঁজুন" autocomplete="off"></div><div id="gddl">${gdDictList(D)}</div>`}
+function gdQuizV(D){const z=gdSt().qz;if(!z||!z.qs.length)return `<div class="card"><div class="empty">কুইজের জন্য যথেষ্ট শব্দ নেই।</div></div>`;
+ if(z.i>=z.qs.length)return `<h2 class="gd-h1">🎯 শব্দ-কুইজ</h2><div class="card"><div class="empty" style="font-size:18px">স্কোর: <b>${bn(z.score)}/${bn(z.qs.length)}</b></div><div class="row" style="margin-top:10px"><button class="btn" data-gdqz="new">আবার নতুন কুইজ</button></div></div>`;
+ const q=z.qs[z.i],done=q.sel>=0;
+ return `<h2 class="gd-h1">🎯 শব্দ-কুইজ</h2><div class="small mute">প্রশ্ন ${bn(z.i+1)}/${bn(z.qs.length)} · স্কোর ${bn(z.score)}</div>
+ <div class="card"><div class="small mute">${q.rev?"এই বাংলা অর্থের ইংরেজি শব্দ কোনটি?":"এই শব্দের বাংলা অর্থ কী?"}</div><div style="font-size:${q.rev?18:22}px;font-weight:800;margin:6px 0 10px" class="${q.rev?"":"en"}">${esc(q.rev?q.e.bn:q.e.w)}</div>
+ ${q.opts.map((o,ix)=>`<button class="gd-opt ${done?(ix===q.ans?"ok":ix===q.sel?"bad":""):""}" ${done?"disabled":`data-gdqa="${ix}"`}>${esc(q.rev?o.w:o.bn)}</button>`).join("")}
+ ${done?`<div class="row" style="margin-top:10px"><button class="btn" data-gdqz="next">${z.i+1>=z.qs.length?"ফলাফল দেখুন":"পরের প্রশ্ন →"}</button></div>`:""}</div>`}
+function gdExamV(cid,D){const L=[];gdChapters(cid).forEach(c=>gdTopics(cid,c.id).forEach(t=>{const x=D.tops[t.id];if(x&&(x.qs||[]).length)L.push([c,t,x])}));
+ if(!L.length)return `<div class="card"><div class="empty">এখনো কোনো প্রশ্ন নেই।</div></div>`;
+ const ex=gdSt().ex||{};let n=0;
+ return `<h2 class="gd-h1">✍ প্রশ্ন অনুশীলন</h2><p class="small mute">আগে নিজে উত্তর ভাবো, তারপর «উত্তর দেখো» চাপো।</p>`+L.map(([c,t,x])=>`<div class="gd-sec"><span class="l">${esc(gdLabel(cid,t))}</span><h3>${esc(x.en)}</h3></div>`+x.qs.map((q,i)=>{const id=t.id+"#"+i,qe=typeof q==="string"?q:q.en,qb=typeof q==="string"?"":q.bn;n++;
+  return `<div class="card" style="padding:10px 14px"><b>${bn(n)}. ${esc(qe)}</b>${gdB(qb)}<div style="margin-top:6px"><button class="btn sm ${ex[id]?"gold":"ghost"}" data-gdex="${esc(id)}">${ex[id]?"▲ লুকাও":"👁 উত্তর দেখো"}</button></div>${ex[id]?`<div class="gd-box exam" style="margin-top:8px"><span class="k">✍ Model answer</span>${gdMk(x.exam.en,D)}${gdB(x.exam.bn)}<button class="btn sm ghost" style="margin-top:6px" data-gdtp="${esc(t.id)}">পুরো বিষয় পড়ো →</button></div>`:""}</div>`}).join("")).join("")}
+function gdModeClick(d){const st=gdSt(),D=GD.cache[st.open];
+ if(d.gdsay){gdSay(d.gdsay);return true}
+ if(d.gdex){const e=st.ex||(st.ex={});e[d.gdex]=!e[d.gdex];keepScroll(render);return true}
+ if(d.gdfc&&st.fc&&D){const f=st.fc,k=f.deck[f.i],kn=gdLS.get("fc",{});
+  if(d.gdfc==="flip")f.flip=!f.flip;
+  else if(d.gdfc==="yes"){kn[k]=1;gdLS.set("fc",kn);f.i++;f.flip=false}
+  else if(d.gdfc==="no"){delete kn[k];gdLS.set("fc",kn);f.i++;f.flip=false}
+  else if(d.gdfc==="again"){const u=Object.keys(D.terms).filter(x=>!kn[x]);f.deck=gdShuf(u.length?u:Object.keys(D.terms));f.i=0;f.flip=false}
+  else if(d.gdfc==="all"){f.deck=gdShuf(Object.keys(D.terms));f.i=0;f.flip=false}
+  render();return true}
+ if(d.gdqa!==undefined&&st.qz){const q=st.qz.qs[st.qz.i];if(q&&q.sel<0){q.sel=+d.gdqa;if(q.sel===q.ans)st.qz.score++}render();return true}
+ if(d.gdqz&&st.qz&&D){if(d.gdqz==="next")st.qz.i++;else st.qz=gdQuizNew(D);render();return true}
+ return false}
 
 /* ================= POEM READER ================= */
 const PT=[["poem","📜 কবিতা"],["parts","🧭 কাঠামো"],["vocab","📚 শব্দভান্ডার"],["tarkib","🧩 তারকিব"],["balagha","✨ বালাগাত"],["meter","🎵 ছন্দ"],["variants","⚖️ পাঠভেদ"],["context","🏜️ প্রেক্ষাপট"],["poet","👤 কবি"],["memo","🧠 মুখস্থ"],["practice","🎯 অনুশীলন"],["flash","🃏 ফ্লাশকার্ড"],["qs","❓ প্রশ্ন"],["notes","📝 নোট"]];
