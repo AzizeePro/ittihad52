@@ -60,7 +60,9 @@ if(hasCopy()&&!/admin/.test(location.search)){inst=document.createElement('ifram
   if(d.type==='it-inst'){if(d.ok){instOk=true;w.className='out';if(LO)handoff()}else{var x=inst;inst=null;x.remove();f.style.opacity='';f.style.pointerEvents=''}}
   else if(d.type==='it-state'&&LO){try{if(d.p)f.contentWindow.postMessage({type:'it-offprog',roll:d.roll,ts:d.ts,p:d.p,quiet:true},LO);f.contentWindow.postMessage({type:'it-nav',roll:d.roll,nav:d.nav},LO)}catch(x){}setTimeout(showLive,120)}})}
 /* U-05: অ্যাপ নিজে «তৈরি» বললেই পর্দা সরে; পুরনো সংস্করণের জন্য onload-এর পরে অপেক্ষা থাকে */
-f.onload=function(){setTimeout(function(){if(!inst)w.className='out';else if(!LO)setTimeout(function(){if(!LO)showLive()},8000)},2200)};
+/* v0.48 (হোম-জাম্প RC-1): তাৎক্ষণিক কপি ঠিকঠাক চললে লাইভ «তৈরি» না বলা পর্যন্ত সেটাই থাকে — আগে ~১০ সেকেন্ডে জোর করে বদলাত, ধীর নেটে শিক্ষার্থী হঠাৎ স্প্ল্যাশ/হোমের ওপরে চলে যেত।
+   তাৎক্ষণিক কপি না থাকলে বা চালু না হলে আগের মতোই লাইভ দেখায়। */
+f.onload=function(){setTimeout(function(){if(!inst)w.className='out';else if(!LO)setTimeout(function(){if(!LO&&!instOk)showLive()},8000)},2200)};
 /* এক অ্যাপে দুই কাজ: শিক্ষার্থী-অ্যাপ ⇄ অ্যাডমিন — ফ্রেম বদলায়, নতুন টোকেন অ্যাডমিন পাতাকে হাতে দেয় */
 var pendTok='';addEventListener('message',function(e){if(!okO(e.origin)||!e.data)return;var d=e.data;
  if(d.type==='it-go'&&(d.to==='admin'||d.to==='app')){pendTok=String(d.tok||'').slice(0,200);f.src=u+(d.to==='admin'?'?admin=1':'');document.title='আল-ইত্তিহাদ ৫২'}
