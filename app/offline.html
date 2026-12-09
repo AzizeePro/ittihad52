@@ -2200,7 +2200,7 @@ function gdHomeV(cid,D){
  let cont="";
  if(last&&last.cid===cid&&D.tops[last.tp]){const t=D.tops[last.tp];cont=`<button class="gd-tile gold" data-gdtp="${esc(last.tp)}"><small>যেখানে থেমেছিলেন · Continue</small><b>${esc(t.en)}</b>${gdB(t.bn)}</button>`}
  const marks=gdMarks(),notes=gdNotes(),nn=Object.keys(notes).filter(k=>notes[k]).length+Object.keys(marks).filter(k=>marks[k]).length;
- return `<div class="gd-hero"><h2>কম্পিউটার বিজ্ঞান</h2><p>Chapter-wise study guide. English first, with Bangla beside it.</p><p class="gd-bn">অধ্যায়ভিত্তিক স্টাডি গাইড। ইংরেজি মূল, পাশে বাংলা।</p></div>
+ return `<div class="gd-hero"><h2>কম্পিউটার বিজ্ঞান</h2><p>Chapter-wise study guide, arranged by the chapters of Sinha’s <i>Computer Fundamentals</i>. Other books are added as references. English first, with Bangla beside it.</p><p class="gd-bn">Sinha-র <i>Computer Fundamentals</i>-এর অধ্যায় অনুযায়ী সাজানো; অন্য বইগুলো রেফারেন্স হিসেবে পাশে। ইংরেজি মূল, পাশে বাংলা।</p></div>
  ${gdPrefsBar()}
  <div class="card gd-sb"><input id="gdq" value="${esc(st.q||"")}" placeholder="🔍 বিষয় বা শব্দ খুঁজুন · Search" autocomplete="off"></div>
  <div id="gdsr">${st.q?gdSearchHTML(cid,D,st.q):""}</div>
@@ -2209,9 +2209,10 @@ function gdHomeV(cid,D){
  <div class="gd-modes"><button class="gd-tile" data-gdmode="fc"><b>🃏 ফ্ল্যাশকার্ড</b><small>কঠিন শব্দ ঘুরিয়ে শেখো</small></button><button class="gd-tile" data-gdmode="dict"><b>📖 অভিধান</b><small>সব শব্দ A–Z, বাংলা অর্থসহ</small></button><button class="gd-tile" data-gdmode="quiz"><b>🎯 শব্দ-কুইজ</b><small>১০ প্রশ্নে নিজেকে যাচাই</small></button><button class="gd-tile" data-gdmode="exam"><b>✍ প্রশ্ন অনুশীলন</b><small>সম্ভাব্য প্রশ্ন → উত্তর দেখো</small></button></div>
  <button class="gd-tile" data-gdnotes="1"><b>📝 আমার নোট ও বুকমার্ক</b><small>${nn?bn(nn)+"টি":"এখনো কিছু নেই"}</small></button>
  <div class="sec"><h2>অধ্যায় · Chapters</h2></div>
- ${chs.map(c=>{const d=c.data||{};if(d.soon)return `<div class="gd-tile dim"><b><span class="en">Chapter ${esc(d.n)}</span> · ${esc(d.en||c.title)}</b>${gdB(d.bn)}<span class="pill" style="margin-top:6px">Coming soon · শীঘ্রই আসছে</span></div>`;
+ ${chs.filter(c=>!(c.data||{}).soon).map(c=>{const d=c.data||{};
   const ac=(d.a||"ok");if(ac!=="ok")return gdLockTile(c,ac);
   const p=gdProg(cid,c.id);return `<button class="gd-tile" data-gdch="${esc(c.id)}"><b><span class="en gd-chn">Chapter ${esc(d.n)}</span> · ${esc(d.en||c.title)}</b>${gdB(d.bn)}<div class="prog" style="margin:8px 0 4px"><i style="width:${p[1]?p[0]*100/p[1]:0}%"></i></div><small>${bn(p[0])}/${bn(p[1])} পড়া হয়েছে</small></button>`}).join("")}
+ ${(()=>{const sn=chs.filter(c=>(c.data||{}).soon);return sn.length?`<details class="gd-soon"><summary class="gd-sum">⏳ বইয়ের আরও অধ্যায় শীঘ্রই আসছে · Coming soon (${bn(sn.length)})</summary>${sn.map(c=>{const d=c.data||{};return `<div class="gd-tile dim"><b><span class="en">Chapter ${esc(d.n)}</span> · ${esc(d.en||c.title)}</b>${gdB(d.bn)}</div>`}).join("")}</details>`:""})()}
  <p class="small mute" style="margin-top:10px">আরও বই ও নোট শীঘ্রই যোগ হবে।</p></div>`}
 const gdLockPill=a=>a==="lock"?"🔒 প্রিমিয়াম · Premium":"⏳ Coming soon · শীঘ্রই আসছে";
 function gdLockTile(c,a){const d=c.data||{};return `<button class="gd-tile dim" data-gdlock="${a}"><b><span class="en">Chapter ${esc(d.n)}</span> · ${esc(d.en||c.title)}</b>${gdB(d.bn)}<span class="pill" style="margin-top:6px">${gdLockPill(a)}</span></button>`}
