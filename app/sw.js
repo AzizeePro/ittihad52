@@ -1,5 +1,5 @@
 /* অ্যাপের খোলস + অফলাইন কপি (offline.html) + ফন্ট ক্যাশ হয়। আসল তথ্য ফোনে এনক্রিপ্ট করা থাকে (localStorage «ito»), এখানে নয়। */
-const C='ittihad-app-v43',FC='ittihad-fonts-v4';
+const C='ittihad-app-v44',FC='ittihad-fonts-v4';
 const F=['./','index.html','offline.html','../config.js','icon-192.png','icon-512.png','maskable-192.png','maskable-512.png','manifest.json','vendor/pdf.min.mjs','vendor/pdf.worker.min.mjs'];
 const FONTS='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Anek+Bangla:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Amiri:wght@400;700&family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;700&family=Scheherazade+New:wght@400;700&family=Aref+Ruqaa:wght@700&family=El+Messiri:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,700&display=swap';
 const EXTRA_FONTS=['https://cdn.jsdelivr.net/gh/mustafa0x/qpc-fonts@master/mushaf-woff2/UthmanTN1-Ver10.woff2'];
