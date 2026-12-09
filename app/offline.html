@@ -2272,7 +2272,7 @@ function gdNotesV(cid,D){
  if(!keys.length)return h+`<div class="card"><div class="empty">এখনো কিছু নেই। কোনো বিষয়ে 🔖 বা 📝 চাপলে এখানে আসবে।</div></div>`;
  return h+keys.map(k=>{const t=D.tops[k];return `<button class="gd-tile" data-gdtp="${esc(k)}"><b>${mk[k]?"🔖 ":""}${esc(t.en)}</b>${gdB(t.bn)}${nt[k]?`<div class="gd-nt">${esc(nt[k]).slice(0,240)}</div>`:""}</button>`}).join("")}
 /* ---------- বিষয়-শব্দের পপআপ ---------- */
-function gdTerm(k){const cid=gdSt().open,D=GD.cache[cid];if(!D||!D.terms[k])return;const d=D.terms[k],sv=(typeof GDSV!=="undefined"&&d[5])?GDSV[d[5]]:"";
+function gdTerm(k){const cid=gdSt().open,D=GD.cache[cid];if(!D||!D.terms[k])return;const d=D.terms[k],sv=d[6]?(String(d[6]).indexOf("data:image/")===0?`<img src="${esc(d[6])}" alt="${esc(d[0])}" style="width:100%;display:block">`:d[6]):((typeof GDSV!=="undefined"&&d[5])?GDSV[d[5]]:"");
  modal(`<h3>${esc(d[0])}</h3><div class="gd-bn" style="font-size:16px;display:block">${esc(d[1])}</div><p style="margin:10px 0 2px">${esc(d[2])}</p><span class="gd-bn" style="display:block">${esc(d[3])}</span>${sv?`<div class="gd-svg">${sv}</div>`:""}<div class="row" style="margin-top:12px"><button class="btn ghost" data-cmx="1">বন্ধ</button></div>`);gdWireModal()}
 /* ---------- নোট ---------- */
 function gdOpenNote(){const st=gdSt(),cid=st.open,D=GD.cache[cid],t=D&&D.tops[st.tp];if(!t)return;const nt=gdNotes();
