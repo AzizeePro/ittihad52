@@ -2067,9 +2067,11 @@ function sylRefsHTML(refs,st){
 }
 function vSyllabus(cid){
  const rows=sylRows(cid);
- if(!rows.length)return "";
+ const hasSk=typeof hasSankalan==="function"&&hasSankalan(cid);
+ if(!rows.length&&!hasSk)return "";
  const ov=rows.find(r=>r.kind==="overview"),units=rows.filter(r=>r.kind==="unit"),eras=rows.filter(r=>r.kind==="era"),books=rows.filter(r=>r.kind==="books"),refs=rows.filter(r=>r.kind==="ref");
  const tabs=[];
+ if(hasSk&&typeof skTabs==="function")skTabs(cid).forEach(x=>tabs.push(x));
  if(units.length)tabs.push(["units","📖 অধ্যায় ("+bn(units.length)+")"]);
  if(ov)tabs.push(["overview","📋 পরিচিতি ও নম্বর"]);
  if(eras.length)tabs.push(["era","👤 মনীষী ও কবি"]);
@@ -2079,17 +2081,19 @@ function vSyllabus(cid){
  const st=sylSt(cid);
  if(!tabs.some(t=>t[0]===st.tab))st.tab=tabs[0][0];
  let pane="";
- if(st.tab==="units")pane=sylUnitsHTML(cid,units,st);
+ if(st.tab.startsWith("sk_")&&typeof skPaneHTML==="function")pane=skPaneHTML(cid,st.tab,st);
+ else if(st.tab==="units")pane=sylUnitsHTML(cid,units,st);
  else if(st.tab==="overview")pane=sylOverviewHTML(ov);
  else if(st.tab==="era")pane=sylErasHTML(eras,st);
  else if(st.tab==="books")pane=sylBooksHTML(books,st);
  else if(st.tab==="ref")pane=sylRefsHTML(refs,st);
- return `<div class="sec"><h2>📚 কোর্স সিলেবাস ও পাঠ্যসূচি</h2><span class="pill ok en">OBE</span></div>
+ return `<div class="sec"><h2>📚 কোর্স সিলেবাস ও সংকলন</h2><span class="pill ok en">OBE</span></div>
  <div class="ptabs syl-tabs">${tabs.map(t=>`<button class="${st.tab===t[0]?"on":""}" data-syltab="${t[0]}">${t[1]}</button>`).join("")}</div>
  <div id="sylpane">${pane}</div>`;
 }
 function sylHandleClick(d){
  const cid=S.course;if(!cid)return false;
+ if(typeof skHandleClick==="function"&&skHandleClick(d))return true;
  const st=sylSt(cid);
  if(d.syltab){st.tab=d.syltab;st.flt="all";st.q="";keepScroll(render);if(typeof studySave==="function")studySave();return true}
  if(d.sylsec){st.sec=d.sylsec;keepScroll(render);if(typeof studySave==="function")studySave();return true}
@@ -2099,6 +2103,7 @@ function sylHandleClick(d){
  return false;
 }
 function sylWireSearch(){
+ if(typeof skWireInputs==="function")skWireInputs();
  const inp=document.getElementById("sylq");if(!inp)return;
  inp.oninput=()=>{
   const cid=S.course;if(!cid)return;
@@ -2113,6 +2118,414 @@ function sylWireSearch(){
   if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch(e){}}
   sylWireSearch();
  };
+}
+
+/* ================= ১২১৫ সংকলন: ১২১৭-এর ছাঁচে পাঠ, পরিভাষা, অনুশীলন ও শিকাগো রেফারেন্স ================= */
+function skKey(k){return "itsk:"+(typeof ME0!=="undefined"&&ME0&&ME0.roll||"u")+":"+k}
+function skLSGet(k,d){try{const v=localStorage.getItem(skKey(k));return v==null?d:JSON.parse(v)}catch(e){return d}}
+function skLSSet(k,v){try{localStorage.setItem(skKey(k),JSON.stringify(v))}catch(e){}}
+function skRows(cid){return (S.syllabi||[]).filter(r=>String(r.course)===String(cid)&&r.on!==false&&["topic","term","timeline","qa","book"].includes(r.kind))}
+function hasSankalan(cid){return skRows(cid).length>0}
+function skData(cid){
+ const rows=skRows(cid),o={topics:[],terms:[],timeline:[],qa:[],books:[],tmap:{},topMap:{}};
+ rows.forEach(r=>{
+  const arr=Array.isArray(r.data&&r.data.items)?r.data.items:[];
+  if(r.kind==="topic")arr.forEach(x=>{o.topics.push(x);o.topMap[x.id]=x});
+  else if(r.kind==="term")arr.forEach(x=>{o.terms.push(x);o.tmap[x.id]=x});
+  else if(r.kind==="timeline")arr.forEach(x=>o.timeline.push(x));
+  else if(r.kind==="qa")arr.forEach(x=>o.qa.push(x));
+  else if(r.kind==="book")arr.forEach(x=>o.books.push(x));
+ });
+ return o;
+}
+function skTabs(cid){
+ const D=skData(cid),t=[];
+ if(D.topics.length)t.push(["sk_topics","📖 পাঠ ("+bn(D.topics.length)+")"]);
+ if(D.terms.length)t.push(["sk_terms","📚 শব্দার্থ/পরিভাষা ("+bn(D.terms.length)+")"]);
+ if(D.terms.length)t.push(["sk_memo","🧠 সংজ্ঞা-মুখস্থ"]);
+ if(D.terms.length)t.push(["sk_flash","🃏 ফ্ল্যাশকার্ড"]);
+ if(D.terms.length||D.qa.length)t.push(["sk_practice","🎯 অনুশীলন"]);
+ if(D.qa.length)t.push(["sk_qa","❓ প্রশ্ন ("+bn(D.qa.length)+")"]);
+ if(D.timeline.length)t.push(["sk_timeline","🕰️ যুগ/সময়রেখা"]);
+ if(D.books.length)t.push(["sk_cite","🔖 রেফারেন্স-মেকার"]);
+ return t;
+}
+function skChkPill(c){
+ if(c==="fixed")return `<span class="pill ok">✓ সংশোধিত</span>`;
+ if(c==="extra")return `<span class="pill w">+ সম্পূরক</span>`;
+ if(c==="unverified")return `<span class="pill bad">⚠ যাচাইসাপেক্ষ</span>`;
+ return "";
+}
+function skAr(s){return S.harakat===false?strip(String(s||"")):String(s||"")}
+function skBi(ar,bnT){
+ const side=!!S.side;
+ if(side)return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start"><div class="ar" dir="rtl" style="font-size:var(--arsize,24px);line-height:1.75">${esc(skAr(ar))}</div><div class="small" style="line-height:1.7">${esc(bnT||"")}</div></div>`;
+ return `<div class="ar" dir="rtl" style="font-size:var(--arsize,24px);line-height:1.75">${esc(skAr(ar))}</div><div class="small" style="margin-top:4px;line-height:1.7">${esc(bnT||"")}</div>`;
+}
+function skOpenTermSheet(cid,tid){
+ const D=skData(cid),tm=D.tmap[tid];if(!tm)return;
+ const sh=$("#sheet"),sc=$("#scrim");if(!sh||!sc)return;
+ const defs=(tm.defs||[]).map(df=>`<div class="card" style="margin:8px 0;padding:10px">
+  <div class="row" style="justify-content:space-between;gap:6px;margin-bottom:4px"><span class="pill ${df.k==="lugha"?"w":"ok"}">${df.k==="lugha"?"আভিধানিক":"পারিভাষিক"}</span>${df.st==="needs-source"?`<span class="pill bad">সূত্র বাকি</span>`:""}</div>
+  <div class="ar" dir="rtl" style="font-size:21px;line-height:1.7">${esc(skAr(df.ar||""))}</div>
+  <div class="small" style="margin-top:4px">${esc(df.bn||"")}</div>
+  ${df.src?`<div class="small mute" style="margin-top:4px">📖 ${esc(df.src)}</div>`:""}
+ </div>`).join("");
+ sh.innerHTML=`<div class="sh-h"><div><b class="ar" style="font-size:26px">${esc(tm.ar)}</b><div class="small">${esc(tm.bn)}${tm.en?` · <span class="en">${esc(tm.en)}</span>`:""}</div></div><button class="ib sm" data-x="1" aria-label="বন্ধ">✕</button></div><div class="sh-b">${defs||`<div class="empty">সংজ্ঞা যোগ করা হয়নি</div>`}</div>`;
+ sh.classList.add("show");sc.classList.add("show");document.body.classList.add("shopen");
+}
+function skOpenWordSheet(ar,bnT){
+ const sh=$("#sheet"),sc=$("#scrim");if(!sh||!sc)return;
+ sh.innerHTML=`<div class="sh-h"><div><b class="ar" style="font-size:28px">${esc(ar)}</b><div class="small mute">শব্দার্থ</div></div><button class="ib sm" data-x="1" aria-label="বন্ধ">✕</button></div><div class="sh-b"><div class="card" style="padding:12px"><b>অর্থ:</b> ${esc(bnT)}</div></div>`;
+ sh.classList.add("show");sc.classList.add("show");document.body.classList.add("shopen");
+}
+function skTopicsHTML(cid,D,st){
+ const done=skLSGet("done:"+cid,{})||{},notes=skLSGet("notes:"+cid,{})||{};
+ const units=["all",...new Set(D.topics.map(t=>t.unit).filter(Boolean))];
+ const q=(st.q||"").trim().toLowerCase();
+ const shown=D.topics.filter(t=>{
+  if(st.sec&&st.sec!=="all"&&t.unit!==st.sec)return false;
+  if(!q)return true;
+  return sylMatch((t.title&&t.title.ar)+" "+(t.title&&t.title.bn)+" "+(t.team_bn||""),q);
+ });
+ const nDone=D.topics.filter(t=>done[t.id]).length,pct=D.topics.length?Math.round(nDone*100/D.topics.length):0;
+ const exOpen=st.skEx||{};
+ return `
+ <div class="card syl-prog">
+  <div class="row" style="justify-content:space-between;align-items:center;gap:8px">
+   <div><b>📖 সংকলন পাঠ-অগ্রগতি</b><div class="small mute">পড়া হয়েছে ${bn(nDone)}/${bn(D.topics.length)} টপিক</div></div>
+   <span class="pill ${pct===100?"ok":"w"} en">${bn(pct)}%</span>
+  </div>
+  <div class="prog" style="margin-top:8px"><i style="width:${pct}%"></i></div>
+  <input id="skq" value="${esc(st.q||"")}" placeholder="🔍 টপিক বা আরবি-বাংলা শব্দ খুঁজুন…" style="width:100%;margin-top:10px">
+  <div class="hs" style="margin-top:8px">${units.map(u=>`<button class="chip ${(st.sec||"all")===u?"on":""}" data-sylsec="${esc(u)}">${u==="all"?"সব ("+bn(D.topics.length)+")":esc(u)}</button>`).join("")}</div>
+ </div>
+ ${shown.map((t,idx)=>{
+  const isOpen=st.open[t.id]!==undefined?!!st.open[t.id]:(idx===0&&!q);
+  const isDone=!!done[t.id],myNote=notes[t.id]||"";
+  const bodyBlocks=(t.blocks||[]).filter(b=>b.k!=="note"),noteBlocks=(t.blocks||[]).filter(b=>b.k==="note");
+  const showNotes=!S.exBtn||!!exOpen[t.id];
+  return `<div class="card syl-unit ${isDone?"done":""}" id="sk-${esc(t.id)}">
+   <div class="syl-uh" data-sktop="${esc(t.id)}" role="button" tabindex="0">
+    <div class="syl-ubadge en">${esc(t.unit||"")}</div>
+    <div class="syl-ut">
+     <div class="ar" dir="rtl" style="font-size:20px;line-height:1.5">${esc(skAr(t.title&&t.title.ar||""))}</div>
+     <b>${esc(t.title&&t.title.bn||"")}</b>
+     <div class="row" style="gap:6px;margin-top:4px;flex-wrap:wrap">
+      <span class="pill" style="opacity:.78;font-size:11px">${esc(t.team_bn||("ফরিক "+t.team))}</span>
+      ${skChkPill(t.check)}
+      ${isDone?`<span class="pill ok">✓ পড়া হয়েছে</span>`:""}
+     </div>
+    </div>
+    <span class="syl-arr">${isOpen?"▾":"▸"}</span>
+   </div>
+   ${isOpen?`<div style="padding-top:10px;border-top:1px solid var(--bd);margin-top:10px">
+    ${bodyBlocks.map(b=>{
+     if(b.k==="p")return `<div style="margin:8px 0">${skBi(b.ar,b.bn)}</div>`;
+     if(b.k==="quote")return `<blockquote style="margin:8px 0;padding:8px 12px;border-right:3px solid var(--ac);background:var(--bg2);border-radius:8px">${skBi(b.ar,b.bn)}${b.src?`<div class="small mute" style="margin-top:4px">— ${esc(b.src)}</div>`:""}</blockquote>`;
+     if(b.k==="ul")return `<div style="margin:8px 0">${b.title&&(b.title.ar||b.title.bn)?`<div style="font-weight:600;margin-bottom:4px">${b.title.ar?`<span class="ar" style="font-size:19px">${esc(skAr(b.title.ar))}</span> · `:""}${esc(b.title.bn||"")}</div>`:""}<ul style="margin:4px 0 4px 18px;padding:0">${(b.items||[]).map(it=>`<li style="margin:6px 0">${skBi(it.ar,it.bn)}</li>`).join("")}</ul></div>`;
+     if(b.k==="tbl")return `<div style="overflow-x:auto;margin:8px 0"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>${(b.cols||[]).map(c=>`<th style="border:1px solid var(--bd);padding:6px;text-align:left;background:var(--bg2)">${c.ar?`<div class="ar" dir="rtl" style="font-size:16px">${esc(skAr(c.ar))}</div>`:""}${esc(c.bn||"")}</th>`).join("")}</tr></thead><tbody>${(b.rows||[]).map(r=>`<tr>${r.map(c=>`<td style="border:1px solid var(--bd);padding:6px;vertical-align:top">${c.ar?`<div class="ar" dir="rtl" style="font-size:17px;line-height:1.5">${esc(skAr(c.ar))}</div>`:""}<div>${esc(c.bn||"")}</div></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+     return "";
+    }).join("")}
+    ${noteBlocks.length&&S.exBtn?`<div style="margin-top:8px"><button class="exb ${showNotes?"on":""}" data-skex="${esc(t.id)}">💡 ${showNotes?"টীকা ও সংশোধন লুকান":"টীকা ও সংশোধন দেখুন ("+bn(noteBlocks.length)+")"}</button></div>`:""}
+    ${noteBlocks.length&&showNotes?noteBlocks.map(n=>`<div class="small" style="margin-top:6px;padding:8px 10px;border-radius:8px;background:var(--bg2);border-left:3px solid ${n.type==="fix"?"#2f7d4f":n.type==="warn"?"#b5651d":"var(--ac)"}"><b>${n.type==="fix"?"✓ সংশোধন":n.type==="warn"?"⚠ সতর্কতা":n.type==="extra"?"+ সম্পূরক":"ℹ টীকা"}:</b> ${esc(n.bn||"")}</div>`).join(""):""}
+    ${(t.words&&t.words.length)?`<div style="margin-top:10px"><div class="small mute" style="margin-bottom:4px">আরবি শব্দে ট্যাপ করুন (অর্থ দেখতে):</div><div class="hs">${t.words.map((w,wi)=>`<button class="chip" data-skw="${esc(t.id)}:${wi}"><span class="ar" style="font-size:17px">${esc(w.ar)}</span></button>`).join("")}</div></div>`:""}
+    ${(t.terms&&t.terms.length)?`<div style="margin-top:8px"><div class="small mute" style="margin-bottom:4px">সম্পর্কিত পরিভাষা:</div><div class="hs">${t.terms.filter(id=>D.tmap[id]).map(id=>`<button class="chip" data-skterm="${esc(id)}">📖 ${esc(D.tmap[id].bn)}</button>`).join("")}</div></div>`:""}
+    ${(t.see&&t.see.length)?`<div style="margin-top:8px"><div class="small mute" style="margin-bottom:4px">আরও দেখুন:</div><div class="hs">${t.see.filter(x=>D.topMap[x.to]).map(x=>`<button class="chip" data-skgo="${esc(x.to)}">→ ${esc(x.why||x.to)}</button>`).join("")}</div></div>`:""}
+    <div style="margin-top:10px"><textarea class="sk-note" data-sknote="${esc(t.id)}" rows="2" placeholder="📝 এই টপিকে আমার নোট (ফোনে সংরক্ষিত থাকবে)…" style="width:100%;font-size:13px">${esc(myNote)}</textarea></div>
+    <div class="row" style="margin-top:8px;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+     <span class="small mute">${(t.src||[]).map(esc).join(" · ")}</span>
+     <button class="btn sm ${isDone?"ghost":""}" data-skdone="${esc(t.id)}">${isDone?"✓ পড়া হয়েছে":"পড়া হয়েছে চিহ্ন দিন"}</button>
+    </div>
+   </div>`:""}
+  </div>`;
+ }).join("")||`<div class="card"><div class="empty">কোনো টপিক পাওয়া যায়নি</div></div>`}`;
+}
+function skTermsHTML(cid,D,st){
+ const q=(st.q||"").trim().toLowerCase();
+ const shown=D.terms.filter(tm=>!q||sylMatch(tm.ar+" "+tm.bn+" "+(tm.en||"")+" "+(tm.defs||[]).map(x=>x.ar+" "+x.bn).join(" "),q));
+ return `
+ <div class="card syl-bar">
+  <input id="skq" value="${esc(st.q||"")}" placeholder="🔍 পরিভাষা খুঁজুন (আরবি / বাংলা / English)…" style="width:100%">
+ </div>
+ ${shown.map(tm=>`<div class="card" style="margin-bottom:10px">
+  <div class="row" style="justify-content:space-between;align-items:start;gap:8px">
+   <div><b class="ar" dir="rtl" style="font-size:var(--arsize,24px)">${esc(skAr(tm.ar))}</b><div><b>${esc(tm.bn)}</b>${tm.en?` · <span class="small mute en">${esc(tm.en)}</span>`:""}</div></div>
+   <span class="pill ${(tm.defs||[]).length>=3?"ok":"w"}">${bn((tm.defs||[]).length)} সংজ্ঞা</span>
+  </div>
+  ${(tm.defs||[]).map(df=>`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--bd)">
+   <div class="row" style="gap:6px;margin-bottom:4px"><span class="pill ${df.k==="lugha"?"w":"ok"}" style="font-size:11px">${df.k==="lugha"?"আভিধানিক":"পারিভাষিক"}</span>${df.st==="needs-source"?`<span class="pill bad" style="font-size:11px">সূত্র বাকি</span>`:""}</div>
+   ${skBi(df.ar,df.bn)}
+   ${df.src?`<div class="small mute" style="margin-top:4px">📖 ${esc(df.src)}</div>`:""}
+  </div>`).join("")}
+ </div>`).join("")||`<div class="card"><div class="empty">কোনো পরিভাষা পাওয়া যায়নি</div></div>`}`;
+}
+function skMemoHTML(cid,D,st){
+ const idx=Math.max(0,Math.min(D.terms.length-1,st.memoI||0));
+ const lvl=st.memoL||2;
+ const rev=st.memoRev||{};
+ const tm=D.terms[idx];if(!tm)return `<div class="card"><div class="empty">পরিভাষা নেই</div></div>`;
+ const df=(tm.defs||[]).find(x=>x.k==="istilah")||(tm.defs||[])[0];
+ const words=String(df&&df.ar||"").split(/\s+/).filter(Boolean);
+ const mask=words.map((w,i)=>{
+  const hide=(lvl===4)||(lvl===3&&i%4!==0)||(lvl===2&&i%2===1)||(lvl===1&&i%3===2);
+  const open=!hide||!!rev[idx+":"+i];
+  return `<button class="chip ${open?"":"on"}" data-skmrev="${idx}:${i}" style="margin:2px"><span class="ar" style="font-size:20px">${open?esc(skAr(w)):"ـــــ"}</span></button>`;
+ }).join("");
+ return `<div class="card">
+  <div class="row" style="justify-content:space-between;align-items:center"><b>🧠 সংজ্ঞা-মুখস্থ (${bn(idx+1)}/${bn(D.terms.length)})</b><div class="row" style="gap:6px"><button class="btn sm ghost" data-skmnav="-1">‹ আগের</button><button class="btn sm ghost" data-skmnav="1">পরের ›</button></div></div>
+  <div style="margin:10px 0"><b class="ar" style="font-size:26px">${esc(tm.ar)}</b> · <b>${esc(tm.bn)}</b></div>
+  <div class="hs" style="margin-bottom:10px">${[[1,"২৫% লুকাও"],[2,"৫০% লুকাও"],[3,"৭৫% লুকাও"],[4,"সব লুকাও"]].map(x=>`<button class="chip ${lvl===x[0]?"on":""}" data-skmlvl="${x[0]}">${x[1]}</button>`).join("")}</div>
+  <div dir="rtl" style="line-height:2.2">${mask}</div>
+  <div class="small mute" style="margin-top:10px">${esc(df&&df.bn||"")}</div>
+  <div class="small mute" style="margin-top:6px">লুকানো শব্দে ট্যাপ করলে দেখাবে।</div>
+ </div>`;
+}
+function skFlashHTML(cid,D,st){
+ const known=skLSGet("fl:"+cid,{})||{};
+ const i=Math.max(0,Math.min(D.terms.length-1,st.flI||0));
+ const tm=D.terms[i];if(!tm)return `<div class="card"><div class="empty">কার্ড নেই</div></div>`;
+ const df=(tm.defs||[]).find(x=>x.k==="istilah")||(tm.defs||[])[0];
+ const nK=D.terms.filter(x=>known[x.id]).length;
+ return `<div class="card" style="text-align:center;padding:20px">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><span class="small mute">কার্ড ${bn(i+1)}/${bn(D.terms.length)}</span><span class="pill ok">জানা ${bn(nK)}/${bn(D.terms.length)}</span></div>
+  <div class="ar" style="font-size:32px;line-height:1.6">${esc(skAr(tm.ar))}</div>
+  ${st.flFlip?`<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--bd);text-align:left">
+   <b style="font-size:17px">${esc(tm.bn)}</b>${tm.en?` <span class="small mute en">(${esc(tm.en)})</span>`:""}
+   ${df?`<div class="ar" dir="rtl" style="font-size:20px;margin-top:8px">${esc(skAr(df.ar))}</div><div class="small" style="margin-top:4px">${esc(df.bn)}</div>`:""}
+  </div>`:`<p class="small mute" style="margin-top:12px">অর্থ ও সংজ্ঞা দেখতে নিচের বোতামে চাপুন</p>`}
+  <div class="row" style="justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap">
+   <button class="btn sm ghost" data-skfl="prev">‹ আগের</button>
+   <button class="btn sm" data-skfl="flip">${st.flFlip?"আবার ঢাকুন":"কার্ড উল্টান"}</button>
+   <button class="btn sm ${known[tm.id]?"ok":"ghost"}" data-skfl="know:${esc(tm.id)}">${known[tm.id]?"✓ জানি":"পারি ✓"}</button>
+   <button class="btn sm ghost" data-skfl="next">পরের ›</button>
+  </div>
+ </div>`;
+}
+function skNewQuiz(D){
+ const pool=D.terms.filter(t=>t.ar&&t.bn);
+ const shuf=a=>{const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}return r};
+ return shuf(pool).slice(0,10).map(tm=>{
+  const wrongs=shuf(pool.filter(x=>x.id!==tm.id)).slice(0,3);
+  const opts=shuf([tm,...wrongs]).map(x=>({t:x.bn,ok:x.id===tm.id}));
+  return {ar:tm.ar,bn:tm.bn,opts,pick:-1};
+ });
+}
+function skPracticeHTML(cid,D,st){
+ if(!st.qz||!st.qz.length)st.qz=skNewQuiz(D);
+ const qz=st.qz,i=st.qzI||0,q=qz[i];
+ if(!q)return `<div class="card"><div class="empty">প্রশ্ন তৈরির পর্যাপ্ত পরিভাষা নেই</div></div>`;
+ const doneN=qz.filter(x=>x.pick>=0).length,okN=qz.filter(x=>x.pick>=0&&x.opts[x.pick]&&x.opts[x.pick].ok).length;
+ if(st.qzFin){
+  return `<div class="card" style="text-align:center;padding:20px"><h3>🎯 অনুশীলন শেষ!</h3><div style="font-size:28px;font-weight:700;margin:10px 0">${bn(okN)} / ${bn(qz.length)}</div><button class="btn" data-skqz="new">নতুন ১০টি প্রশ্ন</button></div>`;
+ }
+ return `<div class="card">
+  <div class="row" style="justify-content:space-between;margin-bottom:8px"><b>🎯 পরিভাষা-কুইজ (${bn(i+1)}/${bn(qz.length)})</b><span class="pill ok">সঠিক ${bn(okN)}/${bn(doneN)}</span></div>
+  <div class="small mute">নিচের আরবি পরিভাষাটির সঠিক বাংলা অর্থ কোনটি?</div>
+  <div class="ar" style="font-size:30px;text-align:center;margin:14px 0">${esc(skAr(q.ar))}</div>
+  <div style="display:grid;gap:8px">${q.opts.map((o,oi)=>{
+   const cls=q.pick<0?"ghost":o.ok?"ok":q.pick===oi?"bad":"ghost";
+   return `<button class="btn ${cls}" style="text-align:left;justify-content:flex-start" data-skqz="pick:${oi}" ${q.pick>=0?"disabled":""}>${bn(oi+1)}. ${esc(o.t)}</button>`;
+  }).join("")}</div>
+  <div class="row" style="justify-content:space-between;margin-top:12px">
+   <button class="btn sm ghost" data-skqz="prev" ${i===0?"disabled":""}>‹ আগের</button>
+   ${i===qz.length-1?`<button class="btn sm" data-skqz="fin">ফলাফল দেখুন</button>`:`<button class="btn sm" data-skqz="next">পরের ›</button>`}
+  </div>
+ </div>`;
+}
+function skQaHTML(cid,D,st){
+ const flt=st.qaFlt||"all",open=st.qaOpen||{},ans=skLSGet("qa:"+cid,{})||{};
+ const shown=D.qa.filter(x=>flt==="all"||(flt==="fix"?x.kind==="fix":x.kind!=="fix"));
+ return `
+ <div class="card syl-bar">
+  <div class="hs">
+   <button class="chip ${flt==="all"?"on":""}" data-skqaf="all">সব (${bn(D.qa.length)})</button>
+   <button class="chip ${flt==="fix"?"on":""}" data-skqaf="fix">🔍 ভুল-ধরো (${bn(D.qa.filter(x=>x.kind==="fix").length)})</button>
+   <button class="chip ${flt==="q"?"on":""}" data-skqaf="q">❓ সাধারণ প্রশ্ন (${bn(D.qa.filter(x=>x.kind!=="fix").length)})</button>
+  </div>
+ </div>
+ ${shown.map((x,i)=>`<div class="card" style="margin-bottom:10px">
+  <div class="row" style="gap:6px;margin-bottom:6px;flex-wrap:wrap">
+   <span class="pill en">${esc(x.unit||"")}</span>
+   ${x.bloom?`<span class="pill en">${esc(x.bloom)}</span>`:""}
+   ${x.kind==="fix"?`<span class="pill bad">ভুল-ধরো</span>`:""}
+   ${x.team?`<span class="pill" style="opacity:.75;font-size:11px">ফরিক ${bn(x.team)}</span>`:""}
+  </div>
+  ${skBi(x.q&&x.q.ar,x.q&&x.q.bn)}
+  <textarea class="sk-ans" data-skans="${esc(x.id)}" rows="2" placeholder="✍️ নিজের উত্তর লিখুন (আরবি বা বাংলায়)…" style="width:100%;margin-top:8px;font-size:13px">${esc(ans[x.id]||"")}</textarea>
+  <div style="margin-top:8px"><button class="exb ${open[x.id]?"on":""}" data-skqao="${esc(x.id)}">💡 ${open[x.id]?"নমুনা উত্তর লুকান":"নমুনা উত্তর দেখুন"}</button></div>
+  ${open[x.id]?`<div style="margin-top:8px;padding:10px;background:var(--bg2);border-radius:8px">${skBi(x.a&&x.a.ar,x.a&&x.a.bn)}</div>`:""}
+ </div>`).join("")}`;
+}
+function skTimelineHTML(D){
+ return `<div class="card"><h3>🕰️ আরবি সাহিত্যের যুগ-সময়রেখা (সংশোধিত)</h3><div class="small mute" style="margin-bottom:10px">আন্দালুসি যুগ আব্বাসি ও পরের যুগের সমান্তরাল ধারা।</div>
+ ${D.timeline.map(e=>`<div style="padding:10px 0;border-top:1px solid var(--bd)">
+  <div class="row" style="justify-content:space-between;align-items:center;gap:8px">
+   <div><b class="ar" style="font-size:21px">${esc(skAr(e.ar))}</b> · <b>${esc(e.bn)}</b></div>
+   <span class="pill ${e.tag==="parallel"?"w":"ok"}">${esc(e.from||"")} – ${esc(e.to||"")}</span>
+  </div>
+  ${e.note?`<div class="small mute" style="margin-top:4px">${esc(e.note)}</div>`:""}
+ </div>`).join("")}</div>`;
+}
+function skChicagoFmt(c){
+ const num=s=>c.enNum?String(s||""):bn(String(s||""));
+ const au=(c.author||"").trim(),ti=(c.title||"").trim(),ci=(c.city||"").trim(),pu=(c.pub||"").trim(),yr=num((c.year||"").trim()),pg=num((c.page||"").trim());
+ const t=c.type||"book";
+ let fn="",bib="";
+ if(c.repeat){
+  fn=`${au}, ${ti}${pg?", "+pg:""}।`;
+  bib="(পুনরুদ্ধৃতি — গ্রন্থপঞ্জিতে একবারই থাকে)";
+ }else if(t==="book"){
+  const pubPart=[ci&&pu?ci+": "+pu:(ci||pu),yr].filter(Boolean).join(", ");
+  fn=`${au}, ${ti}${pubPart?" ("+pubPart+")":""}${pg?", "+pg:""}।`;
+  bib=`${au}। ${ti}। ${pubPart?pubPart+"।":""}`;
+ }else if(t==="journal"){
+  const j=(c.journal||"").trim(),vol=num((c.vol||"").trim()),no=num((c.no||"").trim());
+  fn=`${au}, “${ti},” ${j}${vol?" "+vol:""}${no?", নং "+no:""}${yr?" ("+yr+")":""}${pg?": "+pg:""}।`;
+  bib=`${au}। “${ti}।” ${j}${vol?" "+vol:""}${no?", নং "+no:""}${yr?" ("+yr+")":""}${pg?": "+pg:""}।`;
+ }else if(t==="chapter"){
+  const bk=(c.journal||"").trim(),ed=(c.ed||"").trim(),pubPart=[ci&&pu?ci+": "+pu:(ci||pu),yr].filter(Boolean).join(", ");
+  fn=`${au}, “${ti},” ${bk}${ed?", সম্পাদনা: "+ed:""}${pubPart?" ("+pubPart+")":""}${pg?", "+pg:""}।`;
+  bib=`${au}। “${ti}।” ${bk}।${ed?" সম্পাদনা: "+ed+(pg?", "+pg:"")+"।":""} ${pubPart?pubPart+"।":""}`;
+ }else if(t==="thesis"){
+  const deg=(c.ed||"পিএইচডি অভিসন্দর্ভ").trim(),uni=(c.pub||"").trim();
+  fn=`${au}, “${ti}” (${[deg,uni,yr].filter(Boolean).join(", ")})${pg?", "+pg:""}।`;
+  bib=`${au}। “${ti}।” ${[deg,uni,yr].filter(Boolean).join(", ")}।`;
+ }else{
+  const site=(c.pub||"").trim(),url=(c.url||"").trim(),dt=yr||("প্রবেশের তারিখ "+today());
+  fn=`${au}, “${ti},” ${site?site+", ":""}${dt}${url?", "+url:""}।`;
+  bib=`${au}। “${ti}।” ${site?site+"। ":""}${dt}। ${url}`;
+ }
+ return {fn:fn.replace(/\s+/g," ").trim(),bib:bib.replace(/\s+/g," ").trim()};
+}
+function skCiteHTML(cid,D,st){
+ if(!st.cite)st.cite={type:"book",author:"আবদুল হাই",title:"ধ্বনিবিজ্ঞান ও বাংলা ধ্বনিতত্ত্ব",city:"ঢাকা",pub:"মাওলা ব্রাদার্স",year:"২০১৫",page:"২৫",journal:"",vol:"",no:"",ed:"",url:"",repeat:false,enNum:false};
+ const c=st.cite,res=skChicagoFmt(c),saved=skLSGet("bib:"+cid,[])||[];
+ return `
+ <div class="card">
+  <h3>🔖 শিকাগো রেফারেন্স-মেকার (স্যারের ৭ নিয়ম)</h3>
+  <div class="hs" style="margin:8px 0">${[["book","বই"],["journal","জার্নাল"],["chapter","সম্পাদিত অধ্যায়"],["thesis","অভিসন্দর্ভ"],["web","ওয়েবসাইট"]].map(x=>`<button class="chip ${c.type===x[0]?"on":""}" data-skct="${x[0]}">${x[1]}</button>`).join("")}</div>
+  <div style="display:grid;gap:8px;margin-top:8px">
+   <input data-skci="author" value="${esc(c.author)}" placeholder="লেখক / প্রতিষ্ঠান (২ জন হলে «ও», ৩+ হলে et al.)">
+   <input data-skci="title" value="${esc(c.title)}" placeholder="${c.type==="book"?"বইয়ের নাম":"শিরোনাম"}">
+   ${c.type==="journal"||c.type==="chapter"?`<input data-skci="journal" value="${esc(c.journal)}" placeholder="${c.type==="journal"?"জার্নালের নাম":"সম্পাদিত গ্রন্থের নাম"}">`:""}
+   ${c.type==="journal"?`<div class="row" style="gap:8px"><input data-skci="vol" value="${esc(c.vol)}" placeholder="খণ্ড" style="flex:1"><input data-skci="no" value="${esc(c.no)}" placeholder="সংখ্যা" style="flex:1"></div>`:""}
+   ${c.type==="chapter"||c.type==="thesis"?`<input data-skci="ed" value="${esc(c.ed)}" placeholder="${c.type==="chapter"?"সম্পাদকের নাম":"গবেষণার ধরন (এমফিল / পিএইচডি অভিসন্দর্ভ)"}">`:""}
+   <div class="row" style="gap:8px">
+    ${c.type==="book"||c.type==="chapter"?`<input data-skci="city" value="${esc(c.city)}" placeholder="প্রকাশের স্থান" style="flex:1">`:""}
+    <input data-skci="pub" value="${esc(c.pub)}" placeholder="${c.type==="thesis"?"বিশ্ববিদ্যালয়ের নাম":c.type==="web"?"ওয়েবসাইটের নাম":"প্রকাশক"}" style="flex:1">
+   </div>
+   <div class="row" style="gap:8px">
+    <input data-skci="year" value="${esc(c.year)}" placeholder="${c.type==="web"?"তারিখ (ফাঁকা = আজ)":"সাল"}" style="flex:1">
+    ${c.type!=="web"?`<input data-skci="page" value="${esc(c.page)}" placeholder="পৃষ্ঠা নম্বর" style="flex:1">`:""}
+   </div>
+   ${c.type==="web"?`<input data-skci="url" value="${esc(c.url)}" placeholder="URL (যেমন https:\/\/example.com)">`:""}
+  </div>
+  <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+   <button class="chip ${c.repeat?"on":""}" data-skcf="repeat">পুনরুদ্ধৃতি (নিয়ম ৬)</button>
+   <button class="chip ${c.enNum?"on":""}" data-skcf="enNum">${c.enNum?"English অঙ্ক":"বাংলা অঙ্ক"}</button>
+  </div>
+  <div style="margin-top:12px;padding:10px;background:var(--bg2);border-radius:10px" class="uisel">
+   <div class="small mute">পাদটীকা (Footnote):</div>
+   <div id="skfn" style="margin:4px 0 8px;user-select:text">${esc(res.fn)}</div>
+   <div class="small mute">গ্রন্থপঞ্জি (Bibliography):</div>
+   <div id="skbib" style="margin:4px 0 8px;user-select:text">${esc(res.bib)}</div>
+   <div class="row" style="gap:6px;flex-wrap:wrap">
+    <button class="btn sm" data-skcp="fn">📋 পাদটীকা কপি</button>
+    <button class="btn sm ghost" data-skcp="bib">📋 গ্রন্থপঞ্জি কপি</button>
+    <button class="btn sm ghost" data-skcp="save">+ তালিকায় যোগ</button>
+   </div>
+  </div>
+ </div>
+ ${saved.length?`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>📑 আমার গ্রন্থপঞ্জি (${bn(saved.length)})</b><button class="btn sm ghost" data-skcp="clr">সব মুছুন</button></div>
+  <ol class="small uisel" style="margin:8px 0 0 18px;user-select:text">${saved.map(x=>`<li style="margin:4px 0">${esc(x)}</li>`).join("")}</ol></div>`:""}
+ <div class="card"><b>📚 সংকলনের বই থেকে এক ক্লিকে ভরুন (${bn(D.books.length)})</b>
+  <div style="margin-top:8px;display:grid;gap:6px">${D.books.map((b,bi)=>`<div class="row" style="justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--bd)">
+   <div><b>${esc(b.bn||b.ar)}</b><div class="small mute">${esc(b.author_bn||b.author_ar)}${b.year?" ("+esc(b.year)+")":""}</div></div>
+   <button class="btn sm ghost" data-skbk="${bi}">📋 ভরুন</button>
+  </div>`).join("")}</div>
+ </div>`;
+}
+function skPaneHTML(cid,tab,st){
+ const D=skData(cid);
+ if(tab==="sk_topics")return skTopicsHTML(cid,D,st);
+ if(tab==="sk_terms")return skTermsHTML(cid,D,st);
+ if(tab==="sk_memo")return skMemoHTML(cid,D,st);
+ if(tab==="sk_flash")return skFlashHTML(cid,D,st);
+ if(tab==="sk_practice")return skPracticeHTML(cid,D,st);
+ if(tab==="sk_qa")return skQaHTML(cid,D,st);
+ if(tab==="sk_timeline")return skTimelineHTML(D);
+ if(tab==="sk_cite")return skCiteHTML(cid,D,st);
+ return "";
+}
+function skHandleClick(d){
+ const cid=S.course;if(!cid||!hasSankalan(cid))return false;
+ const st=sylSt(cid),D=skData(cid);
+ if(d.sktop){const id=d.sktop;st.open[id]=!(st.open[id]!==undefined?!!st.open[id]:(D.topics[0]&&D.topics[0].id===id));keepScroll(render);return true}
+ if(d.skex){st.skEx=st.skEx||{};st.skEx[d.skex]=!st.skEx[d.skex];keepScroll(render);return true}
+ if(d.skdone){const m=skLSGet("done:"+cid,{})||{};if(m[d.skdone])delete m[d.skdone];else m[d.skdone]=1;skLSSet("done:"+cid,m);keepScroll(render);toast(m[d.skdone]?"✓ পড়া হয়েছে চিহ্নিত হলো":"চিহ্ন সরানো হলো");return true}
+ if(d.skw){const[tid,wi]=d.skw.split(":");const tp=D.topMap[tid],w=tp&&tp.words&&tp.words[+wi];if(w)skOpenWordSheet(w.ar,w.bn);return true}
+ if(d.skterm){skOpenTermSheet(cid,d.skterm);return true}
+ if(d.skgo){st.tab="sk_topics";st.sec="all";st.q="";st.open[d.skgo]=true;render();setTimeout(()=>{const el=document.getElementById("sk-"+d.skgo);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},60);return true}
+ if(d.skmnav){st.memoI=Math.max(0,Math.min(D.terms.length-1,(st.memoI||0)+ +d.skmnav));st.memoRev={};keepScroll(render);return true}
+ if(d.skmlvl){st.memoL=+d.skmlvl;st.memoRev={};keepScroll(render);return true}
+ if(d.skmrev){st.memoRev=st.memoRev||{};st.memoRev[d.skmrev]=!st.memoRev[d.skmrev];keepScroll(render);return true}
+ if(d.skfl){
+  if(d.skfl==="flip"){st.flFlip=!st.flFlip}
+  else if(d.skfl==="prev"){st.flI=Math.max(0,(st.flI||0)-1);st.flFlip=false}
+  else if(d.skfl==="next"){st.flI=Math.min(D.terms.length-1,(st.flI||0)+1);st.flFlip=false}
+  else if(d.skfl.startsWith("know:")){const id=d.skfl.slice(5),m=skLSGet("fl:"+cid,{})||{};if(m[id])delete m[id];else m[id]=1;skLSSet("fl:"+cid,m)}
+  keepScroll(render);return true;
+ }
+ if(d.skqz){
+  if(d.skqz==="new"){st.qz=skNewQuiz(D);st.qzI=0;st.qzFin=false}
+  else if(d.skqz==="prev"){st.qzI=Math.max(0,(st.qzI||0)-1)}
+  else if(d.skqz==="next"){st.qzI=Math.min((st.qz||[]).length-1,(st.qzI||0)+1)}
+  else if(d.skqz==="fin"){st.qzFin=true}
+  else if(d.skqz.startsWith("pick:")&&st.qz&&st.qz[st.qzI||0]){st.qz[st.qzI||0].pick=+d.skqz.slice(5)}
+  keepScroll(render);return true;
+ }
+ if(d.skqaf){st.qaFlt=d.skqaf;keepScroll(render);return true}
+ if(d.skqao){st.qaOpen=st.qaOpen||{};st.qaOpen[d.skqao]=!st.qaOpen[d.skqao];keepScroll(render);return true}
+ if(d.skct){st.cite=st.cite||{};st.cite.type=d.skct;keepScroll(render);return true}
+ if(d.skcf){st.cite=st.cite||{};st.cite[d.skcf]=!st.cite[d.skcf];keepScroll(render);return true}
+ if(d.skbk){
+  const b=D.books[+d.skbk];
+  if(b){st.cite=Object.assign(st.cite||{},{type:"book",author:b.author_bn||b.author_ar||"",title:b.bn||b.ar||"",city:b.city||"",pub:b.publisher||"",year:b.year||"",page:"",repeat:false});keepScroll(render);toast("বইয়ের তথ্য ভরা হয়েছে — পৃষ্ঠা নম্বর বসান")}
+  return true;
+ }
+ if(d.skcp){
+  const res=skChicagoFmt(st.cite||{});
+  if(d.skcp==="fn"||d.skcp==="bib"){const txt=d.skcp==="fn"?res.fn:res.bib;if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast("✓ কপি হয়েছে")).catch(()=>toast("উপরের বাক্স থেকে কপি করুন"));else toast("উপরের বাক্স থেকে কপি করুন")}
+  else if(d.skcp==="save"){const arr=skLSGet("bib:"+cid,[])||[];if(res.bib&&!arr.includes(res.bib)){arr.push(res.bib);arr.sort((a,b)=>a.localeCompare(b,"bn"));skLSSet("bib:"+cid,arr);keepScroll(render);toast("✓ তালিকায় যোগ হয়েছে")}}
+  else if(d.skcp==="clr"){skLSSet("bib:"+cid,[]);keepScroll(render);toast("তালিকা খালি করা হয়েছে")}
+  return true;
+ }
+ return false;
+}
+function skWireInputs(){
+ const cid=S.course;if(!cid||!hasSankalan(cid))return;
+ const st=sylSt(cid);
+ const inp=document.getElementById("skq");
+ if(inp){
+  inp.oninput=()=>{
+   st.q=inp.value;const pos=inp.selectionStart,pane=document.getElementById("sylpane");
+   if(pane){pane.innerHTML=skPaneHTML(cid,st.tab,st);const ni=document.getElementById("skq");if(ni){ni.focus();try{ni.setSelectionRange(pos,pos)}catch(e){}}skWireInputs();}
+  };
+ }
+ document.querySelectorAll("[data-sknote]").forEach(el=>{
+  el.oninput=()=>{const m=skLSGet("notes:"+cid,{})||{};m[el.dataset.sknote]=el.value;skLSSet("notes:"+cid,m)};
+ });
+ document.querySelectorAll("[data-skans]").forEach(el=>{
+  el.oninput=()=>{const m=skLSGet("qa:"+cid,{})||{};m[el.dataset.skans]=el.value;skLSSet("qa:"+cid,m)};
+ });
+ document.querySelectorAll("[data-skci]").forEach(el=>{
+  el.oninput=()=>{
+   st.cite=st.cite||{};st.cite[el.dataset.skci]=el.value;
+   const res=skChicagoFmt(st.cite),f=document.getElementById("skfn"),b=document.getElementById("skbib");
+   if(f)f.textContent=res.fn;if(b)b.textContent=res.bib;
+  };
+ });
 }
 
 /* ================= 💻 গাইডের ছবি-বিকল্প (SVG) — ছবির ফাইল না থাকলে শব্দ-পপআপে এগুলো দেখায় =================
@@ -2735,7 +3148,7 @@ function endCard(){if(!B.length)return"";const m=(TMETA&&TMETA.meta)||{},last=B[
  return lock+`<div class="card" style="text-align:center"><b style="font-family:var(--hd)">পরের অংশ: বাইত ${bn(last+1)} থেকে</b><div class="small mute">শীঘ্রই আসছে</div>${note}</div>`}
 
 /* ===== পড়ার ভাসমান বোতাম (✦): যেকোনো জায়গা থেকে হরকত, অর্থ, ফন্ট, আকার, অনুশীলন, বাইতে যাওয়া ===== */
-function fabSync(){const want=S.view==="course"&&S.poem&&!window.IT_OFFLINE_LOCK;let f=document.getElementById("rfab");document.body.classList.toggle("inpoem",!!want);if(typeof qbSync==="function")qbSync();
+function fabSync(){const isSk=!S.poem&&typeof hasSankalan==="function"&&hasSankalan(S.course);const want=S.view==="course"&&(S.poem||isSk)&&!window.IT_OFFLINE_LOCK;let f=document.getElementById("rfab");document.body.classList.toggle("inpoem",!!(S.view==="course"&&S.poem&&!window.IT_OFFLINE_LOCK));if(typeof qbSync==="function")qbSync();
  if(!want){if(f)f.remove();const p=document.getElementById("rpanel");if(p)p.remove();ppUpd();return}
  if(!f){f=document.createElement("button");f.id="rfab";f.setAttribute("aria-label","পড়ার নিয়ন্ত্রণ");f.innerHTML='<span>⚙︎</span>';f.onclick=()=>rpanel(!document.getElementById("rpanel"));document.body.appendChild(f)}
  const p=document.getElementById("rpanel");if(p)rpanel(true);requestAnimationFrame(ppUpd)}
@@ -2746,12 +3159,20 @@ function rpanel(open){let p=document.getElementById("rpanel");const f=document.g
  const vis=PT.filter(t=>acc(t[0])!=="off"&&!(t[0]==="variants"&&!VAR.length&&!ALT.length));
  const F=[["Amiri","Amiri"],["Noto Naskh Arabic","Naskh"],["Scheherazade New","Scheherazade"],["KFGQPC Uthman Taha Naskh","Uthman Taha"]];
  const tg=(k,l,ic)=>`<button class="rp-t ${S[k]?"on":""}" data-rp="sw:${k}"><span>${ic}</span>${l}</button>`;
- p.innerHTML=`<div class="rp-h"><b>পড়ার নিয়ন্ত্রণ</b><button class="ib sm" data-rp="x" aria-label="বন্ধ">✕</button></div>
- <div class="rp-g">${tg("harakat",S.harakat?"হরকত আছে":"হরকত লুকানো","ـَ")}${tg("gloss","শব্দের নিচে অর্থ","🔤")}${tg("blur","লুকিয়ে যাচাই","🙈")}${tg("side","পাশাপাশি মিসরা","⇆")}${tg("exBtn","বাইতের নিচে ব্যাখ্যার বোতাম","💡")}${tg("fsb","ডানে দ্রুত-স্ক্রল হাতল","⇅")}</div>
- <div class="rp-l">আরবির আকার</div><div class="row rp-sz"><button class="btn sm ghost" data-rp="sz:-2">A−</button><span class="ar" style="font-size:${S.size}px;line-height:1.2">قِفَا</span><button class="btn sm ghost" data-rp="sz:2">A+</button></div>
- <div class="rp-l">আরবি ফন্ট</div><div class="row">${F.map(x=>`<button class="chip ${S.font===x[0]?"on":""}" data-rp="fn:${x[0]}"><span style="font-family:'${x[0]}';font-size:17px">قَصِيدَة</span> ${x[1]}</button>`).join("")}</div>
- <div class="rp-l">যেখানে যাবেন</div><div class="rp-tabs">${vis.map(t=>`<button class="${S.tab===t[0]?"on":""}" data-rp="tab:${t[0]}">${t[1]}</button>`).join("")}</div>
- <div class="row" style="margin-top:10px;gap:6px"><input id="rpjb" type="number" inputmode="numeric" min="1" max="${B.length?B[B.length-1].n:1}" placeholder="বাইত নম্বর" style="width:120px"><button class="btn sm" data-rp="jb">বাইতে যাও</button><button class="btn sm ghost" data-rp="top" aria-label="একদম উপরে">⬆</button><button class="btn sm ghost" data-rp="end" aria-label="একদম শেষে">⬇</button><span style="flex:1"></span><button class="btn sm ghost" data-rp="set">আরও সেটিং</button></div>${qbEditHTML()}`;
+ if(!S.poem){
+  p.innerHTML=`<div class="rp-h"><b>পড়ার নিয়ন্ত্রণ</b><button class="ib sm" data-rp="x" aria-label="বন্ধ">✕</button></div>
+  <div class="rp-g">${tg("harakat",S.harakat?"হরকত আছে":"হরকত লুকানো","ـَ")}${tg("side","পাশাপাশি আরবি-বাংলা","⇆")}${tg("exBtn","টীকা/ব্যাখ্যার বোতাম","💡")}</div>
+  <div class="rp-l">আরবির আকার</div><div class="row rp-sz"><button class="btn sm ghost" data-rp="sz:-2">A−</button><span class="ar" style="font-size:${S.size}px;line-height:1.2">الأدب</span><button class="btn sm ghost" data-rp="sz:2">A+</button></div>
+  <div class="rp-l">আরবি ফন্ট</div><div class="row">${F.map(x=>`<button class="chip ${S.font===x[0]?"on":""}" data-rp="fn:${x[0]}"><span style="font-family:'${x[0]}';font-size:17px">العربية</span> ${x[1]}</button>`).join("")}</div>
+  <div class="row" style="margin-top:10px;gap:6px"><button class="btn sm ghost" data-rp="top" aria-label="একদম উপরে">⬆</button><span style="flex:1"></span><button class="btn sm ghost" data-rp="set">থিম ও আরও সেটিং</button></div>`;
+ }else{
+  p.innerHTML=`<div class="rp-h"><b>পড়ার নিয়ন্ত্রণ</b><button class="ib sm" data-rp="x" aria-label="বন্ধ">✕</button></div>
+  <div class="rp-g">${tg("harakat",S.harakat?"হরকত আছে":"হরকত লুকানো","ـَ")}${tg("gloss","শব্দের নিচে অর্থ","🔤")}${tg("blur","লুকিয়ে যাচাই","🙈")}${tg("side","পাশাপাশি মিসরা","⇆")}${tg("exBtn","বাইতের নিচে ব্যাখ্যার বোতাম","💡")}${tg("fsb","ডানে দ্রুত-স্ক্রল হাতল","⇅")}</div>
+  <div class="rp-l">আরবির আকার</div><div class="row rp-sz"><button class="btn sm ghost" data-rp="sz:-2">A−</button><span class="ar" style="font-size:${S.size}px;line-height:1.2">قِفَا</span><button class="btn sm ghost" data-rp="sz:2">A+</button></div>
+  <div class="rp-l">আরবি ফন্ট</div><div class="row">${F.map(x=>`<button class="chip ${S.font===x[0]?"on":""}" data-rp="fn:${x[0]}"><span style="font-family:'${x[0]}';font-size:17px">قَصِيدَة</span> ${x[1]}</button>`).join("")}</div>
+  <div class="rp-l">যেখানে যাবেন</div><div class="rp-tabs">${vis.map(t=>`<button class="${S.tab===t[0]?"on":""}" data-rp="tab:${t[0]}">${t[1]}</button>`).join("")}</div>
+  <div class="row" style="margin-top:10px;gap:6px"><input id="rpjb" type="number" inputmode="numeric" min="1" max="${B.length?B[B.length-1].n:1}" placeholder="বাইত নম্বর" style="width:120px"><button class="btn sm" data-rp="jb">বাইতে যাও</button><button class="btn sm ghost" data-rp="top" aria-label="একদম উপরে">⬆</button><button class="btn sm ghost" data-rp="end" aria-label="একদম শেষে">⬇</button><span style="flex:1"></span><button class="btn sm ghost" data-rp="set">আরও সেটিং</button></div>${qbEditHTML()}`;
+ }
  p.onclick=e=>{const b=e.target.closest("[data-rp]");if(!b)return;const[a,v]=b.dataset.rp.split(/:(.*)/);
   if(a==="x")return rpanel(false);
   if(/^qb/.test(a))return qbEdit(a,v);
