@@ -2162,73 +2162,99 @@ function gdChapters(cid){
  return all.filter(r=>!(r.data||{}).soon||!real.has(+(r.data||{}).n)).sort((a,b)=>(+a.order||0)-(+b.order||0))}
 function gdTopics(cid,chId){return gdAll(cid).filter(r=>r.kind==="gtp"&&r.sec===chId).sort((a,b)=>(+a.order||0)-(+b.order||0))}
 function hasGuide(cid){return gdChapters(cid).length>0}
-/* ---------- পুরো ডেটা (খুললে সার্ভার থেকে; IndexedDB + PWA খোলসে এনক্রিপ্ট করা অফলাইন কপি — নেট ছাড়াও চলে) ---------- */
+/* ---------- পুরো ডেটা (সার্ভার থেকে হ্যাশ-চেকসহ; IndexedDB + PWA খোলস দুই জায়গাতেই ১০০% AES-GCM এনক্রিপ্টেড) ---------- */
 const GD_DB="itgd_db",GD_ST="g";
-function gdIdbOp(dbName,stName,mode,fn){return new Promise(res=>{try{const r=indexedDB.open(dbName,1);
- r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(stName))r.result.createObjectStore(stName,{keyPath:"k"})};
- r.onsuccess=()=>{try{const tx=r.result.transaction(stName,mode),st=tx.objectStore(stName),q=fn(st);
-  tx.oncomplete=()=>res(q&&"result" in q?q.result:true);tx.onerror=()=>res(null)}catch(e){res(null)}};
- r.onerror=()=>res(null)}catch(e){res(null)}})}
-function gdOffMeta(cid){const m=gdLS.get("off:"+cid,null);return (m&&m.at)?m:null}
-function gdIsSaved(cid){if(window.IT_OFFLINE)return !!(GD.cache[cid]&&!offLock());const m=gdOffMeta(cid);return !!(m&&(!m.exp||Date.now()<m.exp))}
-async function gdIdbPut(cid,rows){const k=(ME0&&ME0.roll||"u")+"|"+cid;await gdIdbOp(GD_DB,GD_ST,"readwrite",s=>s.put({k,rows,at:Date.now()}))}
-async function gdIdbGet(cid){const k=(ME0&&ME0.roll||"u")+"|"+cid;const v=await gdIdbOp(GD_DB,GD_ST,"readonly",s=>s.get(k));return v&&Array.isArray(v.rows)?v.rows:null}
-async function gdIdbDel(cid){const k=(ME0&&ME0.roll||"u")+"|"+cid;await gdIdbOp(GD_DB,GD_ST,"readwrite",s=>s.delete(k))}
-async function gdShellLoad(cid){try{const roll=String(ME0&&ME0.roll||"");if(!roll)return null;
- const rec=await gdIdbOp("itpdf","f","readonly",s=>s.get(roll+"|gd|"+cid));
- if(!rec||!rec.ct||!rec.key||!rec.iv)return null;
+function gdIdbOp(dbName,stName,mode,fn){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+ const tm=setTimeout(()=>fin(null),2000);
+ try{if(typeof indexedDB==="undefined"){clearTimeout(tm);return fin(null)}
+  const r=indexedDB.open(dbName,1);
+  r.onblocked=()=>{clearTimeout(tm);fin(null)};
+  r.onupgradeneeded=()=>{try{if(!r.result.objectStoreNames.contains(stName))r.result.createObjectStore(stName,{keyPath:"k"})}catch(e){}};
+  r.onsuccess=()=>{const db=r.result;try{if(!db.objectStoreNames.contains(stName)){db.close();clearTimeout(tm);return fin(null)}
+   const tx=db.transaction(stName,mode),st=tx.objectStore(stName),q=fn(st);
+   tx.oncomplete=()=>{try{db.close()}catch(e){}clearTimeout(tm);fin(q&&"result" in q?q.result:true)};
+   tx.onerror=()=>{try{db.close()}catch(e){}clearTimeout(tm);fin(null)};
+   tx.onabort=()=>{try{db.close()}catch(e){}clearTimeout(tm);fin(null)}}catch(e){try{db.close()}catch(x){}clearTimeout(tm);fin(null)}};
+  r.onerror=()=>{clearTimeout(tm);fin(null)}}catch(e){clearTimeout(tm);fin(null)}})}
+async function gdEnc(obj){
+ const js=JSON.stringify(obj),key=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const k=await crypto.subtle.importKey("raw",key,"AES-GCM",false,["encrypt"]);
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(js)));
+ return {key:u8b64(key),iv:u8b64(iv),ct:u8b64(ct),size:js.length}}
+async function gdDec(rec){try{if(!rec||!rec.ct||!rec.key||!rec.iv)return null;
  if(rec.exp&&Date.now()>+rec.exp)return null;
  const k=await crypto.subtle.importKey("raw",b64u8(rec.key),"AES-GCM",false,["decrypt"]);
  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64u8(rec.iv)},k,b64u8(rec.ct));
- const obj=JSON.parse(new TextDecoder().decode(pt));return obj&&Array.isArray(obj.rows)?obj.rows:null}catch(e){return null}}
-async function gdShellSync(cid,rows){try{if(window.IT_OFFLINE||!TOPO||!ME0||!ME0.roll||window.top===window)return;
- const js=JSON.stringify({rows,at:Date.now()}),exp=Date.now()+(+S.offDays||7)*864e5;
- const key=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
- const k=await crypto.subtle.importKey("raw",key,"AES-GCM",false,["encrypt"]);
- const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(js)));
- window.top.postMessage({type:"it-gdput",roll:String(ME0.roll),cid:String(cid),exp,key:u8b64(key),iv:u8b64(iv),ct:u8b64(ct),at:Date.now(),size:js.length},TOPO)}catch(e){}}
+ return JSON.parse(new TextDecoder().decode(pt))}catch(e){return null}}
+function gdOffMeta(cid){const m=gdLS.get("off:"+cid,null);return (m&&m.at)?m:null}
+function gdIsSaved(cid){if(window.IT_OFFLINE)return !!(GD.cache[cid]&&!(typeof offLock==="function"&&offLock()));const m=gdOffMeta(cid);return !!(m&&(!m.exp||Date.now()<m.exp))}
+async function gdIdbPut(cid,rows,h){try{
+ const k=(ME0&&ME0.roll||"u")+"|"+cid,exp=Date.now()+(+S.offDays||7)*864e5;
+ const enc=await gdEnc({rows,h:h||"",at:Date.now()});
+ await gdIdbOp(GD_DB,GD_ST,"readwrite",s=>s.put({k,key:enc.key,iv:enc.iv,ct:enc.ct,at:Date.now(),exp,h:h||""}));
+ try{localStorage.removeItem(gdKey("cache:"+cid))}catch(e){}}catch(e){}}
+async function gdIdbGet(cid){try{
+ const k=(ME0&&ME0.roll||"u")+"|"+cid;
+ const rec=await gdIdbOp(GD_DB,GD_ST,"readonly",s=>s.get(k));
+ const obj=await gdDec(rec);
+ return obj&&Array.isArray(obj.rows)?{rows:obj.rows,h:obj.h||(rec&&rec.h)||""}:null}catch(e){return null}}
+async function gdIdbDel(cid){const k=(ME0&&ME0.roll||"u")+"|"+cid;await gdIdbOp(GD_DB,GD_ST,"readwrite",s=>s.delete(k))}
+async function gdShellLoad(cid){try{const roll=String(ME0&&ME0.roll||"");if(!roll)return null;
+ const rec=await gdIdbOp("itpdf","f","readonly",s=>s.get(roll+"|gd|"+cid));
+ const obj=await gdDec(rec);return obj&&Array.isArray(obj.rows)?{rows:obj.rows,h:obj.h||""}:null}catch(e){return null}}
+async function gdShellSync(cid,rows,h){try{if(window.IT_OFFLINE||!TOPO||!ME0||!ME0.roll||window.top===window)return;
+ const exp=Date.now()+(+S.offDays||7)*864e5;
+ const enc=await gdEnc({rows,h:h||"",at:Date.now()});
+ window.top.postMessage({type:"it-gdput",roll:String(ME0.roll),cid:String(cid),exp,key:enc.key,iv:enc.iv,ct:enc.ct,at:Date.now(),size:enc.size},TOPO)}catch(e){}}
 function gdOffClearLocal(){try{indexedDB.deleteDatabase(GD_DB)}catch(e){}}
 async function gdOffInit(){
  if(!window.IT_OFFLINE||(typeof offLock==="function"&&offLock()))return;
  const cids=[...new Set((S.syllabi||[]).filter(r=>r.kind==="gch").map(r=>String(r.course)))];
  for(const cid of cids){
-  let rows=await gdShellLoad(cid);
-  if(!rows)rows=await gdIdbGet(cid);
-  if(rows){GD.cache[cid]=gdBuild(rows);GD.raw=GD.raw||{};GD.raw[cid]=rows}}}
+  let got=await gdShellLoad(cid);
+  if(!got)got=await gdIdbGet(cid);
+  if(got){GD.cache[cid]=gdBuild(got.rows);GD.raw=GD.raw||{};GD.raw[cid]=got.rows;GD.h=GD.h||{};GD.h[cid]=got.h||""}}}
 function gdBuild(rows){const o={tops:{},terms:{},vis:{},gloss:{}};
  (rows||[]).forEach(r=>{const d=r.data||{};if(r.kind==="gtp")o.tops[r.id]=Object.assign({},d,{en:r.title});
   else if(r.kind==="gtm"){if(d.terms)Object.assign(o.terms,d.terms);if(d.vis)Object.assign(o.vis,d.vis)}
   else if(r.kind==="ggl")Object.assign(o.gloss,d.gloss||{})});return o}
-async function gdLoad(cid,force){
+async function gdFetchNet(cid,h){
+ const p=call("guideGet",{course:cid,h:h||""},true);
+ return typeof withTimeout==="function"?await withTimeout(p,25000):await p}
+async function gdLoad(cid,force){try{
+ GD.raw=GD.raw||{};GD.h=GD.h||{};
  if(!force&&GD.cache[cid])return true;
  if(window.IT_OFFLINE){
   if(typeof offLock==="function"&&offLock()){GD.offErr=offLock();return false}
-  let rows=await gdShellLoad(cid);
-  if(!rows)rows=await gdIdbGet(cid);
-  if(!rows){const c=gdLS.get("cache:"+cid,null);if(c&&Array.isArray(c.rows))rows=c.rows}
-  if(rows){GD.cache[cid]=gdBuild(rows);GD.raw=GD.raw||{};GD.raw[cid]=rows;GD.offErr="";return true}
+  let got=await gdShellLoad(cid);
+  if(!got)got=await gdIdbGet(cid);
+  if(got){GD.cache[cid]=gdBuild(got.rows);GD.raw[cid]=got.rows;GD.h[cid]=got.h||"";GD.offErr="";return true}
   GD.offErr="notsaved";return false}
  if(!force){
   const loc=await gdIdbGet(cid);
-  if(loc){GD.cache[cid]=gdBuild(loc);GD.raw=GD.raw||{};GD.raw[cid]=loc;
+  if(loc){GD.cache[cid]=gdBuild(loc.rows);GD.raw[cid]=loc.rows;GD.h[cid]=loc.h||"";
    if(gdSt().open===cid&&S.view==="course")render();
-   call("guideGet",{course:cid},true).then(r=>{if(r&&r.ok&&Array.isArray(r.rows)){GD.cache[cid]=gdBuild(r.rows);GD.raw[cid]=r.rows;gdIdbPut(cid,r.rows);if(gdIsSaved(cid))gdShellSync(cid,r.rows);if(gdSt().open===cid&&S.view==="course")keepScroll(render)}}).catch(()=>{});
+   gdFetchNet(cid,loc.h).then(r=>{
+    if(r&&r.ok&&!r.same&&Array.isArray(r.rows)){GD.cache[cid]=gdBuild(r.rows);GD.raw[cid]=r.rows;GD.h[cid]=r.h||"";gdIdbPut(cid,r.rows,r.h);if(gdIsSaved(cid))gdShellSync(cid,r.rows,r.h);if(gdSt().open===cid&&S.view==="course")keepScroll(render)}
+   }).catch(()=>{});
    return true}}
- const r=await call("guideGet",{course:cid},true);
- if(r&&r.ok&&Array.isArray(r.rows)){GD.cache[cid]=gdBuild(r.rows);GD.raw=GD.raw||{};GD.raw[cid]=r.rows;gdIdbPut(cid,r.rows);if(gdIsSaved(cid))gdShellSync(cid,r.rows);return true}
+ const r=await gdFetchNet(cid,force?"":GD.h[cid]);
+ if(r&&r.ok&&r.same&&GD.raw[cid])return true;
+ if(r&&r.ok&&Array.isArray(r.rows)){GD.cache[cid]=gdBuild(r.rows);GD.raw[cid]=r.rows;GD.h[cid]=r.h||"";gdIdbPut(cid,r.rows,r.h);if(gdIsSaved(cid))gdShellSync(cid,r.rows,r.h);return true}
  const fb=await gdIdbGet(cid);
- if(fb){GD.cache[cid]=gdBuild(fb);GD.raw=GD.raw||{};GD.raw[cid]=fb;return true}
- return !!GD.cache[cid]}
+ if(fb){GD.cache[cid]=gdBuild(fb.rows);GD.raw[cid]=fb.rows;GD.h[cid]=fb.h||"";return true}
+ return !!GD.cache[cid]}catch(e){return !!GD.cache[cid]}}
 function gdEnsure(cid){
  if(GD.cache[cid]||GD.pend[cid])return;
- GD.pend[cid]=1;gdLoad(cid).then(ok=>{GD.pend[cid]=0;if(!ok)GD.fail=cid;if(gdSt().open===cid&&S.view==="course")render()})}
+ GD.pend[cid]=1;GD.fail=null;
+ gdLoad(cid).then(ok=>{GD.pend[cid]=0;if(!ok)GD.fail=cid;if(gdSt().open===cid&&S.view==="course")render()}).catch(()=>{GD.pend[cid]=0;GD.fail=cid;if(gdSt().open===cid&&S.view==="course")render()})}
 async function gdOpenOffline(cid){
  const a=typeof acc==="function"?acc("offline"):"ok";
  if(a==="lock"){modal(lockBox()+`<div class="row" style="justify-content:center"><button class="btn ghost" data-cmx="1">বন্ধ</button></div>`);gdWireModal();return}
  const m=gdOffMeta(cid);
  if(gdIsSaved(cid)&&m){
   const expStr=new Date(m.exp||offUntil()||Date.now()).toLocaleDateString(LOC(),{day:"numeric",month:"long"});
-  modal(`<h3>✅ গাইড অফলাইনে রাখা আছে</h3><p class="hint">ইন্টারনেট ছাড়াও সব অধ্যায়, ছবি, ফ্ল্যাশকার্ড ও কুইজ পড়তে পারবেন — ফোনে এনক্রিপ্ট করা, শুধু এই অ্যাপেই খোলে।${m.kb?` (আকার ~${bn(m.kb)} KB)`:""} মেয়াদ: ${expStr} পর্যন্ত — অনলাইনে অ্যাপ খুললেই নিজে নতুন হয়।</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost" id="gdod">সরিয়ে ফেলুন</button><button class="btn ghost" id="gdor">🔄 হালনাগাদ</button><button class="btn" data-cmx="1">ঠিক আছে</button></div>`);
+  modal(`<h3>✅ গাইড অফলাইনে এনক্রিপ্টেড রাখা আছে</h3><p class="hint">ইন্টারনেট ছাড়াও সব অধ্যায়, ছবি, ফ্ল্যাশকার্ড ও কুইজ পড়তে পারবেন — ফোনে AES-GCM এনক্রিপ্ট করা, শুধু এই অ্যাপেই খোলে; কপি/প্রিন্ট করা যায় না।${m.kb?` (আকার ~${bn(m.kb)} KB)`:""} মেয়াদ: ${expStr} পর্যন্ত — অনলাইনে অ্যাপ খুললেই নিজে নতুন হয়।</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost" id="gdod">সরিয়ে ফেলুন</button><button class="btn ghost" id="gdor">🔄 হালনাগাদ</button><button class="btn" data-cmx="1">ঠিক আছে</button></div>`);
   gdWireModal();
   const bd=document.getElementById("gdod");if(bd)bd.onclick=async()=>{
    if(window.IT_OFFLINE){closeModal();return toast(OFFMSG)}
@@ -2241,16 +2267,16 @@ async function gdOpenOffline(cid){
  if(window.IT_OFFLINE)return toast(OFFMSG);
  await gdSaveOfflineNow(cid)}
 async function gdSaveOfflineNow(cid){
- toast("⏳ অফলাইনের জন্য গাইড ও ছবি সেভ হচ্ছে…");
+ toast("⏳ এনক্রিপ্ট করে অফলাইনে সেভ হচ্ছে…");
  const ok=await gdLoad(cid,true);
- const rows=GD.raw&&GD.raw[cid];
+ const rows=GD.raw&&GD.raw[cid],h=(GD.h&&GD.h[cid])||"";
  if(!ok||!rows){toast("গাইড আনা যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন");return}
  const js=JSON.stringify(rows),days=+S.offDays||7,exp=Date.now()+days*864e5;
- await gdIdbPut(cid,rows);
- await gdShellSync(cid,rows);
+ await gdIdbPut(cid,rows,h);
+ await gdShellSync(cid,rows,h);
  gdLS.set("off:"+cid,{at:Date.now(),exp,n:rows.length,kb:Math.round(js.length/1024)});
  if(typeof setSaved==="function"&&!S.saved)setSaved(true);
- render();toast(`✅ গাইড অফলাইনে রাখা হয়েছে — ${bn(days)} দিন নেট ছাড়াও সব ছবি-সহ পড়তে পারবেন`)}
+ render();toast(`✅ গাইড এনক্রিপ্ট করে অফলাইনে রাখা হয়েছে — ${bn(days)} দিন নেট ছাড়াও পড়তে পারবেন`)}
 /* ---------- লেখা সাজানো: শব্দ-লিংক + কঠিন শব্দের অর্থ ---------- */
 function gdGl(w,G){const l=w.toLowerCase();if(G[l])return G[l];
  for(const [suf,add] of [["ies","y"],["es",""],["s",""],["ed",""],["ed","e"],["d",""],["ing",""],["ing","e"],["ly",""]]){if(l.length>suf.length+2&&l.endsWith(suf)){const b=l.slice(0,-suf.length)+add;if(G[b])return G[b]}}return null}
@@ -2268,6 +2294,7 @@ function gdLabel(cid,t,list){const L=list||gdTopics(cid,t.sec),s=(t.data||{}).s|
 /* ---------- কোর্স-পাতার কার্ড ---------- */
 function vGuide(cid){
  const chs=gdChapters(cid).filter(c=>!(c.data||{}).soon);if(!chs.length)return "";
+ if(!window.IT_OFFLINE&&!GD.cache[cid]&&!GD.pend[cid])setTimeout(()=>gdEnsure(cid),120);
  let n=0,m=0;chs.forEach(c=>{const p=gdProg(cid,c.id);n+=p[0];m+=p[1]});const pct=m?Math.round(n*100/m):0;
  const sv=gdIsSaved(cid);
  return `<div class="sec"><h2>💻 কোর্স গাইড <span class="pill ok en">Study Guide</span></h2></div>
