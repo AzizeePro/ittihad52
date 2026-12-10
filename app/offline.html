@@ -1267,6 +1267,20 @@ body.t-dark .btn.ghost,body.t-night .btn.ghost{box-shadow:0 2px 8px -6px rgba(0,
 .gd-pn button small{display:block;color:var(--mute);font-size:11.5px}.gd-pn button b{display:block;font-size:14px;line-height:1.3}
 .gd-pn button.nx{text-align:right}.gd-pn button.off{opacity:.35}
 .gd-svg{margin:12px 0;border-radius:14px;overflow:hidden;background:#f6f1ea;border:1px solid var(--line)}.gd-svg svg{width:100%;height:auto;display:block}
+.gd-figs{display:grid;gap:12px;margin:10px 0 14px}
+.gd-fig{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.gd-fhead{display:flex;justify-content:space-between;align-items:center;padding:8px 11px 6px;gap:8px}
+.gd-fmedia{display:block;width:100%;padding:0;border:0;background:#f6f1ea;cursor:zoom-in;overflow:hidden}
+.gd-fmedia img{width:100%;max-height:260px;object-fit:contain;display:block;margin:0 auto;background:#f6f1ea}
+.gd-fmedia svg{width:100%;height:auto;display:block}
+.gd-fbody{padding:10px 12px 12px}
+.gd-ft{display:block;font-size:14px;color:var(--ink);line-height:1.4;margin-bottom:4px}
+.gd-fcap{font-size:13.5px;line-height:1.55;color:var(--mute);margin:0}
+.gd-zimg{border-radius:12px;overflow:hidden;background:#f6f1ea;border:1px solid var(--line)}
+.gd-zimg img{width:100%;max-height:66vh;object-fit:contain;display:block;margin:0 auto}
+.gd-zimg svg{width:100%;height:auto;display:block}
+.gd-offbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 13px;margin:0 0 10px;border:1px solid var(--line);border-radius:13px;background:var(--card)}
+.gd-offbar b{display:block;font-size:13.5px}
 /* অ্যাডমিন: গাইড এডিটর */
 .gda-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
 .gda-row.ch{background:var(--goldsoft);border-radius:10px;padding:8px 10px;margin-top:10px;border-bottom:0}
@@ -1663,9 +1677,10 @@ function render(){const y0=window.scrollY,an=window.scrollY>150?readAnchor():nul
  const nav=NAV.filter(x=>x[0]!=="routine"||rtAny());
  $("#bnav").style.gridTemplateColumns=`repeat(${nav.length},1fr)`;
  $("#bnav").innerHTML=nav.map(x=>`<button data-go="${x[0]}" class="${S.view===x[0]||(x[0]==="courses"&&S.view==="course")||(x[0]==="me"&&S.view==="plans")?"on":""}"><span>${x[1]}</span>${x[2]}</button>`).join("");
- const inPoem=S.view==="course"&&S.poem;
+ const inPoem=S.view==="course"&&S.poem,inGuide=S.view==="course"&&!inPoem&&S.gd&&S.gd.open===S.course;
  if(S.view==="course"){
-  $("#top").innerHTML=`<button class="ib" data-back="1" aria-label="পেছনে">←</button><div class="ttl"><b>${inPoem?esc((typeof LANG!=="undefined"&&LANG==="ar"&&TMETA.title_ar)||TMETA.title_bn||"কবিতা"):esc(cName(CI(S.course)))}</b><span class="en">${esc(CI(S.course).code)}</span></div>${inPoem&&acc("offline")!=="off"?`<button class="ib" data-off="1" aria-label="অফলাইনে রাখো">${S.saved?"✅":"💾"}</button>`:""}<button class="ib" data-set="1" aria-label="সেটিং">⚙️</button>`;
+  const offBtn=acc("offline")!=="off"?(inPoem?`<button class="ib" data-off="1" aria-label="অফলাইনে রাখো">${S.saved?"✅":"💾"}</button>`:inGuide&&typeof gdIsSaved==="function"?`<button class="ib" data-gdoff="${esc(S.course)}" aria-label="গাইড অফলাইনে রাখো">${gdIsSaved(S.course)?"✅":"💾"}</button>`:""):"";
+  $("#top").innerHTML=`<button class="ib" data-back="1" aria-label="পেছনে">←</button><div class="ttl"><b>${inPoem?esc((typeof LANG!=="undefined"&&LANG==="ar"&&TMETA.title_ar)||TMETA.title_bn||"কবিতা"):esc(cName(CI(S.course)))}</b><span class="en">${esc(CI(S.course).code)}</span></div>${offBtn}<button class="ib" data-set="1" aria-label="সেটিং">⚙️</button>`;
  }else if(S.view!=="home"){
   const vt=VIEW_TTL[S.view]||["আল-ইত্তিহাদ ৫২","Arabic · CU · 2nd Sem"];
   $("#top").innerHTML=`<button class="ib" data-back="1" aria-label="পেছনে">←</button><div class="ttl"><b>${esc(vt[0])}</b><span class="en">${esc(vt[1])}</span></div><button class="ib" data-refresh="1" aria-label="রিফ্রেশ">🔄</button>${acc("notices")==="ok"&&S.view!=="notices"?`<button class="ib" data-go="notices" aria-label="নোটিস">🔔${S.notices.length||evNotices().length?"<i></i>":""}</button>`:""}${typeof ME0!=="undefined"&&ME0&&ME0.sw&&!window.IT_OFFLINE?`<button class="ib swb" data-toadmin="1" aria-label="কাজের প্যানেল" title="এক চাপে কাজের প্যানেল">🛡️</button>`:""}<button class="ib" data-set="1" aria-label="সেটিং">⚙️</button>`;
@@ -2147,19 +2162,95 @@ function gdChapters(cid){
  return all.filter(r=>!(r.data||{}).soon||!real.has(+(r.data||{}).n)).sort((a,b)=>(+a.order||0)-(+b.order||0))}
 function gdTopics(cid,chId){return gdAll(cid).filter(r=>r.kind==="gtp"&&r.sec===chId).sort((a,b)=>(+a.order||0)-(+b.order||0))}
 function hasGuide(cid){return gdChapters(cid).length>0}
-/* ---------- পুরো ডেটা (খুললে সার্ভার থেকে; ফোনে কপি রাখা হয়, নেট না থাকলে সেটা চলে) ---------- */
-function gdBuild(rows){const o={tops:{},terms:{},gloss:{}};
- (rows||[]).forEach(r=>{const d=r.data||{};if(r.kind==="gtp")o.tops[r.id]=Object.assign({},d,{en:r.title});else if(r.kind==="gtm")Object.assign(o.terms,d.terms||{});else if(r.kind==="ggl")Object.assign(o.gloss,d.gloss||{})});return o}
-async function gdLoad(cid){
- if(GD.cache[cid])return true;
- const c=gdLS.get("cache:"+cid,null);if(c&&Array.isArray(c.rows))GD.cache[cid]=gdBuild(c.rows);
- if(window.IT_OFFLINE)return !!GD.cache[cid];
+/* ---------- পুরো ডেটা (খুললে সার্ভার থেকে; IndexedDB + PWA খোলসে এনক্রিপ্ট করা অফলাইন কপি — নেট ছাড়াও চলে) ---------- */
+const GD_DB="itgd_db",GD_ST="g";
+function gdIdbOp(dbName,stName,mode,fn){return new Promise(res=>{try{const r=indexedDB.open(dbName,1);
+ r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(stName))r.result.createObjectStore(stName,{keyPath:"k"})};
+ r.onsuccess=()=>{try{const tx=r.result.transaction(stName,mode),st=tx.objectStore(stName),q=fn(st);
+  tx.oncomplete=()=>res(q&&"result" in q?q.result:true);tx.onerror=()=>res(null)}catch(e){res(null)}};
+ r.onerror=()=>res(null)}catch(e){res(null)}})}
+function gdOffMeta(cid){const m=gdLS.get("off:"+cid,null);return (m&&m.at)?m:null}
+function gdIsSaved(cid){if(window.IT_OFFLINE)return !!(GD.cache[cid]&&!offLock());const m=gdOffMeta(cid);return !!(m&&(!m.exp||Date.now()<m.exp))}
+async function gdIdbPut(cid,rows){const k=(ME0&&ME0.roll||"u")+"|"+cid;await gdIdbOp(GD_DB,GD_ST,"readwrite",s=>s.put({k,rows,at:Date.now()}))}
+async function gdIdbGet(cid){const k=(ME0&&ME0.roll||"u")+"|"+cid;const v=await gdIdbOp(GD_DB,GD_ST,"readonly",s=>s.get(k));return v&&Array.isArray(v.rows)?v.rows:null}
+async function gdIdbDel(cid){const k=(ME0&&ME0.roll||"u")+"|"+cid;await gdIdbOp(GD_DB,GD_ST,"readwrite",s=>s.delete(k))}
+async function gdShellLoad(cid){try{const roll=String(ME0&&ME0.roll||"");if(!roll)return null;
+ const rec=await gdIdbOp("itpdf","f","readonly",s=>s.get(roll+"|gd|"+cid));
+ if(!rec||!rec.ct||!rec.key||!rec.iv)return null;
+ if(rec.exp&&Date.now()>+rec.exp)return null;
+ const k=await crypto.subtle.importKey("raw",b64u8(rec.key),"AES-GCM",false,["decrypt"]);
+ const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64u8(rec.iv)},k,b64u8(rec.ct));
+ const obj=JSON.parse(new TextDecoder().decode(pt));return obj&&Array.isArray(obj.rows)?obj.rows:null}catch(e){return null}}
+async function gdShellSync(cid,rows){try{if(window.IT_OFFLINE||!TOPO||!ME0||!ME0.roll||window.top===window)return;
+ const js=JSON.stringify({rows,at:Date.now()}),exp=Date.now()+(+S.offDays||7)*864e5;
+ const key=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const k=await crypto.subtle.importKey("raw",key,"AES-GCM",false,["encrypt"]);
+ const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(js)));
+ window.top.postMessage({type:"it-gdput",roll:String(ME0.roll),cid:String(cid),exp,key:u8b64(key),iv:u8b64(iv),ct:u8b64(ct),at:Date.now(),size:js.length},TOPO)}catch(e){}}
+function gdOffClearLocal(){try{indexedDB.deleteDatabase(GD_DB)}catch(e){}}
+async function gdOffInit(){
+ if(!window.IT_OFFLINE||(typeof offLock==="function"&&offLock()))return;
+ const cids=[...new Set((S.syllabi||[]).filter(r=>r.kind==="gch").map(r=>String(r.course)))];
+ for(const cid of cids){
+  let rows=await gdShellLoad(cid);
+  if(!rows)rows=await gdIdbGet(cid);
+  if(rows){GD.cache[cid]=gdBuild(rows);GD.raw=GD.raw||{};GD.raw[cid]=rows}}}
+function gdBuild(rows){const o={tops:{},terms:{},vis:{},gloss:{}};
+ (rows||[]).forEach(r=>{const d=r.data||{};if(r.kind==="gtp")o.tops[r.id]=Object.assign({},d,{en:r.title});
+  else if(r.kind==="gtm"){if(d.terms)Object.assign(o.terms,d.terms);if(d.vis)Object.assign(o.vis,d.vis)}
+  else if(r.kind==="ggl")Object.assign(o.gloss,d.gloss||{})});return o}
+async function gdLoad(cid,force){
+ if(!force&&GD.cache[cid])return true;
+ if(window.IT_OFFLINE){
+  if(typeof offLock==="function"&&offLock()){GD.offErr=offLock();return false}
+  let rows=await gdShellLoad(cid);
+  if(!rows)rows=await gdIdbGet(cid);
+  if(!rows){const c=gdLS.get("cache:"+cid,null);if(c&&Array.isArray(c.rows))rows=c.rows}
+  if(rows){GD.cache[cid]=gdBuild(rows);GD.raw=GD.raw||{};GD.raw[cid]=rows;GD.offErr="";return true}
+  GD.offErr="notsaved";return false}
+ if(!force){
+  const loc=await gdIdbGet(cid);
+  if(loc){GD.cache[cid]=gdBuild(loc);GD.raw=GD.raw||{};GD.raw[cid]=loc;
+   if(gdSt().open===cid&&S.view==="course")render();
+   call("guideGet",{course:cid},true).then(r=>{if(r&&r.ok&&Array.isArray(r.rows)){GD.cache[cid]=gdBuild(r.rows);GD.raw[cid]=r.rows;gdIdbPut(cid,r.rows);if(gdIsSaved(cid))gdShellSync(cid,r.rows);if(gdSt().open===cid&&S.view==="course")keepScroll(render)}}).catch(()=>{});
+   return true}}
  const r=await call("guideGet",{course:cid},true);
- if(r&&r.ok&&Array.isArray(r.rows)){GD.cache[cid]=gdBuild(r.rows);gdLS.set("cache:"+cid,{rows:r.rows});return true}
+ if(r&&r.ok&&Array.isArray(r.rows)){GD.cache[cid]=gdBuild(r.rows);GD.raw=GD.raw||{};GD.raw[cid]=r.rows;gdIdbPut(cid,r.rows);if(gdIsSaved(cid))gdShellSync(cid,r.rows);return true}
+ const fb=await gdIdbGet(cid);
+ if(fb){GD.cache[cid]=gdBuild(fb);GD.raw=GD.raw||{};GD.raw[cid]=fb;return true}
  return !!GD.cache[cid]}
 function gdEnsure(cid){
  if(GD.cache[cid]||GD.pend[cid])return;
  GD.pend[cid]=1;gdLoad(cid).then(ok=>{GD.pend[cid]=0;if(!ok)GD.fail=cid;if(gdSt().open===cid&&S.view==="course")render()})}
+async function gdOpenOffline(cid){
+ const a=typeof acc==="function"?acc("offline"):"ok";
+ if(a==="lock"){modal(lockBox()+`<div class="row" style="justify-content:center"><button class="btn ghost" data-cmx="1">বন্ধ</button></div>`);gdWireModal();return}
+ const m=gdOffMeta(cid);
+ if(gdIsSaved(cid)&&m){
+  const expStr=new Date(m.exp||offUntil()||Date.now()).toLocaleDateString(LOC(),{day:"numeric",month:"long"});
+  modal(`<h3>✅ গাইড অফলাইনে রাখা আছে</h3><p class="hint">ইন্টারনেট ছাড়াও সব অধ্যায়, ছবি, ফ্ল্যাশকার্ড ও কুইজ পড়তে পারবেন — ফোনে এনক্রিপ্ট করা, শুধু এই অ্যাপেই খোলে।${m.kb?` (আকার ~${bn(m.kb)} KB)`:""} মেয়াদ: ${expStr} পর্যন্ত — অনলাইনে অ্যাপ খুললেই নিজে নতুন হয়।</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost" id="gdod">সরিয়ে ফেলুন</button><button class="btn ghost" id="gdor">🔄 হালনাগাদ</button><button class="btn" data-cmx="1">ঠিক আছে</button></div>`);
+  gdWireModal();
+  const bd=document.getElementById("gdod");if(bd)bd.onclick=async()=>{
+   if(window.IT_OFFLINE){closeModal();return toast(OFFMSG)}
+   if(typeof confirmBox==="function"&&!await confirmBox({icon:"📴",title:"অফলাইন গাইড সরাবেন?",body:"এরপর ইন্টারনেট ছাড়া এই গাইড পড়া যাবে না। চাইলে পরে আবার 💾 চেপে রাখতে পারবেন।",ok:"হ্যাঁ, সরাও",no:"না, থাক"}))return;
+   gdLS.set("off:"+cid,null);await gdIdbDel(cid);
+   try{if(TOPO&&window.top!==window)window.top.postMessage({type:"it-gddel",roll:String(ME0.roll),cid:String(cid)},TOPO)}catch(e){}
+   closeModal();render();toast("অফলাইন গাইড সরানো হয়েছে")};
+  const br=document.getElementById("gdor");if(br)br.onclick=async()=>{if(window.IT_OFFLINE)return toast(OFFMSG);closeModal();await gdSaveOfflineNow(cid)};
+  return}
+ if(window.IT_OFFLINE)return toast(OFFMSG);
+ await gdSaveOfflineNow(cid)}
+async function gdSaveOfflineNow(cid){
+ toast("⏳ অফলাইনের জন্য গাইড ও ছবি সেভ হচ্ছে…");
+ const ok=await gdLoad(cid,true);
+ const rows=GD.raw&&GD.raw[cid];
+ if(!ok||!rows){toast("গাইড আনা যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন");return}
+ const js=JSON.stringify(rows),days=+S.offDays||7,exp=Date.now()+days*864e5;
+ await gdIdbPut(cid,rows);
+ await gdShellSync(cid,rows);
+ gdLS.set("off:"+cid,{at:Date.now(),exp,n:rows.length,kb:Math.round(js.length/1024)});
+ if(typeof setSaved==="function"&&!S.saved)setSaved(true);
+ render();toast(`✅ গাইড অফলাইনে রাখা হয়েছে — ${bn(days)} দিন নেট ছাড়াও সব ছবি-সহ পড়তে পারবেন`)}
 /* ---------- লেখা সাজানো: শব্দ-লিংক + কঠিন শব্দের অর্থ ---------- */
 function gdGl(w,G){const l=w.toLowerCase();if(G[l])return G[l];
  for(const [suf,add] of [["ies","y"],["es",""],["s",""],["ed",""],["ed","e"],["d",""],["ing",""],["ing","e"],["ly",""]]){if(l.length>suf.length+2&&l.endsWith(suf)){const b=l.slice(0,-suf.length)+add;if(G[b])return G[b]}}return null}
@@ -2178,15 +2269,18 @@ function gdLabel(cid,t,list){const L=list||gdTopics(cid,t.sec),s=(t.data||{}).s|
 function vGuide(cid){
  const chs=gdChapters(cid).filter(c=>!(c.data||{}).soon);if(!chs.length)return "";
  let n=0,m=0;chs.forEach(c=>{const p=gdProg(cid,c.id);n+=p[0];m+=p[1]});const pct=m?Math.round(n*100/m):0;
+ const sv=gdIsSaved(cid);
  return `<div class="sec"><h2>💻 কোর্স গাইড <span class="pill ok en">Study Guide</span></h2></div>
- <div class="card gd-cta"><div class="gd-cta-t"><b>অধ্যায়ভিত্তিক স্টাডি গাইড</b><div class="small mute">ইংরেজি মূল, পাশে বাংলা — পরীক্ষার উত্তরসহ। কঠিন শব্দের অর্থ, নোট, বুকমার্ক আছে।</div></div>
+ <div class="card gd-cta"><div class="gd-cta-t"><b>অধ্যায়ভিত্তিক স্টাডি গাইড ${sv?`<span class="pill ok" style="margin-inline-start:6px">✅ অফলাইন</span>`:""}</b><div class="small mute">ইংরেজি মূল, পাশে বাংলা — বাস্তব ছবি, ডায়াগ্রাম ও পরীক্ষার উত্তরসহ।</div></div>
  <div class="prog" style="margin:10px 0 6px"><i style="width:${pct}%"></i></div>
- <div class="row" style="justify-content:space-between;align-items:center"><span class="small mute">পড়া হয়েছে ${bn(n)}/${bn(m)} বিষয়</span><button class="btn" data-gdopen="${esc(cid)}">${n?"চালিয়ে যান":"শুরু করুন"}</button></div></div>`}
+ <div class="row" style="justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><span class="small mute">পড়া হয়েছে ${bn(n)}/${bn(m)} বিষয়</span><div class="row" style="gap:6px">${acc("offline")!=="off"?`<button class="btn sm ghost" data-gdoff="${esc(cid)}">${sv?"✅ অফলাইনে আছে":"💾 অফলাইনে রাখুন"}</button>`:""}<button class="btn" data-gdopen="${esc(cid)}">${n?"চালিয়ে যান":"শুরু করুন"}</button></div></div></div>`}
 /* ---------- পাতা ---------- */
 function gdPage(M,c){
  const st=gdSt();if(st.open!==c.id)return false;
  const cid=c.id,D=GD.cache[cid];
- if(!D){M.innerHTML=GD.fail===cid?`<div class="card"><div class="empty">গাইডটা এখন আনা যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।<div style="margin-top:10px"><button class="btn" data-gdretry="${esc(cid)}">আবার চেষ্টা</button></div></div></div>`:`<div class="card"><div class="empty">⏳ গাইড খোলা হচ্ছে…</div></div>`;if(GD.fail!==cid)gdEnsure(cid);return true}
+ if(!D){
+  const offMsg=window.IT_OFFLINE?(GD.offErr==="expired"?"⏰ অফলাইন কপির মেয়াদ শেষ — একবার ইন্টারনেট চালু করে অ্যাপ খুলুন, নিজে থেকেই নতুন হয়ে যাবে।":"📴 এই গাইডটা অফলাইনে রাখা হয়নি। ইন্টারনেট চালু করে গাইড খুলে «💾 অফলাইনে রাখুন» চাপুন — তারপর নেট ছাড়াও পড়তে পারবেন।"):"গাইডটা এখন আনা যায়নি — ইন্টারনেট দেখে আবার চেষ্টা করুন।";
+  M.innerHTML=GD.fail===cid?`<div class="card"><div class="empty">${offMsg}<div style="margin-top:10px"><button class="btn" data-gdretry="${esc(cid)}">আবার চেষ্টা</button></div></div></div>`:`<div class="card"><div class="empty">⏳ গাইড খোলা হচ্ছে…</div></div>`;if(GD.fail!==cid)gdEnsure(cid);return true}
  let h="";
  if(st.mode)h=gdModeV(cid,D);else if(st.notes)h=gdNotesV(cid,D);else if(st.tp)h=gdTopicV(cid,D,st.tp);else if(st.ch)h=gdChapterV(cid,D,st.ch);else h=gdHomeV(cid,D);
  const P=gdP();
@@ -2202,6 +2296,7 @@ function gdHomeV(cid,D){
  const marks=gdMarks(),notes=gdNotes(),nn=Object.keys(notes).filter(k=>notes[k]).length+Object.keys(marks).filter(k=>marks[k]).length;
  return `<div class="gd-hero"><h2>কম্পিউটার বিজ্ঞান</h2><p>Chapter-wise study guide, arranged by the chapters of Sinha’s <i>Computer Fundamentals</i>. Other books are added as references. English first, with Bangla beside it.</p><p class="gd-bn">Sinha-র <i>Computer Fundamentals</i>-এর অধ্যায় অনুযায়ী সাজানো; অন্য বইগুলো রেফারেন্স হিসেবে পাশে। ইংরেজি মূল, পাশে বাংলা।</p></div>
  ${gdPrefsBar()}
+ ${acc("offline")!=="off"?`<div class="gd-offbar"><div><b>${gdIsSaved(cid)?"✅ অফলাইনে সংরক্ষিত":"💾 অফলাইনে সেভ করুন"}</b><div class="small mute">${gdIsSaved(cid)?"নেট ছাড়াও সব অধ্যায়, ছবি ও কুইজ পড়তে পারবেন।":"একবার সেভ করলে নেট ছাড়াও সব ছবি-সহ পড়া যাবে।"}</div></div><button class="btn sm ${gdIsSaved(cid)?"ghost":""}" data-gdoff="${esc(cid)}">${gdIsSaved(cid)?"ব্যবস্থাপনা":"সেভ করুন"}</button></div>`:""}
  <div class="card gd-sb"><input id="gdq" value="${esc(st.q||"")}" placeholder="🔍 বিষয় বা শব্দ খুঁজুন · Search" autocomplete="off"></div>
  <div id="gdsr">${st.q?gdSearchHTML(cid,D,st.q):""}</div>
  <div id="gdmain" ${st.q?'style="display:none"':""}>${cont}
@@ -2243,6 +2338,26 @@ function gdFact(x){const st=GDFACT[x.st]||GDFACT.info;
  return `<div class="gd-fact ${esc(x.st)}"><div class="gd-fh"><span class="pill ${st[1]}">${st[0]}</span><span class="small mute">${esc(x.who)} · ${esc(x.where)}</span></div>
  ${x.st==="err"&&x.said?`<div class="gd-said">${esc(x.said)}</div>`:""}<div>${x.st==="err"?"<b>Correct: </b>":""}${esc(x.right)}</div>${gdB(x.bn)}
  ${(x.ev||[]).length?`<details style="margin-top:4px"><summary class="small">Source · সূত্র (${bn(x.ev.length)})</summary><ul style="margin:4px 0;padding-left:18px">${x.ev.map(e=>`<li class="small"><a href="${esc(e[1])}" target="_blank" rel="noopener noreferrer">${esc(e[0])}</a></li>`).join("")}</ul></details>`:""}</div>`}
+/* ---------- ছবি ও ডায়াগ্রাম (বাস্তব ছবি + SVG + ট্যাপ-টু-জুম) ---------- */
+function gdImg(D,k){
+ const d=D&&D.terms&&D.terms[k];
+ const raw=(d&&d[6])||(D&&D.vis&&D.vis[k])||((typeof GDSV!=="undefined"&&d&&d[5])?GDSV[d[5]]:"");
+ if(!raw)return null;
+ const s=String(raw),isPhoto=s.indexOf("data:image/")===0;
+ return {raw:s,isPhoto,html:isPhoto?`<img src="${esc(s)}" alt="${esc((d&&d[0])||k)}" loading="lazy">`:s}}
+function gdFigHTML(D,f){
+ const im=gdImg(D,f.k);if(!im)return "";
+ return `<figure class="gd-fig"><div class="gd-fhead"><span class="pill ${im.isPhoto?"ok":""}">${im.isPhoto?"📷 বাস্তব ছবি":"📐 ডায়াগ্রাম"}</span><span class="small mute">🔍 বড় করুন</span></div>
+ <button type="button" class="gd-fmedia" data-gdzoom="${esc(f.k)}" data-gdzt="${esc(f.t||"")}" data-gdzc="${esc(f.cap||"")}" aria-label="ছবি বড় করে দেখুন">${im.html}</button>
+ <figcaption class="gd-fbody">${f.t?`<b class="gd-ft">${esc(f.t)}</b>`:""}${f.cap?`<div class="gd-fcap">${esc(f.cap)}</div>`:""}</figcaption></figure>`}
+function gdZoom(k,title,cap){
+ const cid=gdSt().open,D=GD.cache[cid],im=gdImg(D,k);if(!im)return;
+ const d=D&&D.terms&&D.terms[k],ttl=title||(d&&d[0])||k,sub=cap||(d&&d[3])||"";
+ modal(`<div class="gd-fhead" style="margin-bottom:8px"><span class="pill ${im.isPhoto?"ok":""}">${im.isPhoto?"📷 বাস্তব ছবি":"📐 ডায়াগ্রাম"}</span></div>
+ <h3 style="margin:0 0 8px">${esc(ttl)}</h3>
+ <div class="gd-zimg">${im.html}</div>
+ ${sub?`<p class="gd-fcap" style="margin-top:10px">${esc(sub)}</p>`:""}
+ <div class="row" style="margin-top:12px"><button class="btn ghost" data-cmx="1">বন্ধ</button></div>`);gdWireModal()}
 function gdTopicV(cid,D,tpId){
  const row=gdAll(cid).find(r=>r.id===tpId),t=D.tops[tpId];
  if(!row||!t){gdSt().tp=null;return gdChapterV(cid,D,gdSt().ch)}
@@ -2254,6 +2369,7 @@ function gdTopicV(cid,D,tpId){
  <div class="gd-tools"><button class="chip ${mk[tpId]?"on":""}" data-gdbm="1">🔖 ${mk[tpId]?"বুকমার্ক করা":"বুকমার্ক"}</button><button class="chip ${nt[tpId]?"on":""}" data-gdnote="1">📝 নোট</button><button class="chip" data-gdrep="1">🐞 ভুল জানাও</button></div>
  <h3 class="gd-h">Understand · বুঝে নাও</h3><div class="gd-one">${M(t.one.en)}${gdB(t.one.bn)}</div>
  <div class="gd-exp">${(t.exp||[]).map(x=>`<p>${M(x.en)}</p>${gdB(x.bn)}`).join("")}</div>`;
+ if((t.figs||[]).length){const fh=t.figs.map(f=>gdFigHTML(D,f)).join("");if(fh)h+=`<h3 class="gd-h">🖼️ ছবিতে বুঝে নাও · Visual Guide</h3><div class="gd-figs">${fh}</div>`}
  if(t.table)h+=`<div class="gd-tw"><table><tr>${t.table.h.map(x=>`<th>${esc(x)}</th>`).join("")}</tr>${t.table.r.map(rw=>`<tr>${rw.map(c2=>`<td>${gdMk(c2,D,1)}</td>`).join("")}</tr>`).join("")}</table></div>${gdB(t.table.bn)}`;
  const fx=t.fx||[];
  if(t.diff||fx.length){h+=`<h3 class="gd-h">Good to know · জেনে রাখো</h3>`;
@@ -2273,20 +2389,22 @@ function gdNotesV(cid,D){
  if(!keys.length)return h+`<div class="card"><div class="empty">এখনো কিছু নেই। কোনো বিষয়ে 🔖 বা 📝 চাপলে এখানে আসবে।</div></div>`;
  return h+keys.map(k=>{const t=D.tops[k];return `<button class="gd-tile" data-gdtp="${esc(k)}"><b>${mk[k]?"🔖 ":""}${esc(t.en)}</b>${gdB(t.bn)}${nt[k]?`<div class="gd-nt">${esc(nt[k]).slice(0,240)}</div>`:""}</button>`}).join("")}
 /* ---------- বিষয়-শব্দের পপআপ ---------- */
-function gdTerm(k){const cid=gdSt().open,D=GD.cache[cid];if(!D||!D.terms[k])return;const d=D.terms[k],sv=d[6]?(String(d[6]).indexOf("data:image/")===0?`<img src="${esc(d[6])}" alt="${esc(d[0])}" style="width:100%;display:block">`:d[6]):((typeof GDSV!=="undefined"&&d[5])?GDSV[d[5]]:"");
- modal(`<h3>${esc(d[0])}</h3><div class="gd-bn" style="font-size:16px;display:block">${esc(d[1])}</div><p style="margin:10px 0 2px">${esc(d[2])}</p><span class="gd-bn" style="display:block">${esc(d[3])}</span>${sv?`<div class="gd-svg">${sv}</div>`:""}<div class="row" style="margin-top:12px"><button class="btn ghost" data-cmx="1">বন্ধ</button></div>`);gdWireModal()}
+function gdTerm(k){const cid=gdSt().open,D=GD.cache[cid];if(!D||!D.terms[k])return;const d=D.terms[k],im=gdImg(D,k);
+ modal(`<h3>${esc(d[0])}</h3><div class="gd-bn" style="font-size:16px;display:block">${esc(d[1])}</div><p style="margin:10px 0 2px">${esc(d[2])}</p><span class="gd-bn" style="display:block">${esc(d[3])}</span>${im?`<div class="gd-svg"><div class="gd-fhead" style="padding:7px 10px 0"><span class="pill ${im.isPhoto?"ok":""}">${im.isPhoto?"📷 বাস্তব ছবি":"📐 ডায়াগ্রাম"}</span><span class="small mute">🔍 বড় করুন</span></div><button type="button" class="gd-fmedia" data-gdzoom="${esc(k)}" data-gdzt="${esc(d[0]+" — "+d[1])}" data-gdzc="${esc(d[3])}">${im.html}</button></div>`:""}<div class="row" style="margin-top:12px"><button class="btn ghost" data-cmx="1">বন্ধ</button></div>`);gdWireModal()}
 /* ---------- নোট ---------- */
 function gdOpenNote(){const st=gdSt(),cid=st.open,D=GD.cache[cid],t=D&&D.tops[st.tp];if(!t)return;const nt=gdNotes();
  modal(`<h3>📝 নোট · ${esc(t.en)}</h3><textarea id="gdnt" class="pf-i" rows="6" maxlength="2000" style="width:100%" placeholder="এখানে নিজের নোট লিখুন…">${esc(nt[st.tp]||"")}</textarea><div class="row" style="margin-top:10px"><button class="btn" data-gdnsave="1">সেভ করুন</button><button class="btn ghost" data-cmx="1">বন্ধ</button></div>`);gdWireModal()}
-function gdWireModal(){document.querySelectorAll("#mbox [data-cmx]").forEach(b=>b.onclick=()=>closeModal());const b=document.querySelector("#mbox [data-gdnsave]");if(b)b.onclick=()=>gdSaveNote()}
+function gdWireModal(){document.querySelectorAll("#mbox [data-cmx]").forEach(b=>b.onclick=()=>closeModal());document.querySelectorAll("#mbox [data-gdzoom]").forEach(b=>b.onclick=()=>gdZoom(b.dataset.gdzoom,b.dataset.gdzt,b.dataset.gdzc));const b=document.querySelector("#mbox [data-gdnsave]");if(b)b.onclick=()=>gdSaveNote()}
 async function gdSaveNote(){const st=gdSt(),el=document.getElementById("gdnt");if(!el)return;const v=el.value.trim().slice(0,2000),n=gdNotes();
  if(!v&&n[st.tp]&&typeof confirmBox==="function"){const ok=await confirmBox({icon:"🗑",danger:true,title:"নোটটা মুছবেন?",body:"মুছলে আর ফেরত আনা যাবে না।"});if(!ok)return}
  if(v)n[st.tp]=v;else delete n[st.tp];gdLS.set("notes",n);closeModal();keepScroll(render);toast(v?"নোট সেভ হয়েছে — ফোনে জমা আছে":"নোট মুছে ফেলা হয়েছে")}
 /* ---------- ক্লিক ---------- */
 function gdHandleClick(d){
  const st=gdSt();
+ if(d.gdoff){gdOpenOffline(d.gdoff);return true}
  if(d.gdopen){st.open=d.gdopen;st.ch=null;st.tp=null;st.q="";st.notes=false;render();window.scrollTo(0,0);return true}
  if(d.gdretry){GD.fail=null;render();return true}
+ if(d.gdzoom){gdZoom(d.gdzoom,d.gdzt||"",d.gdzc||"");return true}
  if(d.gdt){gdTerm(d.gdt);return true}
  if(!st.open)return false;
  if(d.gdlock){toast(d.gdlock==="lock"?"এই অংশ প্রিমিয়াম — এখন খোলা নেই":"এই অংশ শীঘ্রই আসছে");return true}
@@ -4630,7 +4748,7 @@ async function offSync(){try{if(window.IT_OFFLINE||!TOPO||!BOOTD||!ME0.roll||win
  const k=await crypto.subtle.importKey("raw",key,"AES-GCM",false,["encrypt"]);
  const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},k,new TextEncoder().encode(JSON.stringify({d,p:progObj(),pts:Date.now(),savedAt:ok?Date.now():0,x:typeof ixAll==="function"?ixAll():null}))));
  window.top.postMessage({type:"it-off",roll:String(ME0.roll),name:ME0.name,at:Date.now(),blob:u8b64(iv)+"."+u8b64(ct),key:u8b64(key)},TOPO)}catch(e){}}
-function offClear(){try{if(TOPO&&window.top!==window)window.top.postMessage({type:"it-offclear"},TOPO)}catch(e){}}
+function offClear(){try{if(typeof gdOffClearLocal==="function")gdOffClearLocal();if(TOPO&&window.top!==window)window.top.postMessage({type:"it-offclear"},TOPO)}catch(e){}}
 /* খোলসের কাছে অফলাইনে করা বুকমার্ক/নোট থাকলে সেগুলো ফিরিয়ে আনা */
 addEventListener("message",e=>{try{if(!TOPO||e.origin!==TOPO||e.source!==window.top)return;const m=e.data||{};if(m.type!=="it-offprog"||String(m.roll)!==String(ME0.roll)||!m.p)return;
  if(m.p.ob&&typeof obMerge==="function")obMerge(m.p.ob);
@@ -4665,7 +4783,7 @@ async function startOffline(host){
  S.saved=!!OFFB.savedAt;if(offLock()){B=[];W={};TOK=[];VAR=[];ALT=[];QS=[]}
  LASTP=progSend();host.style.display="none";$("#student").style.display="";
  if(INST){OFFMSG="⏳ এক মুহূর্ত — অনলাইন অ্যাপ চালু হচ্ছে, তারপর এটা করা যাবে";render();dbg("start:instant");navRestore("inst");instStart();return}
- await pdfOffInit();render();navRestore("offline");navInit();
+ await pdfOffInit();if(typeof gdOffInit==="function")await gdOffInit();render();navRestore("offline");navInit();
 }
 /* ===== তাৎক্ষণিক খোলা (#instant): খোলসকে «তৈরি» জানানো, অনলাইন অ্যাপ তৈরি হলে কোন পাতায়/কোন বাইতে আছি তা দিয়ে বিদায় ===== */
 function instSay(m){try{window.parent.postMessage(m,location.origin)}catch(e){}}
