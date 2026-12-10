@@ -34,6 +34,8 @@ addEventListener('message',function(e){if(!okO(e.origin))return;var d=e.data||{}
  try{if(d.type==='it-off'&&d.blob&&d.key&&d.roll){got=true;localStorage.setItem('ito',JSON.stringify({roll:String(d.roll),name:String(d.name||''),at:d.at,blob:d.blob,key:d.key}));
    var lp=JSON.parse(localStorage.getItem('ipg:'+d.roll)||'null');if(lp&&lp.p&&lp.ts&&e.source)e.source.postMessage({type:'it-offprog',roll:String(d.roll),ts:lp.ts,p:lp.p},e.origin)}
   else if(d.type==='it-offclear'){Object.keys(localStorage).forEach(function(k){if(k==='ito'||k.indexOf('ipg:')===0)localStorage.removeItem(k)});pdb(function(s){s.clear()})}
+  else if(d.type==='it-gdput'&&d.ct&&d.key&&d.cid&&d.roll){pdb(function(s){return s.put({k:String(d.roll)+'|gd|'+String(d.cid),roll:String(d.roll),cid:String(d.cid),exp:+d.exp||0,key:d.key,iv:d.iv,ct:d.ct,size:+d.size||0,at:Date.now()})})}
+  else if(d.type==='it-gddel'&&d.cid&&d.roll){pdb(function(s){s.delete(String(d.roll)+'|gd|'+String(d.cid))})}
   else if(/^it-pdf/.test(d.type))pdfMsg(d,e)}catch(x){}});
 /* অফলাইন PDF: এনক্রিপ্ট করা বাইট IndexedDB-তে (ফাইল-ম্যানেজারে দেখা যায় না), শুধু এই অ্যাপের ভেতরে খোলে */
 function pdb(fn,done){try{var r=indexedDB.open('itpdf',1);r.onupgradeneeded=function(){r.result.createObjectStore('f',{keyPath:'k'})};r.onsuccess=function(){var t=r.result.transaction('f','readwrite');var x=fn(t.objectStore('f'));t.oncomplete=function(){done&&done(x&&x.result)};t.onerror=function(){done&&done(null)}}}catch(e){done&&done(null)}}
